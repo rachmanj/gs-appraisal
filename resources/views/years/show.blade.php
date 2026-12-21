@@ -35,11 +35,7 @@
     </p>
 
     <div style="margin-bottom: 16px;">
-        <a class="btn btn-primary" href="{{ route('matrix.index', $appraisalYear->year) }}">Matriks</a>
-    </div>
-
-    @if (auth()->user()->isAdmin())
-        <div style="margin-bottom: 16px;">
+        @if (auth()->user()->isAdmin())
             @if ($appraisalYear->isArchived())
                 <form action="{{ route('years.archive.open', $appraisalYear->year) }}" method="POST" style="display:inline;">
                     @csrf
@@ -51,8 +47,8 @@
                     <button type="submit" class="btn btn-danger">Arsipkan</button>
                 </form>
             @endif
-        </div>
-    @endif
+        @endif
+    </div>
 
     <table>
         <thead>

@@ -1,0 +1,132 @@
+@php
+    $isMonth = strtoupper(trim((string) $kpi->satuan)) === 'MONTH';
+    $isReadOnly = $year->isArchived();
+    $monthName = \App\Support\IndonesianMonth::numberToName($month);
+@endphp
+
+@if ($modal ?? false)
+    <div data-modal-title hidden>Isian KPI — {{ $monthName }} {{ $year->year }}</div>
+    <p class="muted">
+        {{ $kpi->category?->name }} ·
+        {{ $kpi->plan_activity }} ·
+        Satuan {{ $kpi->satuan ?: '-' }}
+        @if ($kpi->target_month !== null)
+            · Target {{ \App\Support\IndonesianMonth::numberToName($kpi->target_month) }}
+        @elseif ($kpi->target_number !== null)
+            · Target {{ \App\Support\NumberFormat::trim((string) $kpi->target_number) }}
+        @endif
+    </p>
+@endif
+
+@if ($isReadOnly)
+    <div class="alert alert-warning">
+        Tahun diarsipkan — baca saja. Buka arsip (admin) untuk mengisi.
+    </div>
+@endif
+
+<div class="card">
+    <h2>Realisasi &amp; Remarks</h2>
+
+    @if (! $isReadOnly)
+        <form method="POST" action="{{ route('matrix.cell.update', [$kpi->id, $month]) }}" data-cell-form>
+            @csrf
+            @method('PUT')
+
+            @if ($isMonth)
+                <label for="realisasi_month">Realisasi (bulan)</label>
+                <select id="realisasi_month" name="realisasi_month">
+                    <option value="">— pilih —</option>
+                    @for ($m = 1; $m <= 12; $m++)
+                        <option value="{{ $m }}" @selected((int) old('realisasi_month', $value?->realisasi_month) === $m)>
+                            {{ \App\Support\IndonesianMonth::numberToName($m) }}
+                        </option>
+                    @endfor
+                </select>
+            @else
+                <label for="realisasi">Realisasi</label>
+                <input type="number" step="any" id="realisasi" name="realisasi"
+                       value="{{ old('realisasi', $value?->realisasi !== null ? \App\Support\NumberFormat::trim((string) $value->realisasi) : '') }}">
+            @endif
+
+            <label for="remarks">Remarks</label>
+            <textarea id="remarks" name="remarks" rows="3">{{ old('remarks', $value?->remarks) }}</textarea>
+
+            <div style="margin-top: 16px; display: flex; gap: 8px;">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                @if ($modal ?? false)
+                    <button type="button" class="btn" data-modal-close>Batal</button>
+                @endif
+            </div>
+        </form>
+    @else
+        <p>
+            Realisasi:
+            @if ($value?->realisasi_month !== null)
+                {{ \App\Support\IndonesianMonth::numberToName((int) $value->realisasi_month) }}
+            @elseif ($value?->realisasi !== null)
+                {{ \App\Support\NumberFormat::trim((string) $value->realisasi) }}
+            @else
+                -
+            @endif
+        </p>
+        <p>Remarks: {{ $value?->remarks ?: '-' }}</p>
+    @endif
+</div>
+
+<div class="card">
+    <h2>Bukti — {{ $monthName }}</h2>
+
+    @if (! $isReadOnly)
+        <form method="POST" action="{{ route('evidence.store', [$kpi->id, $month]) }}" enctype="multipart/form-data" data-evidence-form>
+            @csrf
+            <label for="bukti">Unggah bukti (jpg, jpeg, png, pdf, xls, xlsx; maks 10 MB per file)</label>
+            <input type="file" id="bukti" name="bukti[]" multiple>
+            <div style="margin-top: 12px;">
+                <button type="submit" class="btn btn-primary">Unggah</button>
+            </div>
+        </form>
+    @endif
+
+    @forelse ($evidenceFiles as $file)
+        <div class="list-item">
+            <div>
+                <strong>{{ $file->original_name }}</strong>
+                <span class="muted">({{ number_format($file->size / 1024, 1) }} KB)</span>
+                <div class="muted" style="font-size: 12px;">
+                    {{ $file->uploadedBy?->name ?? '-' }} · {{ $file->uploaded_at?->format('d M Y H:i') }}
+                </div>
+            </div>
+            @if (! $isReadOnly && ($file->uploaded_by === auth()->id() || auth()->user()->isAdmin()))
+                <form method="POST" action="{{ route('evidence.destroy', $file->id) }}" data-evidence-delete>
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger" @if(! ($modal ?? false)) onclick="return confirm('Hapus bukti ini?');" @endif>Hapus</button>
+                </form>
+            @endif
+        </div>
+    @empty
+        <p class="muted">Belum ada bukti untuk bulan ini.</p>
+    @endforelse
+</div>
+
+<div class="card">
+    <h2>Riwayat Perubahan KPI (10 terakhir)</h2>
+
+    @forelse ($history as $log)
+        <div class="list-row">
+            <strong>{{ $log->field }}</strong>
+            @if ($log->month !== null)
+                · {{ \App\Support\IndonesianMonth::numberToName($log->month) }}
+            @endif
+            :
+            <span class="muted">{{ $log->old_value === null ? '∅' : $log->old_value }}</span>
+            →
+            <span>{{ $log->new_value === null ? '∅' : $log->new_value }}</span>
+            <div class="muted" style="font-size: 12px;">
+                {{ $log->user?->name ?? '-' }} · {{ $log->created_at?->format('d M Y H:i') }}
+            </div>
+        </div>
+    @empty
+        <p class="muted">Belum ada perubahan tercatat.</p>
+    @endforelse
+</div>

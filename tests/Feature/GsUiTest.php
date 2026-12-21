@@ -1,0 +1,155 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\AppraisalYear;
+use App\Models\Division;
+use App\Models\Kpi;
+use App\Models\KpiCategory;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class GsUiTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_matrix_page_has_topbar_theme_modal_and_nav(): void
+    {
+        $year = $this->makeYear('open');
+        $this->makeKpi($year->id, 'Day');
+        $admin = $this->makeUser('admin', 'rachmanj');
+
+        $response = $this->actingAs($admin)->get("/years/{$year->year}/matriks");
+
+        $response->assertOk();
+        $response->assertSee('data-theme');
+        $response->assertSee('data-cell-modal');
+        $response->assertSee('class="topbar"', false);
+        $response->assertSee('id="topbar"', false);
+        $response->assertSee('Beranda');
+        $response->assertSee('Matriks');
+        $response->assertSee('Ringkasan');
+        $response->assertSee('Riwayat');
+        $response->assertSee('aria-label="Ganti ke mode gelap"', false);
+
+        $css = file_get_contents(public_path('css/app.css'));
+        $this->assertStringContainsString('.topbar', $css);
+        $this->assertStringContainsString('position: fixed', $css);
+    }
+
+    public function test_staff_matrix_has_no_master_link_but_has_riwayat(): void
+    {
+        $year = $this->makeYear('open');
+        $this->makeKpi($year->id, 'Day');
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)->get("/years/{$year->year}/matriks");
+
+        $response->assertOk();
+        $response->assertDontSee('Master');
+        $response->assertSee('Riwayat');
+    }
+
+    public function test_modal_fragment_has_no_layout_and_realisasi_input(): void
+    {
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id, 'Day');
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)->get("/kpi/{$kpi->id}/bulan/1?modal=1");
+
+        $response->assertOk();
+        $response->assertDontSee('<!DOCTYPE', false);
+        $response->assertDontSee('<html', false);
+        $response->assertSee('name="realisasi"', false);
+    }
+
+    public function test_modal_fragment_month_satuan_uses_realisasi_month(): void
+    {
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id, 'Month');
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)->get("/kpi/{$kpi->id}/bulan/1?modal=1");
+
+        $response->assertOk();
+        $response->assertSee('name="realisasi_month"', false);
+    }
+
+    public function test_cell_full_page_still_renders_doctype(): void
+    {
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id, 'Day');
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)->get("/kpi/{$kpi->id}/bulan/1");
+
+        $response->assertOk();
+        $response->assertSee('<!DOCTYPE', false);
+    }
+
+    public function test_matrix_and_login_markup_leak_no_raw_hex(): void
+    {
+        $login = $this->get('/login');
+        $login->assertOk();
+        $login->assertDontSee('#0f766e');
+        $login->assertDontSee('#f4f6f9');
+
+        $year = $this->makeYear('open');
+        $this->makeKpi($year->id, 'Day');
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $matrix = $this->actingAs($staff)->get("/years/{$year->year}/matriks");
+        $matrix->assertOk();
+        $matrix->assertDontSee('#0f766e');
+        $matrix->assertDontSee('#f4f6f9');
+
+        $css = file_get_contents(public_path('css/app.css'));
+        $this->assertStringContainsString(':root', $css);
+        $this->assertStringContainsString('--accent:', $css);
+        $this->assertStringContainsString('[data-theme="dark"]', $css);
+    }
+
+    private function makeYear(string $status): AppraisalYear
+    {
+        $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);
+
+        return AppraisalYear::create([
+            'division_id' => $division->id,
+            'year' => 2026,
+            'status' => $status,
+        ]);
+    }
+
+    private function makeKpi(int $yearId, string $satuan): Kpi
+    {
+        $category = KpiCategory::firstOrCreate(
+            ['year_id' => $yearId, 'name' => 'Div Performance'],
+            ['sort' => 1]
+        );
+
+        return Kpi::create([
+            'year_id' => $yearId,
+            'category_id' => $category->id,
+            'sort' => 1,
+            'plan_activity' => 'KPI Uji',
+            'satuan' => $satuan,
+            'indikator' => 'A(-)',
+            'target_number' => $satuan === 'Month' ? null : 5,
+            'target_month' => $satuan === 'Month' ? 3 : null,
+            'is_active' => true,
+        ]);
+    }
+
+    private function makeUser(string $role, string $username): User
+    {
+        return User::create([
+            'name' => ucfirst($username),
+            'username' => $username,
+            'email' => null,
+            'role' => $role,
+            'password' => 'secret-123',
+        ]);
+    }
+}

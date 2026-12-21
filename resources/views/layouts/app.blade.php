@@ -1,49 +1,70 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light" @if(request()->routeIs('login')) data-force-theme="dark" @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'GS Appraisal')</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; color: #1f2937; background: #f6f7f9; }
-        nav { background: #111827; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
-        nav a { color: #fff; text-decoration: none; margin-left: 16px; }
-        nav .brand { font-weight: 700; }
-        main { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
-        h1 { margin-top: 0; }
-        table { width: 100%; border-collapse: collapse; background: #fff; }
-        th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
-        th { background: #f3f4f6; }
-        .category-row td { background: #eef2ff; font-weight: 700; }
-        .muted { color: #6b7280; }
-        .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
-        .badge-archived { background: #fee2e2; color: #b91c1c; }
-        .badge-open { background: #dcfce7; color: #166534; }
-        .btn { display: inline-block; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 6px; text-decoration: none; color: #111827; background: #fff; cursor: pointer; font-size: 14px; }
-        .btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-        .btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
-        .alert { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
-        .alert-success { background: #dcfce7; color: #166534; }
-        .alert-error { background: #fee2e2; color: #b91c1c; }
-        label { display: block; margin: 12px 0 4px; font-weight: 600; }
-        input[type=text], input[type=password], input[type=number], textarea, select { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
-        .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
-    </style>
+    <script>
+        (function () {
+            try {
+                var forced = document.documentElement.getAttribute('data-force-theme');
+                var stored = localStorage.getItem('gs-theme');
+                var theme = forced || stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body>
+<body class="@if(request()->routeIs('login')) login-page @endif">
     @auth
-    <nav>
-        <a class="brand" href="{{ route('home') }}">GS Appraisal</a>
-        <div>
-            <a href="{{ route('history.index') }}">Riwayat</a>
-            <span class="muted" style="color:#d1d5db;">{{ auth()->user()->username }} ({{ auth()->user()->role }})</span>
-            <form action="{{ route('logout') }}" method="POST" style="display:inline;">
-                @csrf
-                <button type="submit" class="btn" style="margin-left:12px;">Logout</button>
-            </form>
-        </div>
-    </nav>
+        @php
+            $navYear = isset($appraisalYear)
+                ? $appraisalYear->year
+                : optional(\App\Models\AppraisalYear::where('status', 'open')->orderByDesc('year')->first())->year;
+            $isAdmin = auth()->user()->isAdmin();
+        @endphp
+
+        <header class="topbar" id="topbar">
+            <a class="brand" href="{{ route('home') }}">GS Appraisal</a>
+
+            <nav class="topbar-nav" aria-label="Navigasi utama">
+                <a href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
+                @if($navYear)
+                    <a href="{{ route('matrix.index', $navYear) }}" @if(request()->routeIs('matrix.index')) aria-current="page" @endif>Matriks</a>
+                    <a href="{{ route('summary.show', $navYear) }}" @if(request()->routeIs('summary.show')) aria-current="page" @endif>Ringkasan</a>
+                @endif
+                <a href="{{ route('history.index') }}" @if(request()->routeIs('history.index')) aria-current="page" @endif>Riwayat</a>
+                @if($isAdmin && $navYear)
+                    <a href="{{ route('years.show', $navYear) }}" @if(request()->routeIs('years.show')) aria-current="page" @endif>Master</a>
+                @endif
+            </nav>
+
+            <div class="topbar-right">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ganti ke mode gelap" aria-pressed="false">🌙</button>
+                <span class="topbar-user">{{ auth()->user()->username }} ({{ auth()->user()->role }})</span>
+                <form action="{{ route('logout') }}" method="POST" style="display:inline;margin:0;">
+                    @csrf
+                    <button type="submit" class="btn">Logout</button>
+                </form>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+            </div>
+        </header>
+
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+            <a href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
+            @if($navYear)
+                <a href="{{ route('matrix.index', $navYear) }}" @if(request()->routeIs('matrix.index')) aria-current="page" @endif>Matriks</a>
+                <a href="{{ route('summary.show', $navYear) }}" @if(request()->routeIs('summary.show')) aria-current="page" @endif>Ringkasan</a>
+            @endif
+            <a href="{{ route('history.index') }}" @if(request()->routeIs('history.index')) aria-current="page" @endif>Riwayat</a>
+            @if($isAdmin && $navYear)
+                <a href="{{ route('years.show', $navYear) }}" @if(request()->routeIs('years.show')) aria-current="page" @endif>Master</a>
+            @endif
+        </nav>
     @endauth
 
     <main>
@@ -63,5 +84,17 @@
 
         @yield('content')
     </main>
+
+    <dialog class="modal" id="cell-modal" aria-modal="true" aria-labelledby="cell-modal-title">
+        <div class="modal-header">
+            <h2 class="modal-title" id="cell-modal-title">Isian KPI</h2>
+            <button type="button" class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body" id="cell-modal-body">
+            <div class="modal-errors" id="cell-modal-errors"></div>
+        </div>
+    </dialog>
+
+    <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>

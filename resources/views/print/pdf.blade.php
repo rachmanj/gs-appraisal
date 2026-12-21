@@ -5,14 +5,14 @@
     <style>
         @page { size: A4 landscape; margin: 10mm; }
         * { box-sizing: border-box; }
-        body { font-family: DejaVu Sans, sans-serif; font-size: 8px; color: #000; margin: 0; }
+        body { font-family: DejaVu Sans, sans-serif; font-size: 8px; color: #212529; margin: 0; }
         .header { text-align: center; margin-bottom: 8px; }
         .header h1 { font-size: 14px; margin: 0 0 4px; letter-spacing: 1px; }
         .header .meta { font-size: 9px; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
         th, td { border: 1px solid #000; padding: 3px 4px; text-align: left; vertical-align: top; }
-        th { background: #f0f0f0; font-weight: bold; }
-        .category-row td { background: #e8e8e8; font-weight: bold; }
+        th { background: #f8f9fa; font-weight: bold; }
+        .category-row td { background: #eef1f4; font-weight: bold; }
         .center { text-align: center; }
         .right { text-align: right; }
         .result-grid { width: 100%; border-collapse: collapse; margin-bottom: 8px; }

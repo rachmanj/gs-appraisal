@@ -42,7 +42,7 @@ class MatrixController extends Controller
         return view('matrix.index', compact('appraisalYear', 'valuesByKpi', 'evidenceByKpi'));
     }
 
-    public function edit(Kpi $kpi, int $month): View
+    public function edit(Request $request, Kpi $kpi, int $month): View
     {
         abort_if($month < 1 || $month > 12, 404);
 
@@ -63,7 +63,13 @@ class MatrixController extends Controller
             ->limit(10)
             ->get();
 
-        return view('matrix.cell', compact('kpi', 'year', 'month', 'value', 'evidenceFiles', 'history'));
+        $data = compact('kpi', 'year', 'month', 'value', 'evidenceFiles', 'history');
+
+        if ($request->boolean('modal') || $request->header('X-Requested-With') === 'XMLHttpRequest') {
+            return view('matrix._cell_body', array_merge($data, ['modal' => true]));
+        }
+
+        return view('matrix.cell', $data);
     }
 
     public function update(Request $request, Kpi $kpi, int $month): RedirectResponse

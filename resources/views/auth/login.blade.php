@@ -16,7 +16,7 @@
         <div class="alert alert-success">{{ session('status') }}</div>
     @endif
 
-    <div style="max-width: 380px; margin: 60px auto;">
+    <div class="login-box">
         <div class="card">
             <h1>Login</h1>
             <form method="POST" action="{{ route('login') }}">
