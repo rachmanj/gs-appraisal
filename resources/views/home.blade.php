@@ -1,0 +1,27 @@
+@extends('layouts.app')
+
+@section('title', 'Beranda — GS Appraisal')
+
+@section('content')
+    <h1>Daftar Tahun</h1>
+
+    @forelse ($years as $year)
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong>{{ $year->year }}</strong>
+                    <span class="muted">{{ $year->division?->name }}</span>
+                    <span class="badge {{ $year->isArchived() ? 'badge-archived' : 'badge-open' }}">
+                        {{ $year->isArchived() ? 'Arsip' : 'Berjalan' }}
+                    </span>
+                </div>
+                <div>
+                    <span class="muted">{{ $year->kpis_count }} KPI</span>
+                    <a class="btn" href="{{ route('years.show', $year->year) }}">Master</a>
+                </div>
+            </div>
+        </div>
+    @empty
+        <p class="muted">Belum ada tahun. Jalankan <code>php artisan gs:import-2025</code> untuk mengimpor 2025.</p>
+    @endforelse
+@endsection

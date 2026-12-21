@@ -1,0 +1,88 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class GsAuthTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_admin_user_seeder_creates_admin_account(): void
+    {
+        $this->seed(\Database\Seeders\AdminUserSeeder::class);
+
+        $user = User::where('username', 'rachmanj')->first();
+
+        $this->assertNotNull($user);
+        $this->assertSame('admin', $user->role);
+    }
+
+    public function test_login_with_username_succeeds(): void
+    {
+        $this->makeAdmin();
+
+        $response = $this->post('/login', [
+            'username' => 'rachmanj',
+            'password' => 'secret-123',
+        ]);
+
+        $response->assertRedirect('/');
+        $this->assertAuthenticated();
+    }
+
+    public function test_login_with_wrong_password_fails(): void
+    {
+        $this->makeAdmin();
+
+        $response = $this->post('/login', [
+            'username' => 'rachmanj',
+            'password' => 'wrong-password',
+        ]);
+
+        $response->assertSessionHasErrors('username');
+        $this->assertGuest();
+    }
+
+    public function test_home_requires_login(): void
+    {
+        $this->get('/')->assertRedirect('/login');
+    }
+
+    public function test_staff_is_forbidden_from_master_page(): void
+    {
+        $staff = $this->makeStaff();
+
+        $this->actingAs($staff)
+            ->get('/years/2025')
+            ->assertForbidden();
+
+        $this->actingAs($staff)
+            ->get('/years/2025/kpi/1/edit')
+            ->assertForbidden();
+    }
+
+    private function makeAdmin(): User
+    {
+        return User::create([
+            'name' => 'Rachman Yulikiswanto',
+            'username' => 'rachmanj',
+            'email' => null,
+            'role' => 'admin',
+            'password' => 'secret-123',
+        ]);
+    }
+
+    private function makeStaff(): User
+    {
+        return User::create([
+            'name' => 'Staff Satu',
+            'username' => 'staff1',
+            'email' => null,
+            'role' => 'staff',
+            'password' => 'secret-123',
+        ]);
+    }
+}
