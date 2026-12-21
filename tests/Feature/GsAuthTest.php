@@ -4,11 +4,19 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class GsAuthTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Cache::flush();
+    }
 
     public function test_admin_user_seeder_creates_admin_account(): void
     {
@@ -66,6 +74,27 @@ class GsAuthTest extends TestCase
     public function test_home_requires_login(): void
     {
         $this->get('/')->assertRedirect('/login');
+    }
+
+    public function test_login_dibatasi_setelah_terlalu_banyak_percobaan(): void
+    {
+        $this->makeAdmin();
+
+        $response = null;
+        for ($i = 1; $i <= 6; $i++) {
+            $response = $this->post('/login', [
+                'username' => 'rachmanj',
+                'password' => 'wrong-password',
+            ]);
+        }
+
+        $response->assertRedirect('/login');
+        $this->assertGuest();
+        $response->assertSessionHasErrors('username');
+        $this->assertStringContainsString(
+            'Terlalu banyak',
+            implode(' ', session('errors')->all()),
+        );
     }
 
     public function test_staff_is_forbidden_from_master_page(): void
