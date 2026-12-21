@@ -1,6 +1,6 @@
 # Spec — Aplikasi GS Performance Appraisal (Divisi)
 
-**Status:** Fase 1 selesai & terverifikasi 21 Des 2026 (commit `c86b57d`) — Fase 2-5 BELUM mulai. Belum ada deploy. Fase 1: 12 tes PHPUnit lulus (59 assertion); impor 2025 = 56 KPI, 5 kategori (27/18/7/1/3), 271 sel realisasi terisi (213 angka + 8 bulan + 50 teks NA/tanggal di raw_value), 210 rujukan evidence, 4 remarks; login username `rachmanj` HTTP 200; staf 403 di halaman master; arsip 2025 read-only + buka/tutup tercatat di change_logs.
+**Status:** Fase 1 & Fase 2 selesai & terverifikasi 21 Des 2026 (Fase 1 `c86b57d`, Fase 2 `0507fde`, 2b `b1a1d30` + `f3b8dc0`: 26 tes PHPUnit lulus / 120 assertion). Fase 3-5 BELUM mulai. Belum ada deploy.
 
 ---
 
