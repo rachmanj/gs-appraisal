@@ -16,6 +16,8 @@
 
     <div style="margin-bottom: 16px;">
         <a class="btn" href="{{ route('matrix.index', $appraisalYear->year) }}">Matriks</a>
+        <a class="btn" href="{{ route('print.pdf', $appraisalYear->year) }}" target="_blank">Cetak PDF</a>
+        <a class="btn" href="{{ route('export.xlsx', $appraisalYear->year) }}">Ekspor</a>
         <a class="btn btn-primary" href="{{ route('home') }}">Beranda</a>
     </div>
 

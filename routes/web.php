@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\EvidenceController;
+use App\Http\Controllers\ExportController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MatrixController;
+use App\Http\Controllers\PrintController;
 use App\Http\Controllers\SummaryController;
 use App\Http\Controllers\YearController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +20,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/years/{year}/matriks', [MatrixController::class, 'show'])->name('matrix.index');
     Route::get('/years/{year}/ringkasan', [SummaryController::class, 'show'])->name('summary.show');
+    Route::get('/years/{year}/cetak', [PrintController::class, 'cetak'])->name('print.pdf');
+    Route::get('/years/{year}/ekspor', [ExportController::class, 'ekspor'])->name('export.xlsx');
+    Route::get('/riwayat', [HistoryController::class, 'index'])->name('history.index');
     Route::get('/kpi/{kpi}/bulan/{month}', [MatrixController::class, 'edit'])->name('matrix.cell');
     Route::put('/kpi/{kpi}/bulan/{month}', [MatrixController::class, 'update'])->name('matrix.cell.update');
     Route::post('/kpi/{kpi}/bulan/{month}/bukti', [EvidenceController::class, 'store'])->name('evidence.store');

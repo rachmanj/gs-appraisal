@@ -36,6 +36,7 @@
     <nav>
         <a class="brand" href="{{ route('home') }}">GS Appraisal</a>
         <div>
+            <a href="{{ route('history.index') }}">Riwayat</a>
             <span class="muted" style="color:#d1d5db;">{{ auth()->user()->username }} ({{ auth()->user()->role }})</span>
             <form action="{{ route('logout') }}" method="POST" style="display:inline;">
                 @csrf
