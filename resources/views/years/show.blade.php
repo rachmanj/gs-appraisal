@@ -21,6 +21,10 @@
         GM Operation: {{ $appraisalYear->gm_operation_name ?: '-' }}
     </p>
 
+    <div style="margin-bottom: 16px;">
+        <a class="btn btn-primary" href="{{ route('matrix.index', $appraisalYear->year) }}">Matriks</a>
+    </div>
+
     @if (auth()->user()->isAdmin())
         <div style="margin-bottom: 16px;">
             @if ($appraisalYear->isArchived())

@@ -17,7 +17,10 @@
                 </div>
                 <div>
                     <span class="muted">{{ $year->kpis_count }} KPI</span>
-                    <a class="btn" href="{{ route('years.show', $year->year) }}">Master</a>
+                    <a class="btn btn-primary" href="{{ route('matrix.index', $year->year) }}">Matriks</a>
+                    @if (auth()->user()->isAdmin())
+                        <a class="btn" href="{{ route('years.show', $year->year) }}">Master KPI</a>
+                    @endif
                 </div>
             </div>
         </div>

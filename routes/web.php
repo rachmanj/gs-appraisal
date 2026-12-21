@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\EvidenceController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\MatrixController;
 use App\Http\Controllers\YearController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,6 +13,12 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->midd
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
+
+    Route::get('/years/{year}/matriks', [MatrixController::class, 'show'])->name('matrix.index');
+    Route::get('/kpi/{kpi}/bulan/{month}', [MatrixController::class, 'edit'])->name('matrix.cell');
+    Route::put('/kpi/{kpi}/bulan/{month}', [MatrixController::class, 'update'])->name('matrix.cell.update');
+    Route::post('/kpi/{kpi}/bulan/{month}/bukti', [EvidenceController::class, 'store'])->name('evidence.store');
+    Route::delete('/bukti/{evidenceFile}', [EvidenceController::class, 'destroy'])->name('evidence.destroy');
 
     Route::middleware('admin')->group(function () {
         Route::get('/years/{year}', [YearController::class, 'show'])->name('years.show');
