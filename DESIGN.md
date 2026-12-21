@@ -17,7 +17,7 @@ diatur lewat atribut `<html data-theme="light|dark">` dan CSS variable.
 | `--line-soft` | `#eef1f4` | garis antar baris tabel |
 | `--ink` | `#212529` | teks utama |
 | `--ink-secondary` | `#475569` | label, metadata |
-| `--ink-muted` | `#64748b` | keterangan kecil |
+| `--ink-muted` | `#566679` | keterangan kecil |
 | `--accent` | `#0f766e` | tombol utama, tautan aktif |
 | `--accent-hover` | `#115e59` | hover/aktif |
 | `--accent-tint` | `#f0fdfa` | latar sorotan ringan |
@@ -48,7 +48,8 @@ diatur lewat atribut `<html data-theme="light|dark">` dan CSS variable.
 
 ### Bukti kontras (WCAG AA)
 
-- Terang: `ink`/surface 15.43:1 · `ink-secondary`/surface 7.58:1 · `ink-muted`/surface 4.76:1 ·
+- Terang: `ink`/surface 15.43:1 · `ink-secondary`/surface 7.58:1 · `ink-muted`/surface 5.88:1 ·
+  `ink-muted`/canvas 5.43:1 · `ink-muted`/surface-alt 5.58:1 ·
   `on-accent`/accent 5.47:1 · `on-accent`/accent-hover 7.58:1 · `success` 5.02:1 · `warning` 5.02:1 · `danger` 6.47:1.
 - Gelap: teks utama ≥ 7:1, teks muted (`--ink-muted`) ≥ 4.5:1 di canvas, teks tombol (`--on-accent`) ≥ 4.5:1
   di atas aksen — semuanya lolos AA tanpa penyesuaian nilai.

@@ -111,6 +111,22 @@ class GsUiTest extends TestCase
         $this->assertStringContainsString('[data-theme="dark"]', $css);
     }
 
+    public function test_mobile_menu_css_hides_desktop_nav_in_media_query(): void
+    {
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString('@media (max-width: 860px)', $css);
+        $this->assertStringContainsString('.topbar nav.topbar-nav', $css);
+        $this->assertStringContainsString('display: none', $css);
+
+        $mediaPos = strpos($css, '@media (max-width: 860px)');
+        $navPos = strpos($css, '.topbar nav.topbar-nav', $mediaPos);
+
+        $this->assertNotFalse($mediaPos);
+        $this->assertNotFalse($navPos);
+        $this->assertGreaterThan($mediaPos, $navPos, '.topbar nav.topbar-nav harus berada di dalam blok media query');
+    }
+
     private function makeYear(string $status): AppraisalYear
     {
         $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);

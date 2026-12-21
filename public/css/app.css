@@ -8,7 +8,7 @@
     --line-soft: #eef1f4;
     --ink: #212529;
     --ink-secondary: #475569;
-    --ink-muted: #64748b;
+    --ink-muted: #566679;
     --accent: #0f766e;
     --accent-hover: #115e59;
     --accent-tint: #f0fdfa;
@@ -432,8 +432,9 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
 @media (max-width: 860px) {
     :root { --control-h: 44px; }
 
-    .topbar-nav { display: none; }
+    .topbar nav.topbar-nav { display: none; }
     .menu-toggle { display: inline-flex; }
+    .theme-toggle { height: 44px; width: 44px; }
     .topbar .topbar-user { display: none; }
 
     .btn { height: var(--control-h); }
