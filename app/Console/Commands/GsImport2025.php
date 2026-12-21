@@ -95,6 +95,7 @@ class GsImport2025 extends Command
                     'indikator' => (string) ($row['indikator'] ?? ''),
                     'target_number' => $target['target_number'],
                     'target_month' => $target['target_month'],
+                    'annual_realisasi' => $this->parseAnnualRealisasi($row['realisasi_2025'] ?? null),
                     'is_active' => true,
                 ]);
 
@@ -123,6 +124,21 @@ class GsImport2025 extends Command
         $this->printSummary();
 
         return self::SUCCESS;
+    }
+
+    private function parseAnnualRealisasi(mixed $value): ?float
+    {
+        if (is_int($value) || is_float($value)) {
+            return (float) $value;
+        }
+
+        $text = trim((string) $value);
+
+        if ($text === '' || ! is_numeric($text)) {
+            return null;
+        }
+
+        return (float) $text;
     }
 
     private function nextSortInCategory(KpiCategory $category, int $yearId): int

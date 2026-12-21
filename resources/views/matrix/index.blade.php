@@ -49,6 +49,7 @@
         @if (auth()->user()->isAdmin())
             <a class="btn" style="margin-left: 12px;" href="{{ route('years.show', $appraisalYear->year) }}">Master KPI</a>
         @endif
+        <a class="btn" style="margin-left: 12px;" href="{{ route('summary.show', $appraisalYear->year) }}">Ringkasan</a>
     </p>
 
     @if ($appraisalYear->isArchived())
