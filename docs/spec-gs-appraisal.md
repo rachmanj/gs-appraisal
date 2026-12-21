@@ -1,6 +1,6 @@
 # Spec — Aplikasi GS Performance Appraisal (Divisi)
 
-**Status:** Fase 1-4 selesai & terverifikasi 21 Des 2026 (56 tes / 233 assertion). Fase 5 (deploy vps-iwan2) **SIAP, BELUM DIEKSEKUSI**: Dockerfile php:8.4-apache + compose gs-app/gs-mysql + skrip `deploy/deploy_gs_vps_iwan2.sh` teruji lokal (container smoke: login 200, matriks/ringkasan/riwayat 200, cetak PDF 200; impor 56 KPI/271; 2026 tersalin; seeder admin OK); precheck host vps-iwan2 OK (port 3011 bebas, disk 426G, RAM 4,5 GB). Menunggu perintah "deploy" + keputusan hostname publik.
+**Status:** **Fase 1-5 SELESAI. LIVE 21 Des 2026** di vps-iwan2 sebagai `gs-app` (127.0.0.1:3011) + `gs-mysql`, publik **https://gs.koperasimaju.online** (tunnel `kop-maju`, ingress v3, CNAME `gs` dibuat). Verifikasi produksi: `/login` 200, login admin → 200, matriks/ringkasan 2025 & 2026 200, `dept_score` 0.9929, distribusi 21/8/5, cetak PDF 890.979 B, ekspor xlsx 11.140 B, `/riwayat` 200, tes **57 passed / 239 assertions** (Fase 5b: `POST /login` throttle 5/menit).
 
 ---
 
