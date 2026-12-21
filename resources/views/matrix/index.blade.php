@@ -3,6 +3,19 @@
 @section('title', 'Matriks KPI '.$appraisalYear->year.' — GS Appraisal')
 
 @section('content')
+    @if ($errors->any())
+        <div class="alert alert-error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    @if (session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+
     <style>
         .matrix-wrap { overflow: auto; max-height: 78vh; border: 1px solid #d1d5db; background: #fff; }
         table.matrix { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }

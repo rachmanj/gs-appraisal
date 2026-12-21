@@ -3,6 +3,19 @@
 @section('title', 'Master KPI '.$appraisalYear->year.' — GS Appraisal')
 
 @section('content')
+    @if ($errors->any())
+        <div class="alert alert-error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    @if (session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+
     <h1>Master KPI {{ $appraisalYear->year }}</h1>
 
     <p class="muted">

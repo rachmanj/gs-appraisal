@@ -46,6 +46,18 @@ class GsAuthTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_login_dengan_sandi_salah_menampilkan_pesan_galat(): void
+    {
+        $this->makeAdmin();
+
+        $this->from('/login')->post('/login', [
+            'username' => 'rachmanj',
+            'password' => 'salah',
+        ])->assertSessionHasErrors('username');
+
+        $this->get('/login')->assertSee('salah', false);
+    }
+
     public function test_home_requires_login(): void
     {
         $this->get('/')->assertRedirect('/login');

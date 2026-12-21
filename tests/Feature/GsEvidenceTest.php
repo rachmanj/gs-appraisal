@@ -70,6 +70,27 @@ class GsEvidenceTest extends TestCase
         $this->assertSame(0, EvidenceFile::count());
     }
 
+    public function test_unggah_file_tak_valid_menampilkan_galat(): void
+    {
+        Storage::fake('evidence');
+
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id);
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $this->actingAs($staff)
+            ->post("/kpi/{$kpi->id}/bulan/1/bukti", [
+                'bukti' => [
+                    UploadedFile::fake()->create('virus.exe', 10, 'application/x-msdownload'),
+                ],
+            ])
+            ->assertSessionHasErrors('bukti.0');
+
+        $this->actingAs($staff)
+            ->get("/kpi/{$kpi->id}/bulan/1")
+            ->assertSee('bukti', false);
+    }
+
     public function test_exe_file_is_rejected(): void
     {
         Storage::fake('evidence');

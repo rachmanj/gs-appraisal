@@ -3,6 +3,19 @@
 @section('title', 'Login — GS Appraisal')
 
 @section('content')
+    @if ($errors->any())
+        <div class="alert alert-error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    @if (session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+
     <div style="max-width: 380px; margin: 60px auto;">
         <div class="card">
             <h1>Login</h1>
