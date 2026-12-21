@@ -1,6 +1,6 @@
 # Spec — Aplikasi GS Performance Appraisal (Divisi)
 
-**Status:** draft, menunggu izin mulai (Iwan) — 21 Des 2026 19:45 WITA. Belum ada kode, belum ada repo.
+**Status:** izin mulai diberikan Iwan (21 Des 2026) · Fase 1 sedang dikerjakan (agent code_task di repo `~/gs-appraisal`); Fase 2-5 BELUM mulai. Belum ada deploy.
 
 ---
 
