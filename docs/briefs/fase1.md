@@ -5,6 +5,8 @@ Kerjakan **Fase 1** dari spec `docs/spec-gs-appraisal.md` (baca dulu). Jangan me
 ## Keadaan repo sekarang
 - Laravel 12 (PHP 8.5, MySQL), sudah `composer install`, DB lokal `gs_appraisal` aktif, `.env` sudah terisi, migrasi default sudah jalan.
 - `docs/spec-gs-appraisal.md` = spec lengkap (keputusan K1–K15).
+- **Catatan izin:** JANGAN membaca berkas `.env` (opencode menolak baca `.env` dan tugas gagal). `GS_ADMIN_PASSWORD` sudah ada di `.env` dan `.env.example` (ditambahkan Lead); seeder cukup membaca `env('GS_ADMIN_PASSWORD', 'gs-admin-2026')`.
+- **Catatan DB lokal:** MySQL `gs_appraisal` boleh dimigrasi/diisi dari perintah artisan; tes memakai SQLite `:memory:` (phpunit.xml).
 - `docs/data/kpi_2025.json` (juga disalin ke `database/data/kpi_2025.json`) = hasil ekstraksi xlsb: 56 KPI, tiap KPI: `excel_row, category, plan_activity, satuan, indikator, target, realisasi_2025, score, months{Jan..Des:{realisasi, evidence, remarks}}`. Nilai `realisasi` bisa angka, `""`, `"na"/"NA"`, tanggal teks (`15/1/2025`), atau nama bulan (`Januari`) untuk satuan Month.
 
 ## Yang harus dibuat
