@@ -1,6 +1,6 @@
 # Spec — Aplikasi GS Performance Appraisal (Divisi)
 
-**Status:** Fase 1-4 selesai & terverifikasi 21 Des 2026 (Fase 1 `c86b57d`, Fase 2 `0507fde`/`b1a1d30`/`f3b8dc0`, Fase 3 `60fc6d7`-`156df17`, Fase 4 PDF+riwayat+ekspor: 56 tes PHPUnit lulus / 233 assertion). Fase 5 (deploy) BELUM, menunggu izin Iwan.
+**Status:** Fase 1-4 selesai & terverifikasi 21 Des 2026 (56 tes / 233 assertion). Fase 5 (deploy vps-iwan2) **SIAP, BELUM DIEKSEKUSI**: Dockerfile php:8.4-apache + compose gs-app/gs-mysql + skrip `deploy/deploy_gs_vps_iwan2.sh` teruji lokal (container smoke: login 200, matriks/ringkasan/riwayat 200, cetak PDF 200; impor 56 KPI/271; 2026 tersalin; seeder admin OK); precheck host vps-iwan2 OK (port 3011 bebas, disk 426G, RAM 4,5 GB). Menunggu perintah "deploy" + keputusan hostname publik.
 
 ---
 
