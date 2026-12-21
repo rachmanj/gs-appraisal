@@ -1,0 +1,40 @@
+services:
+  gs-mysql:
+    image: mysql:8.0
+    container_name: gs-mysql
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: gs_appraisal
+      MYSQL_USER: gs_user
+      MYSQL_PASSWORD: ${GS_DB_PASSWORD:?isi GS_DB_PASSWORD di .env}
+      MYSQL_ROOT_PASSWORD: ${GS_DB_ROOT_PASSWORD:?isi GS_DB_ROOT_PASSWORD di .env}
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  gs-app:
+    build:
+      context: ./src
+      dockerfile: Dockerfile
+    container_name: gs-app
+    restart: unless-stopped
+    depends_on:
+      gs-mysql:
+        condition: service_healthy
+    env_file: ./env
+    ports:
+      - "127.0.0.1:3011:80"
+    volumes:
+      - ./evidence:/var/www/html/storage/app/evidence
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/login || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
