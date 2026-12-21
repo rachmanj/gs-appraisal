@@ -50,12 +50,17 @@ class GsAuthTest extends TestCase
     {
         $this->makeAdmin();
 
-        $this->from('/login')->post('/login', [
+        $response = $this->followingRedirects()->from('/login')->post('/login', [
             'username' => 'rachmanj',
             'password' => 'salah',
-        ])->assertSessionHasErrors('username');
+        ]);
 
-        $this->get('/login')->assertSee('salah', false);
+        $response->assertSee('Username atau kata sandi salah.');
+        $this->assertSame(
+            2,
+            substr_count($response->getContent(), 'Username atau kata sandi salah.'),
+            'Galat harus tampil dari layout dan dari blok login.'
+        );
     }
 
     public function test_home_requires_login(): void
