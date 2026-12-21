@@ -1,6 +1,6 @@
 # Spec — Aplikasi GS Performance Appraisal (Divisi)
 
-**Status:** Fase 1, 2, 3 selesai & terverifikasi 21 Des 2026 (Fase 1 `c86b57d`, Fase 2 `0507fde`/`b1a1d30`/`f3b8dc0`, Fase 3 `60fc6d7`-`0aca730` + 3d; 51 tes PHPUnit lulus / 206 assertion). Fase 4-5 BELUM mulai. Belum ada deploy.
+**Status:** Fase 1-4 selesai & terverifikasi 21 Des 2026 (Fase 1 `c86b57d`, Fase 2 `0507fde`/`b1a1d30`/`f3b8dc0`, Fase 3 `60fc6d7`-`156df17`, Fase 4 PDF+riwayat+ekspor: 56 tes PHPUnit lulus / 233 assertion). Fase 5 (deploy) BELUM, menunggu izin Iwan.
 
 ---
 
