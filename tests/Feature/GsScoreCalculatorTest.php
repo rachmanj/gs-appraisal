@@ -57,6 +57,59 @@ class GsScoreCalculatorTest extends TestCase
         ], $result['distribution']);
     }
 
+    public function test_row_26_uses_annual_realisasi_override(): void
+    {
+        $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();
+
+        $year = AppraisalYear::where('year', 2025)->firstOrFail();
+
+        $kpi = $year->kpis()
+            ->where('plan_activity', 'like', 'Harus dilaporkan%')
+            ->firstOrFail();
+
+        $this->assertEqualsWithDelta(100.0, $this->calculator->annualRealization($kpi), 1e-9);
+        $this->assertEqualsWithDelta(1.02, $this->calculator->kpiScore($kpi), 1e-9);
+    }
+
+    public function test_row_64_npi_uses_annual_realisasi_override(): void
+    {
+        $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();
+
+        $year = AppraisalYear::where('year', 2025)->firstOrFail();
+
+        $kpi = $year->kpis()
+            ->where('plan_activity', 'NPI')
+            ->firstOrFail();
+
+        $this->assertEqualsWithDelta(1.0, $this->calculator->annualRealization($kpi), 1e-9);
+        $this->assertEqualsWithDelta(1.018, $this->calculator->kpiScore($kpi), 1e-9);
+    }
+
+    public function test_annual_realisasi_overrides_monthly_and_falls_back_when_empty(): void
+    {
+        $kpi = $this->makeKpi(
+            ['satuan' => '%', 'indikator' => 'A(-)', 'target_number' => 100, 'annual_realisasi' => 50],
+            [1 => 10, 2 => 20]
+        );
+
+        $this->assertEqualsWithDelta(50.0, $this->calculator->annualRealization($kpi), 1e-9);
+
+        $kpi->update(['annual_realisasi' => null]);
+        $kpi = $kpi->fresh(['monthValues']);
+
+        $this->assertEqualsWithDelta(15.0, $this->calculator->annualRealization($kpi), 1e-9);
+    }
+
+    public function test_copy_year_does_not_copy_annual_realisasi(): void
+    {
+        $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();
+        $this->artisan('gs:copy-year', ['from' => 2025, 'to' => 2026])->assertSuccessful();
+
+        $year = AppraisalYear::where('year', 2026)->firstOrFail();
+
+        $this->assertSame(0, $year->kpis()->whereNotNull('annual_realisasi')->count());
+    }
+
     public function test_month_kpis_with_march_target_score_1_05(): void
     {
         $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();

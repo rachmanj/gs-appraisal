@@ -17,9 +17,16 @@ class KpiScoreCalculator
 
     /**
      * F — realisasi tahunan per KPI.
+     *
+     * Kolom F Excel (`annual_realisasi`) adalah override: bila terisi, nilainya
+     * menang atas hitungan bulanan. Bila null, F dihitung dari nilai bulanan.
      */
     public function annualRealization(Kpi $kpi): int|float|null
     {
+        if ($kpi->annual_realisasi !== null) {
+            return (float) $kpi->annual_realisasi;
+        }
+
         $satuan = strtoupper(trim((string) $kpi->satuan));
 
         if ($satuan === 'MONTH') {
@@ -48,10 +55,6 @@ class KpiScoreCalculator
             if ($indikator === 'S(-)' || $indikator === 'S(+)') {
                 return $values->sum();
             }
-        }
-
-        if ($kpi->annual_realisasi !== null) {
-            return (float) $kpi->annual_realisasi;
         }
 
         return null;

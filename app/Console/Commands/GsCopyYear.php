@@ -78,6 +78,7 @@ class GsCopyYear extends Command
                     'indikator' => $kpi->indikator,
                     'target_number' => $kpi->target_number,
                     'target_month' => $kpi->target_month,
+                    'annual_realisasi' => null,
                     'is_active' => $kpi->is_active,
                 ]);
             }
