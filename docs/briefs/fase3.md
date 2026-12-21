@@ -2,6 +2,8 @@
 
 Kerjakan **Fase 3** dari `docs/spec-gs-appraisal.md` §5 (rumus) dan §6 (halaman Ringkasan). Fase 1-2 sudah selesai (26 tes lulus). **Jangan deploy/push.** Jangan kerjakan Fase 4 (PDF/ekspor) kecuali tautan ringkasan.
 
+> **PENTING (jangan diulang):** JANGAN membaca/menyentuh berkas `.env` — opencode menolaknya dan seluruh pekerjaan berhenti (`permission requested: read (.env); auto-rejecting`). Sandi admin sudah ada di `database/seeders/AdminUserSeeder.php`; untuk tes pakai helper di `tests/Feature/GsAuthTest.php` (`makeAdmin`/`makeStaff`). Baca hanya berkas di `app/`, `database/`, `resources/`, `routes/`, `tests/`, `docs/`.
+
 ## 1. `app/Services/KpiScoreCalculator.php` — replikasi PERSIS rumus Excel
 Semua persen sebagai desimal (112% = 1.12). Bulan 1..12; nama bulan Indonesia dari `App\Support\IndonesianMonth`.
 
