@@ -19,7 +19,7 @@ class Kpi extends Model
             'sort' => 'integer',
             'target_number' => 'decimal:4',
             'target_month' => 'integer',
-            'annual_realisasi' => 'decimal:4',
+            'annual_realisasi' => 'float',
             'is_active' => 'boolean',
         ];
     }

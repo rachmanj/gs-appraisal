@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('kpis', function (Blueprint $table) {
-            $table->decimal('annual_realisasi', 14, 4)->nullable()->after('target_month');
+            $table->double('annual_realisasi')->nullable()->after('target_month');
         });
     }
 
