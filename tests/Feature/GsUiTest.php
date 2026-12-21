@@ -89,6 +89,18 @@ class GsUiTest extends TestCase
         $response->assertSee('<!DOCTYPE', false);
     }
 
+    public function test_matrix_sticky_columns_disabled_in_mobile_media_query(): void
+    {
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $mediaPos = strpos($css, '@media (max-width: 860px)');
+        $staticPos = strpos($css, 'position: static', $mediaPos);
+
+        $this->assertNotFalse($mediaPos);
+        $this->assertNotFalse($staticPos);
+        $this->assertGreaterThan($mediaPos, $staticPos, '.cat/.plan harus position: static di dalam blok media query');
+    }
+
     public function test_matrix_and_login_markup_leak_no_raw_hex(): void
     {
         $login = $this->get('/login');

@@ -440,6 +440,20 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
     .btn { height: var(--control-h); }
     input[type="text"], input[type="password"], input[type="number"],
     input[type="date"], textarea, select { min-height: var(--control-h); }
+
+    .cat, .plan, .sat, .ind, .tgt {
+        position: static;
+        min-width: auto;
+        width: auto;
+        max-width: none;
+    }
+
+    table.matrix td.m a {
+        min-height: var(--control-h);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
 }
 
 /* ---------- Login (gelap, tidak ikut tema) ---------- */
