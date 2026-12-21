@@ -1,6 +1,6 @@
 # Spec — Aplikasi GS Performance Appraisal (Divisi)
 
-**Status:** Fase 1 & Fase 2 selesai & terverifikasi 21 Des 2026 (Fase 1 `c86b57d`, Fase 2 `0507fde`, 2b `b1a1d30` + `f3b8dc0`: 26 tes PHPUnit lulus / 120 assertion). Fase 3-5 BELUM mulai. Belum ada deploy.
+**Status:** Fase 1, 2, 3 selesai & terverifikasi 21 Des 2026 (Fase 1 `c86b57d`, Fase 2 `0507fde`/`b1a1d30`/`f3b8dc0`, Fase 3 `60fc6d7`-`0aca730` + 3d; 51 tes PHPUnit lulus / 206 assertion). Fase 4-5 BELUM mulai. Belum ada deploy.
 
 ---
 
@@ -71,6 +71,8 @@ Diverifikasi dari 117 sel berformula di workbook. Semua persen ditulis desimal (
 9. selain itu → skor kosong.
 
 **Perbaikan yang disepakati (K5a):** daftar bulan Excel (`BE9:BE17`) hanya 9 bulan (Maret, Mei, Agustus hilang) → 3 baris ber-#N/A. Di aplikasi semua **12 bulan** lengkap. Hasil untuk 2025: baris 45 (Perpanjangan Lisensi SAP B1), 51 (Aplikasi Adikara MOCA), 53 (Aplikasi Daily Production Report / DPR) jadi **1.05**; hitungan rating **21 OUTSTANDING · 8 EXCEED · 0 MEET EXPECTATION · 0 NEED IMPROVEMENT · 5 FAILED** (dari 34 KPI yang skornya terisi).
+
+**Override F (ditemukan saat Fase 3):** kolom realisasi tahunan F bisa berisi angka manual yang berbeda dari hitungan bulanan — di workbook 2025 ada dua kasus: baris 26 "Harus dilaporkan pada bulan berikutnya…" (bulanan Jan–Sep 0, tetapi F = 100 manual → skor 1,02) dan baris 64 "NPI" (tanpa nilai bulanan, F = 1 manual → skor 1,018). Karena itu aplikasi menyimpan `kpis.annual_realisasi` sebagai **override**: bila terisi, F memakai nilai itu; bila kosong, F dihitung dari 12 bulan (Month = bulan pertama, A = AVERAGE, S = SUM). Impor 2025 mengisi override dari kolom F Excel; tahun baru (`gs:copy-year`) membawa override NULL.
 
 **Blok RESULT**
 - `dept_score` = **AVERAGE** semua G KPI **kecuali kategori Audit Rating** (termasuk Cost Performance: BOTO/NPI/FF).

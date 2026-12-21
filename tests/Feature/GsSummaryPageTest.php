@@ -72,6 +72,54 @@ class GsSummaryPageTest extends TestCase
         $this->assertSame($admin->id, $log->user_id);
     }
 
+    public function test_save_only_dates_keeps_existing_names(): void
+    {
+        $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();
+        $this->artisan('gs:copy-year', ['from' => 2025, 'to' => 2026])->assertSuccessful();
+
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)->post('/years/2026/signatories', [
+            'manager_signed_date' => '2026-01-15',
+            'gm_operation_signed_date' => '2026-01-16',
+            'finance_director_signed_date' => '2026-01-17',
+            'operation_director_signed_date' => '2026-01-18',
+        ])->assertRedirect('/years/2026/ringkasan');
+
+        $year = AppraisalYear::where('year', 2026)->first();
+
+        $this->assertSame('RACHMAN YULIKISWANTO', $year->manager_name);
+        $this->assertSame('ACHMAD FAONIZAN', $year->gm_operation_name);
+        $this->assertSame('M. REZA', $year->finance_director_name);
+        $this->assertSame('AGUS TRIYANTO', $year->operation_director_name);
+    }
+
+    public function test_save_single_date_keeps_other_dates(): void
+    {
+        $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();
+        $this->artisan('gs:copy-year', ['from' => 2025, 'to' => 2026])->assertSuccessful();
+
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)->post('/years/2026/signatories', [
+            'manager_signed_date' => '2026-01-15',
+            'gm_operation_signed_date' => '2026-01-16',
+            'finance_director_signed_date' => '2026-01-17',
+            'operation_director_signed_date' => '2026-01-18',
+        ])->assertRedirect('/years/2026/ringkasan');
+
+        $this->actingAs($admin)->post('/years/2026/signatories', [
+            'manager_signed_date' => '2026-02-20',
+        ])->assertRedirect('/years/2026/ringkasan');
+
+        $year = AppraisalYear::where('year', 2026)->first();
+
+        $this->assertSame('2026-02-20', $year->manager_signed_date->format('Y-m-d'));
+        $this->assertSame('2026-01-16', $year->gm_operation_signed_date->format('Y-m-d'));
+        $this->assertSame('2026-01-17', $year->finance_director_signed_date->format('Y-m-d'));
+        $this->assertSame('2026-01-18', $year->operation_director_signed_date->format('Y-m-d'));
+    }
+
     public function test_signatories_rejected_for_archived_year(): void
     {
         $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();

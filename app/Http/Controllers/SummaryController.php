@@ -61,16 +61,33 @@ class SummaryController extends Controller
 
         $old = $this->signatorySnapshot($appraisalYear);
 
-        $appraisalYear->update([
-            'manager_name' => $data['manager_name'] ?? null,
-            'gm_operation_name' => $data['gm_operation_name'] ?? null,
-            'finance_director_name' => $data['finance_director_name'] ?? null,
-            'operation_director_name' => $data['operation_director_name'] ?? null,
-            'manager_signed_date' => $this->optionalDate($data['manager_signed_date'] ?? null),
-            'gm_operation_signed_date' => $this->optionalDate($data['gm_operation_signed_date'] ?? null),
-            'finance_director_signed_date' => $this->optionalDate($data['finance_director_signed_date'] ?? null),
-            'operation_director_signed_date' => $this->optionalDate($data['operation_director_signed_date'] ?? null),
-        ]);
+        $updates = [];
+
+        foreach ([
+            'manager_name',
+            'gm_operation_name',
+            'finance_director_name',
+            'operation_director_name',
+        ] as $key) {
+            if (array_key_exists($key, $data)) {
+                $updates[$key] = $data[$key];
+            }
+        }
+
+        foreach ([
+            'manager_signed_date',
+            'gm_operation_signed_date',
+            'finance_director_signed_date',
+            'operation_director_signed_date',
+        ] as $key) {
+            if (array_key_exists($key, $data)) {
+                $updates[$key] = $this->optionalDate($data[$key]);
+            }
+        }
+
+        if ($updates !== []) {
+            $appraisalYear->update($updates);
+        }
 
         ChangeLog::create([
             'year_id' => $appraisalYear->id,
