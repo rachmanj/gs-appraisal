@@ -362,12 +362,13 @@ table.matrix th.ytd, table.matrix td.ytd { min-width: 140px; text-align: right; 
 table.matrix td.ytd a { display: block; text-decoration: none; color: inherit; min-height: 18px; }
 
 .cat { position: sticky; left: 0; width: 150px; min-width: 150px; max-width: 150px; background: var(--surface-alt) !important; font-weight: 600; z-index: 4; }
-.plan { position: sticky; left: 0; width: 300px; min-width: 300px; max-width: 300px; background: var(--surface) !important; z-index: 4; }
-.sat { position: sticky; left: 300px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: center; }
-.ind { position: sticky; left: 380px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: center; }
-.tgt { position: sticky; left: 460px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: right; }
+.no { position: sticky; left: 0; width: 44px; min-width: 44px; max-width: 44px; background: var(--surface) !important; z-index: 4; text-align: right; }
+.plan { position: sticky; left: 44px; width: 300px; min-width: 300px; max-width: 300px; background: var(--surface) !important; z-index: 4; }
+.sat { position: sticky; left: 344px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: center; }
+.ind { position: sticky; left: 424px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: center; }
+.tgt { position: sticky; left: 504px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: right; }
 
-table.matrix thead th.cat, table.matrix thead th.plan, table.matrix thead th.sat,
+table.matrix thead th.cat, table.matrix thead th.no, table.matrix thead th.plan, table.matrix thead th.sat,
 table.matrix thead th.ind, table.matrix thead th.tgt { background: var(--surface-alt) !important; z-index: 8; }
 
 table.matrix td.m a { display: block; text-decoration: none; color: inherit; min-height: 18px; }
@@ -547,7 +548,7 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
     input[type="text"], input[type="password"], input[type="number"],
     input[type="date"], textarea, select { min-height: var(--control-h); }
 
-    .cat, .plan, .sat, .ind, .tgt {
+    .cat, .no, .plan, .sat, .ind, .tgt {
         position: static;
         min-width: auto;
         width: auto;

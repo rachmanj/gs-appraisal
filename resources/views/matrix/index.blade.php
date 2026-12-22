@@ -45,6 +45,7 @@
                     <table class="matrix">
                         <thead>
                             <tr>
+                                <th class="no">No</th>
                                 <th class="plan">Plan Activity</th>
                                 <th class="sat">Satuan</th>
                                 <th class="ind">Indikator</th>
@@ -61,6 +62,7 @@
                         <tbody>
                             @foreach ($category->kpis as $kpi)
                                 <tr>
+                                    <td class="no">{{ $loop->iteration }}</td>
                                     <td class="plan">{{ $kpi->plan_activity }}</td>
                                     <td class="sat">{{ $kpi->satuan }}</td>
                                     <td class="ind">{{ $kpi->indikator }}</td>

@@ -254,7 +254,42 @@ class GsUiTest extends TestCase
         $response->assertDontSee('class="cat"', false);
 
         $css = file_get_contents(public_path('css/app.css'));
-        $this->assertMatchesRegularExpression('/\.plan\s*\{[^}]*left:\s*0\s*;/', $css);
+        $this->assertMatchesRegularExpression('/\.no\s*\{[^}]*left:\s*0\s*;/', $css);
+        $this->assertMatchesRegularExpression('/\.plan\s*\{[^}]*left:\s*44px\s*;/', $css);
+    }
+
+    public function test_matrix_number_column_restarts_per_category_table(): void
+    {
+        $year = $this->makeYear('open');
+        $catA = KpiCategory::create(['year_id' => $year->id, 'name' => 'Div Performance', 'sort' => 1]);
+        $catB = KpiCategory::create(['year_id' => $year->id, 'name' => 'People & Culture', 'sort' => 2]);
+
+        foreach ([$catA, $catB] as $category) {
+            for ($i = 1; $i <= 2; $i++) {
+                Kpi::create([
+                    'year_id' => $year->id,
+                    'category_id' => $category->id,
+                    'sort' => $i,
+                    'plan_activity' => 'KPI '.$i,
+                    'satuan' => 'Day',
+                    'indikator' => 'A(-)',
+                    'target_number' => 5,
+                    'target_month' => null,
+                    'is_active' => true,
+                ]);
+            }
+        }
+
+        $admin = $this->makeUser('admin', 'rachmanj');
+
+        $response = $this->actingAs($admin)->get("/years/{$year->year}/matriks");
+
+        $response->assertOk();
+        $response->assertSee('>No</th>', false);
+
+        $html = $response->getContent();
+        $this->assertSame(2, substr_count($html, '<td class="no">1</td>'));
+        $this->assertSame(2, substr_count($html, '<td class="no">2</td>'));
     }
 
     public function test_bukti_panel_markup_has_paste_help_and_ready_list(): void
