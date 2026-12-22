@@ -314,8 +314,11 @@
             headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
         }).then(parseResponse).then(function (res) {
             if (res.ok) { location.reload(); }
+            else if (res.status === 419) { renderErrors({ _: ['Sesi kedaluwarsa, muat ulang halaman.'] }); }
             else if (res.status === 422 && res.data && res.data.errors) { renderErrors(res.data.errors); }
             else { renderErrors({ _: ['Penyimpanan gagal.'] }); }
+        }).catch(function () {
+            renderErrors({ _: ['Gagal menyimpan. Periksa koneksi lalu coba lagi.'] });
         });
     }
 
@@ -327,8 +330,11 @@
             headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
         }).then(parseResponse).then(function (res) {
             if (res.ok) { if (currentUrl) fetchModal(currentUrl); }
+            else if (res.status === 419) { renderErrors({ _: ['Sesi kedaluwarsa, muat ulang halaman.'] }); }
             else if (res.status === 422 && res.data && res.data.errors) { renderErrors(res.data.errors); }
             else { renderErrors({ _: ['Unggah gagal.'] }); }
+        }).catch(function () {
+            renderErrors({ _: ['Gagal menyimpan. Periksa koneksi lalu coba lagi.'] });
         });
     }
 
@@ -341,7 +347,10 @@
             headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
         }).then(function (r) {
             if (r.ok) { if (currentUrl) fetchModal(currentUrl); }
+            else if (r.status === 419) { renderErrors({ _: ['Sesi kedaluwarsa, muat ulang halaman.'] }); }
             else { renderErrors({ _: ['Hapus gagal.'] }); }
+        }).catch(function () {
+            renderErrors({ _: ['Gagal menyimpan. Periksa koneksi lalu coba lagi.'] });
         });
     }
 
