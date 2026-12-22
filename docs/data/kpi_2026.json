@@ -10,63 +10,63 @@
   "score": 0.7783333333333334,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 6.0,
+    "evidence": "JAN!B160",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "FEB!B140",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "MAR!B213",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 2.0,
+    "evidence": "APR!B140",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 7.0,
+    "evidence": "MEI!B151",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "JUN!B167",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "JUL!B1",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "AGT!A223",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 2.0,
+    "evidence": "SEP!A181",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 2.0,
+    "evidence": "OKT!A247",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 5.0,
+    "evidence": "NOV!A180",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 2.0,
+    "evidence": "DES!A202",
     "remarks": ""
    }
   }
@@ -82,63 +82,63 @@
   "score": 0.9366666666666668,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 4.0,
+    "evidence": "JAN!B206",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "FEB!B186",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "MAR!B259",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "APR!B186",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 5.0,
+    "evidence": "MEI!B197",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "JUN!B213",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "JUL!B47",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "AGT!A263",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "SEP!A224",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "OKT!A281",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "NOV!A224",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "DES!A235",
     "remarks": ""
    }
   }
@@ -154,62 +154,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "APR!L299",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "OKT!A322",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -226,62 +226,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "APR!L299",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "OKT!A322",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -298,62 +298,62 @@
   "score": 1.02,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "JUN!A432",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -370,62 +370,62 @@
   "score": 0.9200000000000002,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 2.0,
+    "evidence": "SEP!A257",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -442,62 +442,62 @@
   "score": 1.02,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "FEB!A347",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -514,62 +514,62 @@
   "score": 1.02,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "FEB!A347",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -586,62 +586,62 @@
   "score": 0.7200000000000001,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 4.0,
+    "evidence": "JUN!B274",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -658,62 +658,62 @@
   "score": 1.02,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "MEI!A400",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -730,62 +730,62 @@
   "score": 1.02,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "MEI!A400",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -799,65 +799,65 @@
   "indikator": "A(-)",
   "target": "Maret",
   "realisasi_2026": "",
-  "score": 0.7,
+  "score": "0x2a",
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "NOVEMBER",
+    "evidence": "NOV!A259",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -874,64 +874,64 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -2.0,
+    "evidence": "JAN!A1",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -2.0,
+    "evidence": "FEB!A1",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -1.0,
+    "evidence": "MAR!A1",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -2.0,
+    "evidence": "APR!A1",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -3.0,
+    "evidence": "MEI!A1",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -3.0,
+    "evidence": "JUN!A1",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
-    "remarks": ""
+    "remarks": "Trial submit AP Invoice melalui DDS"
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
-    "remarks": ""
+    "remarks": "Trial submit AP Invoice melalui DDS"
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
-    "remarks": ""
+    "remarks": "Trial submit AP Invoice melalui DDS"
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
-    "remarks": ""
+    "remarks": "Trial submit AP Invoice melalui DDS"
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
-    "remarks": ""
+    "remarks": "Trial submit AP Invoice melalui DDS"
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
-    "remarks": ""
+    "remarks": "Trial submit AP Invoice melalui DDS"
    }
   }
  },
@@ -946,63 +946,63 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -9.0,
+    "evidence": "JAN!A17",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -8.0,
+    "evidence": "FEB!A17",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -6.0,
+    "evidence": "MAR!A17",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -4.0,
+    "evidence": "APR!A12",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -4.0,
+    "evidence": "MEI!A11",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -3.0,
+    "evidence": "JUN!A12",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -5.0,
+    "evidence": "JUL!B133",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -8.0,
+    "evidence": "AGT!A2",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -5.0,
+    "evidence": "SEP!A2",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -8.0,
+    "evidence": "OKT!A46",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -12.0,
+    "evidence": "NOV!A93",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "DES!A2",
     "remarks": ""
    }
   }
@@ -1018,63 +1018,63 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -9.0,
+    "evidence": "JAN!A17",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -8.0,
+    "evidence": "FEB!A17",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -6.0,
+    "evidence": "MAR!A17",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -4.0,
+    "evidence": "APR!A12",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -4.0,
+    "evidence": "MEI!A11",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -3.0,
+    "evidence": "JUN!A12",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -5.0,
+    "evidence": "JUL!B133",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -8.0,
+    "evidence": "AGT!A2",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -5.0,
+    "evidence": "SEP!A2",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -8.0,
+    "evidence": "OKT!A46",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -12.0,
+    "evidence": "NOV!A93",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "DES!A2",
     "remarks": ""
    }
   }
@@ -1120,32 +1120,32 @@
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -1162,62 +1162,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Jan'B253",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Feb''B233",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Mart''B327",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Apr'B328",
     "remarks": ""
    },
    "Mei": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "Mei'B329",
     "remarks": ""
    },
    "Jun": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "Juni'B356",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "Juli'B330",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "Agust'B194",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -1234,62 +1234,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Jan'B286",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Feb'B271",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "MART'B346",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Apr'B250",
     "remarks": ""
    },
    "Mei": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "Mei'B252",
     "remarks": ""
    },
    "Jun": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "Jun'B330",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "Juli'B300",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "AgustB168",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -1307,61 +1307,61 @@
   "months": {
    "Jan": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "na",
     "remarks": ""
    },
    "Feb": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "na",
     "remarks": ""
    },
    "Mar": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "na",
     "remarks": ""
    },
    "Apr": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "na",
     "remarks": ""
    },
    "Mei": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "na",
     "remarks": ""
    },
    "Jun": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "na",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "na",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "na",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "na",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "na",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "na",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -1378,62 +1378,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "JAN'B270",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Feb'B253",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Mart'B306",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "APR'B233",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Mei'B309",
     "remarks": ""
    },
    "Jun": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "Juni 'B383",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "Juli 'B275",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "Agust 'B144",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "Sept'B145",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "na",
+    "evidence": "Okt B210",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -1450,28 +1450,28 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Jan'B303",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Feb'B288",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Mart'B364",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "APR'B270",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Mei 'B244",
     "remarks": ""
    },
    "Jun": {
@@ -1480,32 +1480,32 @@
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -1552,32 +1552,32 @@
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -1594,62 +1594,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Jan'B253",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Feb''B233",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "Mart''B327",
     "remarks": ""
    },
    "Apr": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "Apr'B328",
     "remarks": ""
    },
    "Mei": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "Mei'B329",
     "remarks": ""
    },
    "Jun": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "Juni'B356",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -1666,63 +1666,63 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -2.0,
+    "evidence": "JAN!G89",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -1.0,
+    "evidence": "FEB!G60",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "MAR!J75",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 4.0,
+    "evidence": "APR!H33",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "MEI!E36",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "JUN!F38",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "JUL!K187",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 2.0,
+    "evidence": "AGT!K64",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -9.0,
+    "evidence": "SEP!K60",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -1.0,
+    "evidence": "OKT!K128",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "NOV!L4",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "DES!G101",
     "remarks": ""
    }
   }
@@ -1738,63 +1738,63 @@
   "score": 0.9950000000000001,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -1.0,
+    "evidence": "JAN!U89",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "FEB!V60",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -4.0,
+    "evidence": "MAR!AA75",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 12.0,
+    "evidence": "APR!V32",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 6.0,
+    "evidence": "MEI!O36",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "JUN!P38",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 10.0,
+    "evidence": "JUL!K187",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -1.0,
+    "evidence": "AGT!K64",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "SEP!K60",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -6.0,
+    "evidence": "OKT!K128",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -2.0,
+    "evidence": "NOV!L4",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -5.0,
+    "evidence": "DES!Q101",
     "remarks": ""
    }
   }
@@ -1810,63 +1810,63 @@
   "score": 1.02,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "JAN!U124",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "FEB!V101",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "MAR!AA125",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "APR!V72",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "MEI!P81",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "JUN!P82",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "JUL!K187",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "AGT!K64",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "SEP!K60",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "OKT!K128",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "NOV!L4",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "DES!Q143",
     "remarks": ""
    }
   }
@@ -1882,58 +1882,58 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "JAN!B371",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "FEB!B375",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "MAR!B421",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "APR!B362",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "MEI!B427",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "JUN!M462",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "JUL!BK28",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "AGT!A299",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "SEP!D279",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "OKT!A348",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "NOV!A295",
     "remarks": ""
    },
    "Des": {
@@ -1951,66 +1951,66 @@
   "indikator": "S(+)",
   "target": 100.0,
   "realisasi_2026": "",
-  "score": 0.72,
+  "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "JAN!B440",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 25.0,
+    "evidence": "FEB!E455",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 4.0,
+    "evidence": "MAR!C487",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 5.0,
+    "evidence": "APR!W421",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 13.0,
+    "evidence": "MEI!N501",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 16.0,
+    "evidence": "JUN!E541",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 7.0,
+    "evidence": "JUL!C413",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 12.0,
+    "evidence": "AGT!R375",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 8.0,
+    "evidence": "SEP!D336",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 5.0,
+    "evidence": "OKT!D415",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 5.0,
+    "evidence": "NOV!B365",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "DES!A264",
     "remarks": ""
    }
   }
@@ -2026,62 +2026,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
+    "realisasi": 3.0,
+    "evidence": "JUN!E711",
+    "remarks": "BO, 022C &017C"
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
+    "realisasi": 1.0,
+    "evidence": "JUL!L796",
+    "remarks": "025C"
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
+    "realisasi": 2.0,
+    "evidence": "OKT!D415",
+    "remarks": "HO, APS"
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -2098,58 +2098,58 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.94,
+    "evidence": "JAN!B457",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.95,
+    "evidence": "FEB!I531",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.99,
+    "evidence": "MAR!F522",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.92,
+    "evidence": "APR!E529",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "MEI!N550",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.94,
+    "evidence": "JUN!P568",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.62,
+    "evidence": "JUL!Q472",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "AGT!P438",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "SEP!A378",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.96,
+    "evidence": "OKT!A348",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.52,
+    "evidence": "NOV!O429",
     "remarks": ""
    },
    "Des": {
@@ -2170,58 +2170,58 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 98.92,
+    "evidence": "JAN!B495",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 98.92,
+    "evidence": "FEB!I500",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 98.6,
+    "evidence": "MAR!F522",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.12,
+    "evidence": "APR!E529",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 96.18,
+    "evidence": "MEI!N550",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 98.67,
+    "evidence": "JUN!P608",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.05,
+    "evidence": "JUL!Q472",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 99.28,
+    "evidence": "AGT!P438",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 98.21,
+    "evidence": "SEP!L414",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 98.68,
+    "evidence": "OKT!A348",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 98.35,
+    "evidence": "NOV!O429",
     "remarks": ""
    },
    "Des": {
@@ -2242,58 +2242,58 @@
   "score": 1.010909090909091,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 2.0,
+    "evidence": "JAN!AP530",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "FEB!AR148",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": -1.0,
+    "evidence": "MAR!N634",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "APR!M457",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 3.0,
+    "evidence": "MEI!D634",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "JUN!E639",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "JUL!AL543",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 2.0,
+    "evidence": "AGT!AF488",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "SEP!R450",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "OKT!AF544",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "NOV!S479",
     "remarks": ""
    },
    "Des": {
@@ -2314,58 +2314,58 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "JAN!B562",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "FEB!D607",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "MAR!C602",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "APR!C570",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "MEI!K600",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "JUN!E683",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "JUL!S587",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "AGT!A521",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "SEP!A477",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "OKT!S588",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 0.0,
+    "evidence": "NOV!A516",
     "remarks": ""
    },
    "Des": {
@@ -2386,58 +2386,58 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "JAN!C628",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "FEB!B693",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "MAR!D718",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "APR!C691",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "MEI!K667",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "JUN!O848",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "JUL!M770",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "AGT!B836",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "SEP!A579",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "OKT!P607",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 100.0,
+    "evidence": "NOV!A626",
     "remarks": ""
    },
    "Des": {
@@ -2458,62 +2458,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Januari",
+    "evidence": "JAN!C641",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -2530,62 +2530,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "April",
+    "evidence": "APR!C588",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -2602,62 +2602,62 @@
   "score": "",
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -2674,62 +2674,62 @@
   "score": 0.9200000000000002,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Agustus",
+    "evidence": "AGT!W617",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -2746,62 +2746,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Agustus",
+    "evidence": "AGT!W617",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -2818,62 +2818,62 @@
   "score": "",
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -2890,62 +2890,62 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Januari",
+    "evidence": "http://192.168.32.115:3002/login",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -2954,70 +2954,70 @@
  {
   "excel_row": 51,
   "category": "Project Support",
-  "plan_activity": "Digitalisasi Laporan Fit To Work",
+  "plan_activity": "Aplikasi Work Order APS",
   "satuan": "Month",
   "indikator": "A(-)",
   "target": "Februari",
   "realisasi_2026": "",
-  "score": "",
+  "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Februari",
+    "evidence": "http://103.172.204.34:3003",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -3034,13 +3034,13 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Februari",
+    "evidence": "http://103.172.204.34:3001/",
     "remarks": ""
    },
    "Mar": {
@@ -3049,47 +3049,47 @@
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -3098,70 +3098,70 @@
  {
   "excel_row": 53,
   "category": "Project Support",
-  "plan_activity": "Aplikasi Fleet Management System (FMS, sinkronisasi dgn car track)",
+  "plan_activity": "Aplikasi Pratasaba ERP",
   "satuan": "Month",
   "indikator": "A(-)",
   "target": "Juli",
   "realisasi_2026": "",
-  "score": "",
+  "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Juni",
+    "evidence": "https://pratasaba.arka-apps.com/login",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -3170,7 +3170,7 @@
  {
   "excel_row": 54,
   "category": "Project Support",
-  "plan_activity": "Aplikasi Automation Notulen Rapat (Accounting One)",
+  "plan_activity": "WA Chat Bot arka knowledge",
   "satuan": "Month",
   "indikator": "A(-)",
   "target": "Oktober",
@@ -3178,48 +3178,48 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "September",
+    "evidence": "SEP!N495",
     "remarks": ""
    },
    "Okt": {
@@ -3228,12 +3228,12 @@
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -3242,7 +3242,79 @@
  {
   "excel_row": 55,
   "category": "Project Support",
-  "plan_activity": "WA Chat Bot arka knowledge",
+  "plan_activity": "Pembuatan Aplikasi Plant (APMS - Arka Plant Management System)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "September",
+  "realisasi_2026": "",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "September",
+    "evidence": "http://192.168.32.146/apms/login/",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 56,
+  "category": "Project Support",
+  "plan_activity": "Pembuatan Aplikasi Production",
   "satuan": "Month",
   "indikator": "A(-)",
   "target": "September",
@@ -3270,100 +3342,28 @@
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Okt": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Nov": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Des": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   }
-  }
- },
- {
-  "excel_row": 56,
-  "category": "Project Support",
-  "plan_activity": "Pembuatan aplikasi Adikara ERP",
-  "satuan": "Month",
-  "indikator": "A(-)",
-  "target": "Oktober",
-  "realisasi_2026": "",
-  "score": 1.05,
-  "months": {
-   "Jan": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Feb": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Mar": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Apr": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Mei": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Jun": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Jul": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Agu": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Sep": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "September",
+    "evidence": "http://103.172.204.34:3005/",
     "remarks": ""
    },
    "Okt": {
@@ -3386,70 +3386,70 @@
  {
   "excel_row": 57,
   "category": "Project Support",
-  "plan_activity": "Implementasi ERP Prasasta",
+  "plan_activity": "Pembuatan aplikasi Adikara ERP",
   "satuan": "Month",
   "indikator": "A(-)",
-  "target": "February",
+  "target": "Oktober",
   "realisasi_2026": "",
-  "score": "",
+  "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Juli",
+    "evidence": "https://adikara.arka-apps.com",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
@@ -3457,6 +3457,78 @@
  },
  {
   "excel_row": 58,
+  "category": "Project Support",
+  "plan_activity": "Implementasi ERP Prasasta",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "April",
+  "realisasi_2026": "",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "Februari",
+    "evidence": "https://prasasta.arka-apps.com/login",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 59,
   "category": "Project Support",
   "plan_activity": "Yearly Financial Report Accounting tgl 17 Februari (H + 0)",
   "satuan": "Month",
@@ -3492,43 +3564,43 @@
    },
    "Jun": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "JUN!B259",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
   }
  },
  {
-  "excel_row": 59,
+  "excel_row": 60,
   "category": "Project Support",
   "plan_activity": "Aplikasi Web HCS GAMMA (GA Aplikasi)",
   "satuan": "Month",
@@ -3538,69 +3610,69 @@
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mar": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Mei": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jun": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Jul": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": "Juli",
+    "evidence": "http://192.168.32.146:8080/login",
     "remarks": ""
    },
    "Agu": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Sep": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Okt": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Nov": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    },
    "Des": {
-    "realisasi": "",
+    "realisasi": "na",
     "evidence": "",
     "remarks": ""
    }
   }
  },
  {
-  "excel_row": 60,
+  "excel_row": 61,
   "category": "Compliance & Regulatory",
   "plan_activity": "Pemenuhan Undang-undang",
   "satuan": "%",
@@ -3611,7 +3683,7 @@
   "months": {
    "Jan": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "JAN!C531",
     "remarks": ""
    },
    "Feb": {
@@ -3621,7 +3693,7 @@
    },
    "Mar": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "MAR!A32",
     "remarks": ""
    },
    "Apr": {
@@ -3636,7 +3708,7 @@
    },
    "Jun": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "JUN!A305",
     "remarks": ""
    },
    "Jul": {
@@ -3651,12 +3723,12 @@
    },
    "Sep": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "SEP!AA67",
     "remarks": ""
    },
    "Okt": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "OKT!A78",
     "remarks": ""
    },
    "Nov": {
@@ -3666,85 +3738,85 @@
    },
    "Des": {
     "realisasi": "",
-    "evidence": "",
-    "remarks": ""
+    "evidence": "DES!A39",
+    "remarks": "Pengajuan identifikasi peraturan perundangan dengan aktivitas perpajakan di Accounting melalui aplikasi Corsec yaitu OLA"
    }
   }
  },
  {
-  "excel_row": 61,
+  "excel_row": 62,
   "category": "Compliance & Regulatory",
   "plan_activity": "Review SOP ACC & IT",
   "satuan": "%",
   "indikator": "S(-)",
   "target": 100.0,
   "realisasi_2026": "",
-  "score": "",
+  "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "JAN!C777",
     "remarks": ""
    },
    "Feb": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "FEB!A29",
     "remarks": ""
    },
    "Mar": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "MAR!B171",
     "remarks": ""
    },
    "Apr": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 1.0,
+    "evidence": "APR!B112",
     "remarks": ""
    },
    "Mei": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "MEI!B124",
     "remarks": ""
    },
    "Jun": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "JUN!B125",
     "remarks": ""
    },
    "Jul": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "JUL!B162",
     "remarks": ""
    },
    "Agu": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "AGT!A32",
     "remarks": ""
    },
    "Sep": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "SEP!W32",
     "remarks": ""
    },
    "Okt": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "OKT!A110",
     "remarks": ""
    },
    "Nov": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "NOV!A128",
     "remarks": ""
    },
    "Des": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "DES!A71",
     "remarks": ""
    }
   }
  },
  {
-  "excel_row": 62,
+  "excel_row": 63,
   "category": "Compliance & Regulatory",
   "plan_activity": "Menerbitkan CAR",
   "satuan": "Event",
@@ -3816,7 +3888,7 @@
   }
  },
  {
-  "excel_row": 63,
+  "excel_row": 64,
   "category": "Compliance & Regulatory",
   "plan_activity": "Komitment Perbaikan NCR (H+4)",
   "satuan": "Day",
@@ -3888,90 +3960,18 @@
   }
  },
  {
-  "excel_row": 64,
+  "excel_row": 65,
   "category": "Compliance & Regulatory",
   "plan_activity": "Menilai vendor jaringan & konsultan keuangan",
   "satuan": "%",
   "indikator": "S(+)",
   "target": 3.0,
   "realisasi_2026": "",
-  "score": "",
-  "months": {
-   "Jan": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Feb": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Mar": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Apr": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Mei": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Jun": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Jul": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Agu": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Sep": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Okt": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Nov": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   },
-   "Des": {
-    "realisasi": "",
-    "evidence": "",
-    "remarks": ""
-   }
-  }
- },
- {
-  "excel_row": 65,
-  "category": "Compliance & Regulatory",
-  "plan_activity": "Program Literasi SOP divisi lain",
-  "satuan": "Event",
-  "indikator": "S(+)",
-  "target": 6.0,
-  "realisasi_2026": "",
   "score": 1.05,
   "months": {
    "Jan": {
-    "realisasi": "",
-    "evidence": "",
+    "realisasi": 5.0,
+    "evidence": "JAN!C736",
     "remarks": ""
    },
    "Feb": {
@@ -4001,7 +4001,7 @@
    },
    "Jul": {
     "realisasi": "",
-    "evidence": "",
+    "evidence": "JUL!B93",
     "remarks": ""
    },
    "Agu": {
@@ -4033,6 +4033,78 @@
  },
  {
   "excel_row": 66,
+  "category": "Compliance & Regulatory",
+  "plan_activity": "Program Literasi SOP divisi lain",
+  "satuan": "Event",
+  "indikator": "S(+)",
+  "target": 6.0,
+  "realisasi_2026": "",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 1.0,
+    "evidence": "JAN!A57",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 1.0,
+    "evidence": "FEB!A29",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 1.0,
+    "evidence": "MAR!B206",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 1.0,
+    "evidence": "APR!B133",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 1.0,
+    "evidence": "MEI!B145",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 1.0,
+    "evidence": "JUN!B162",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 1.0,
+    "evidence": "JUL!B162",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 1.0,
+    "evidence": "AGT!A58",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 1.0,
+    "evidence": "SEP!A28",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 1.0,
+    "evidence": "OKT!A122",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 1.0,
+    "evidence": "NOV!A158",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 1.0,
+    "evidence": "DES!A71",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 67,
   "category": "Compliance & Regulatory",
   "plan_activity": "SP cek/BG kosong",
   "satuan": "Max",
@@ -4104,7 +4176,7 @@
   }
  },
  {
-  "excel_row": 67,
+  "excel_row": 68,
   "category": "Audit Rating",
   "plan_activity": "Audit rating by IAS",
   "satuan": "skor",
@@ -4176,7 +4248,7 @@
   }
  },
  {
-  "excel_row": 68,
+  "excel_row": 69,
   "category": "Cost Performance",
   "plan_activity": "BOTO",
   "satuan": "%",
@@ -4248,7 +4320,7 @@
   }
  },
  {
-  "excel_row": 69,
+  "excel_row": 70,
   "category": "Cost Performance",
   "plan_activity": "NPI",
   "satuan": "Indeks",
@@ -4320,7 +4392,7 @@
   }
  },
  {
-  "excel_row": 70,
+  "excel_row": 71,
   "category": "Cost Performance",
   "plan_activity": "FF",
   "satuan": "Indeks",
