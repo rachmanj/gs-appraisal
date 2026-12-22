@@ -35,6 +35,10 @@
         </div>
 
         @foreach ($appraisalYear->categories as $category)
+            @php
+                $isAnnualCategory = $category->kpis->isNotEmpty()
+                    && $category->kpis->every(fn ($k) => (bool) $k->is_annual);
+            @endphp
             <div class="tab-panel" role="tabpanel" id="mpanel-{{ $category->id }}"
                 aria-labelledby="mtab-{{ $category->id }}" data-tab-panel="cat-{{ $category->id }}">
                 <div class="matrix-wrap">
@@ -45,9 +49,13 @@
                                 <th class="sat">Satuan</th>
                                 <th class="ind">Indikator</th>
                                 <th class="tgt">Target</th>
-                                @for ($m = 1; $m <= 12; $m++)
-                                    <th class="m">{{ \App\Support\IndonesianMonth::numberToName($m) }}</th>
-                                @endfor
+                                @if ($isAnnualCategory)
+                                    <th class="m ytd">YTD</th>
+                                @else
+                                    @for ($m = 1; $m <= 12; $m++)
+                                        <th class="m">{{ \App\Support\IndonesianMonth::numberToName($m) }}</th>
+                                    @endfor
+                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -66,15 +74,27 @@
                                         @endif
                                     </td>
                                     @if ($kpi->is_annual)
-                                        <td class="m annual" colspan="12">
-                                            @if ($appraisalYear->isArchived())
-                                                <span class="cell-value">{{ $kpi->annual_realisasi !== null ? \App\Support\NumberFormat::trim((string) $kpi->annual_realisasi) : '' }}</span>
-                                            @else
-                                                <a href="{{ route('matrix.annual', $kpi) }}" data-cell-modal>
-                                                    <span class="cell-value {{ $kpi->annual_realisasi === null ? 'empty' : '' }}">{{ $kpi->annual_realisasi !== null ? \App\Support\NumberFormat::trim((string) $kpi->annual_realisasi) : '—' }}</span>
-                                                </a>
-                                            @endif
-                                        </td>
+                                        @if ($isAnnualCategory)
+                                            <td class="m annual ytd">
+                                                @if ($appraisalYear->isArchived())
+                                                    <span class="cell-value">{{ $kpi->annual_realisasi !== null ? \App\Support\NumberFormat::trim((string) $kpi->annual_realisasi) : '—' }}</span>
+                                                @else
+                                                    <a href="{{ route('matrix.annual', $kpi) }}" data-cell-modal>
+                                                        <span class="cell-value {{ $kpi->annual_realisasi === null ? 'empty' : '' }}">{{ $kpi->annual_realisasi !== null ? \App\Support\NumberFormat::trim((string) $kpi->annual_realisasi) : '—' }}</span>
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        @else
+                                            <td class="m annual" colspan="12">
+                                                @if ($appraisalYear->isArchived())
+                                                    <span class="cell-value">{{ $kpi->annual_realisasi !== null ? \App\Support\NumberFormat::trim((string) $kpi->annual_realisasi) : '' }}</span>
+                                                @else
+                                                    <a href="{{ route('matrix.annual', $kpi) }}" data-cell-modal>
+                                                        <span class="cell-value {{ $kpi->annual_realisasi === null ? 'empty' : '' }}">{{ $kpi->annual_realisasi !== null ? \App\Support\NumberFormat::trim((string) $kpi->annual_realisasi) : '—' }}</span>
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        @endif
                                     @else
                                         @for ($m = 1; $m <= 12; $m++)
                                             @php

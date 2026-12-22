@@ -44,7 +44,7 @@ class GsAnnualKpiTest extends TestCase
         $this->assertSame(0, Kpi::where('year_id', $year->id)->whereNotNull('annual_realisasi')->count());
     }
 
-    public function test_matrix_renders_annual_cell_as_single_colspan_and_normal_rows_as_12_cells(): void
+    public function test_matrix_renders_annual_category_as_single_ytd_cell_and_normal_rows_as_12_cells(): void
     {
         $year = $this->makeYear('open');
 
@@ -81,12 +81,21 @@ class GsAnnualKpiTest extends TestCase
         $response = $this->actingAs($staff)->get("/years/{$year->year}/matriks");
 
         $response->assertOk();
-        $response->assertSee('class="m annual" colspan="12"', false);
         $response->assertSee("/kpi/{$annualKpi->id}/tahunan", false);
         $response->assertSee('95', false);
         $response->assertSee("/kpi/{$normalKpi->id}/bulan/1", false);
 
         $html = $response->getContent();
+
+        $start = strpos($html, 'id="mpanel-'.$auditCategory->id.'"');
+        $end = strpos($html, 'id="mpanel-'.$deptCategory->id.'"');
+        $panel = substr($html, $start, $end - $start);
+
+        $this->assertStringContainsString('<th class="m ytd">YTD</th>', $panel);
+        $this->assertStringNotContainsString('Januari', $panel);
+        $this->assertStringNotContainsString('Desember', $panel);
+        $this->assertSame(1, substr_count($panel, '<td class="m annual ytd">'));
+
         $this->assertSame(12, substr_count($html, '<td class="m">'));
     }
 
