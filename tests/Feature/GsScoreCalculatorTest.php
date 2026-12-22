@@ -57,6 +57,92 @@ class GsScoreCalculatorTest extends TestCase
         ], $result['distribution']);
     }
 
+    public function test_2026_golden_scores(): void
+    {
+        $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();
+        $this->artisan('gs:copy-year', ['from' => 2025, 'to' => 2026])->assertSuccessful();
+        $this->artisan('gs:import-year', [
+            'year' => 2026,
+            '--file' => database_path('data/kpi_2026_referensi.json'),
+            '--force' => true,
+        ])->assertSuccessful();
+
+        $year = AppraisalYear::where('year', 2026)->firstOrFail();
+
+        $kpis = $year->kpis()
+            ->where('is_active', true)
+            ->with(['category', 'monthValues'])
+            ->get()
+            ->sortBy(fn (Kpi $kpi) => [$kpi->category->sort, $kpi->sort])
+            ->values();
+
+        $this->assertCount(61, $kpis);
+        $this->assertSame(5, $year->categories()->count());
+
+        $categoryCounts = $kpis
+            ->groupBy(fn (Kpi $kpi) => $kpi->category->name)
+            ->map(fn ($group) => $group->count())
+            ->all();
+
+        $this->assertSame([
+            'Dept / Div Performance' => 26,
+            'Project Support' => 24,
+            'Compliance & Regulatory' => 7,
+            'Audit Rating' => 1,
+            'Cost Performance' => 3,
+        ], $categoryCounts);
+
+        $this->assertSame(4, $year->kpis()->where('is_annual', true)->count());
+
+        $result = $this->calculator->yearResult($year);
+
+        $this->assertEqualsWithDelta(1.0040692640692637, $result['dept_score'], 1e-9);
+        $this->assertNull($result['audit_score']);
+        $this->assertNull($result['final']);
+        $this->assertNull($result['rating']);
+        $this->assertSame([
+            'outstanding' => 27,
+            'exceed' => 8,
+            'meet_expectation' => 3,
+            'need_improvement' => 1,
+            'failed' => 3,
+        ], $result['distribution']);
+
+        $fixture = json_decode(file_get_contents(database_path('data/kpi_2026_referensi.json')), true);
+
+        $this->assertCount(61, $fixture);
+
+        foreach ($kpis as $index => $kpi) {
+            $row = $fixture[$index];
+
+            $this->assertSame($row['plan_activity'], $kpi->plan_activity, "Urutan KPI $index tidak cocok.");
+
+            $expectedScore = ($row['score'] === '' || $row['score'] === null) ? null : (float) $row['score'];
+            $score = $this->calculator->kpiScore($kpi);
+
+            if ($expectedScore === null) {
+                $this->assertNull($score, "{$kpi->plan_activity}: skor diharapkan kosong, dapat ".var_export($score, true));
+            } else {
+                $this->assertEqualsWithDelta($expectedScore, $score, 1e-9, $kpi->plan_activity);
+            }
+
+            if (strtoupper(trim((string) $kpi->satuan)) === 'MONTH') {
+                continue;
+            }
+
+            $expectedF = ($row['realisasi_2026'] === '' || $row['realisasi_2026'] === null)
+                ? null
+                : (float) $row['realisasi_2026'];
+            $F = $this->calculator->annualRealization($kpi);
+
+            if ($expectedF === null) {
+                $this->assertNull($F, "{$kpi->plan_activity}: F diharapkan kosong, dapat ".var_export($F, true));
+            } else {
+                $this->assertEqualsWithDelta($expectedF, $F, 1e-9, $kpi->plan_activity);
+            }
+        }
+    }
+
     public function test_row_26_uses_annual_realisasi_override(): void
     {
         $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();

@@ -141,6 +141,48 @@ class GsImportYearTest extends TestCase
         ])->assertFailed();
     }
 
+    public function test_2026_default_file_locks_parameters(): void
+    {
+        $this->makeYear();
+
+        $this->artisan('gs:import-year', ['year' => 2026, '--force' => true])->assertSuccessful();
+
+        $year = AppraisalYear::where('year', 2026)->firstOrFail();
+
+        $kpis = $year->kpis()
+            ->where('is_active', true)
+            ->with('category')
+            ->get()
+            ->sortBy(fn (Kpi $kpi) => [$kpi->category->sort, $kpi->sort])
+            ->values();
+
+        $this->assertCount(61, $kpis);
+        $this->assertSame(5, KpiCategory::where('year_id', $year->id)->count());
+
+        $categoryCounts = $kpis
+            ->groupBy(fn (Kpi $kpi) => $kpi->category->name)
+            ->map(fn ($group) => $group->count())
+            ->all();
+
+        $this->assertSame([
+            'Dept / Div Performance' => 26,
+            'Project Support' => 24,
+            'Compliance & Regulatory' => 7,
+            'Audit Rating' => 1,
+            'Cost Performance' => 3,
+        ], $categoryCounts);
+
+        $this->assertSame(0, $year->kpis()->whereNotNull('annual_realisasi')->count());
+
+        $annualKpis = $year->kpis()->where('is_annual', true)->with('category')->get();
+
+        $this->assertSame(4, $annualKpis->count());
+
+        foreach ($annualKpis as $kpi) {
+            $this->assertContains($kpi->category->name, ['Audit Rating', 'Cost Performance']);
+        }
+    }
+
     private function makeYear(): AppraisalYear
     {
         $division = Division::create([
