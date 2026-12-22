@@ -23,6 +23,8 @@ bash deploy/deploy_gs_vps_iwan2.sh --rollback   # stop gs-app (DB & bukti tetap)
 
 `--go` idempoten: kalau DB sudah berisi KPI 2025 / tahun 2026 / user admin, langkah itu dilewati (tidak menimpa data).
 
+Direktori `evidence` di host (`/home/rachmanj/docker-apps/gs-app/evidence`) harus bisa ditulis oleh uid 33 (www-data) di dalam container. Skrip deploy sudah mengatur kepemilikan/izin `storage/` dan `bootstrap/cache` secara idempoten pada tiap `--go`, sehingga bukti unggahan bisa disimpan tanpa campur tangan manual.
+
 ## Rahasia
 
 - `.env` (compose): `GS_DB_PASSWORD`, `GS_DB_ROOT_PASSWORD` — dibuat acak saat deploy pertama, mode 600.

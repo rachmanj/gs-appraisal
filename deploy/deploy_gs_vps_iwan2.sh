@@ -102,6 +102,19 @@ cd /home/rachmanj/docker-apps/gs-app
 docker compose build gs-app 2>&1 | tail -5
 docker compose up -d 2>&1 | tail -8
 EOS
+  log "-- izin storage --"
+  $SSH "bash -s" <<'EOS'
+cd /home/rachmanj/docker-apps/gs-app
+docker exec -u root gs-app mkdir -p \
+  /var/www/html/storage/app/evidence /var/www/html/storage/logs \
+  /var/www/html/storage/framework /var/www/html/bootstrap/cache 2>/dev/null || true
+docker exec -u root gs-app chown -R www-data:www-data \
+  /var/www/html/storage/app/evidence /var/www/html/storage/logs \
+  /var/www/html/storage/framework /var/www/html/bootstrap/cache \
+  || echo '  PERINGATAN: chown storage gagal (periksa container/direktori)'
+docker exec -u root gs-app chmod -R u+rwX,g+rwX /var/www/html/storage /var/www/html/bootstrap/cache \
+  || echo '  PERINGATAN: chmod storage gagal (periksa container/direktori)'
+EOS
   log "-- tunggu gs-mysql sehat --"
   $SSH "bash -s" <<'EOS'
 for i in $(seq 1 40); do
@@ -145,6 +158,8 @@ docker ps --filter name=gs-app --filter name=gs-mysql --format '{{.Names}}	{{.St
 curl -s -o /dev/null -w '  HTTP http://127.0.0.1:${PORT}/login -> %{http_code}\n' http://127.0.0.1:${PORT}/login
 curl -s -o /dev/null -w '  HTTP / (tanpa sesi) -> %{http_code} -> %{redirect_url}\n' http://127.0.0.1:${PORT}/
 docker exec gs-mysql sh -c 'mysql -uroot -p"\$MYSQL_ROOT_PASSWORD" -N -B gs_appraisal -e "select concat(\"  kpi=\",count(*)) from kpis; select concat(\"  kategori=\",count(*)) from kpi_categories; select concat(\"  tahun=\",group_concat(concat(year,\":\",status))) from appraisal_years; select concat(\"  users=\",count(*)) from users; select concat(\"  nilai_bulan=\",count(*)) from kpi_month_values;"' 2>/dev/null
+docker exec -u www-data gs-app sh -c 'd=/var/www/html/storage/app/evidence; mkdir -p \$d/.probe && touch \$d/.probe/x && rm -rf \$d/.probe && echo "  evidence writable: ya"' \
+  || echo "  evidence writable: TIDAK"
 EOS
   log "== VERIFY selesai =="
 }
