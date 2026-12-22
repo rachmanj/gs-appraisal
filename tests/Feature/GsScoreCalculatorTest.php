@@ -76,7 +76,7 @@ class GsScoreCalculatorTest extends TestCase
             ->sortBy(fn (Kpi $kpi) => [$kpi->category->sort, $kpi->sort])
             ->values();
 
-        $this->assertCount(61, $kpis);
+        $this->assertCount(62, $kpis);
         $this->assertSame(5, $year->categories()->count());
 
         $categoryCounts = $kpis
@@ -86,7 +86,7 @@ class GsScoreCalculatorTest extends TestCase
 
         $this->assertSame([
             'Dept / Div Performance' => 26,
-            'Project Support' => 24,
+            'Project Support' => 25,
             'Compliance & Regulatory' => 7,
             'Audit Rating' => 1,
             'Cost Performance' => 3,
@@ -96,34 +96,42 @@ class GsScoreCalculatorTest extends TestCase
 
         $result = $this->calculator->yearResult($year);
 
-        $this->assertEqualsWithDelta(1.0040692640692637, $result['dept_score'], 1e-9);
+        $this->assertEqualsWithDelta(1.0166856060606053, $result['dept_score'], 1e-9);
         $this->assertNull($result['audit_score']);
         $this->assertNull($result['final']);
         $this->assertNull($result['rating']);
         $this->assertSame([
-            'outstanding' => 27,
+            'outstanding' => 34,
             'exceed' => 8,
             'meet_expectation' => 3,
             'need_improvement' => 1,
-            'failed' => 3,
+            'failed' => 2,
         ], $result['distribution']);
 
         $fixture = json_decode(file_get_contents(database_path('data/kpi_2026_referensi.json')), true);
 
-        $this->assertCount(61, $fixture);
+        $this->assertCount(62, $fixture);
 
         foreach ($kpis as $index => $kpi) {
             $row = $fixture[$index];
 
             $this->assertSame($row['plan_activity'], $kpi->plan_activity, "Urutan KPI $index tidak cocok.");
 
-            $expectedScore = ($row['score'] === '' || $row['score'] === null) ? null : (float) $row['score'];
             $score = $this->calculator->kpiScore($kpi);
 
-            if ($expectedScore === null) {
-                $this->assertNull($score, "{$kpi->plan_activity}: skor diharapkan kosong, dapat ".var_export($score, true));
+            if ($row['score'] === '0x2a') {
+                // Baris Excel 21 (#N/A di workbook: daftar bulan pindah ke B102:B113,
+                // tapi rumus G masih menunjuk $B$109:$B$120 yang basi). Aplikasi
+                // menghitung benar: bulan November vs target Maret -> clamp 0.70.
+                $this->assertEqualsWithDelta(0.70, $score, 1e-9, $kpi->plan_activity);
             } else {
-                $this->assertEqualsWithDelta($expectedScore, $score, 1e-9, $kpi->plan_activity);
+                $expectedScore = ($row['score'] === '' || $row['score'] === null) ? null : (float) $row['score'];
+
+                if ($expectedScore === null) {
+                    $this->assertNull($score, "{$kpi->plan_activity}: skor diharapkan kosong, dapat ".var_export($score, true));
+                } else {
+                    $this->assertEqualsWithDelta($expectedScore, $score, 1e-9, $kpi->plan_activity);
+                }
             }
 
             if (strtoupper(trim((string) $kpi->satuan)) === 'MONTH') {

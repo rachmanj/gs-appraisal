@@ -156,7 +156,7 @@ class GsImportYearTest extends TestCase
             ->sortBy(fn (Kpi $kpi) => [$kpi->category->sort, $kpi->sort])
             ->values();
 
-        $this->assertCount(61, $kpis);
+        $this->assertCount(62, $kpis);
         $this->assertSame(5, KpiCategory::where('year_id', $year->id)->count());
 
         $categoryCounts = $kpis
@@ -166,13 +166,21 @@ class GsImportYearTest extends TestCase
 
         $this->assertSame([
             'Dept / Div Performance' => 26,
-            'Project Support' => 24,
+            'Project Support' => 25,
             'Compliance & Regulatory' => 7,
             'Audit Rating' => 1,
             'Cost Performance' => 3,
         ], $categoryCounts);
 
         $this->assertSame(0, $year->kpis()->whereNotNull('annual_realisasi')->count());
+
+        $monthValues = KpiMonthValue::whereHas('kpi', fn ($q) => $q->where('year_id', $year->id))->get();
+
+        $this->assertSame(744, $monthValues->count());
+        $this->assertSame(219, $monthValues->whereNotNull('realisasi')->count());
+        $this->assertSame(15, $monthValues->whereNotNull('realisasi_month')->count());
+        $this->assertSame(278, $monthValues->whereNotNull('legacy_evidence_text')->count());
+        $this->assertSame(10, $monthValues->whereNotNull('remarks')->count());
 
         $annualKpis = $year->kpis()->where('is_annual', true)->with('category')->get();
 
