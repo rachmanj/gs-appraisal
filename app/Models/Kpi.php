@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'year_id', 'category_id', 'sort', 'plan_activity', 'satuan', 'indikator',
-    'target_number', 'target_month', 'annual_realisasi', 'is_active',
+    'target_number', 'target_month', 'annual_realisasi', 'is_annual', 'is_active',
 ])]
 class Kpi extends Model
 {
@@ -20,6 +20,7 @@ class Kpi extends Model
             'target_number' => 'decimal:4',
             'target_month' => 'integer',
             'annual_realisasi' => 'float',
+            'is_annual' => 'boolean',
             'is_active' => 'boolean',
         ];
     }

@@ -65,38 +65,50 @@
                                             <span class="muted">-</span>
                                         @endif
                                     </td>
-                                    @for ($m = 1; $m <= 12; $m++)
-                                        @php
-                                            $value = $valuesByKpi->get($kpi->id)?->get($m);
-                                            $evidenceCount = $evidenceByKpi->get($kpi->id)?->get($m) ?? 0;
-                                            $display = null;
-                                            if ($value) {
-                                                if ($value->realisasi_month !== null) {
-                                                    $display = \App\Support\IndonesianMonth::numberToName((int) $value->realisasi_month);
-                                                } elseif ($value->realisasi !== null) {
-                                                    $display = \App\Support\NumberFormat::trim((string) $value->realisasi);
-                                                }
-                                            }
-                                            $hasRemarks = $value && $value->remarks !== null;
-                                        @endphp
-                                        <td class="m">
+                                    @if ($kpi->is_annual)
+                                        <td class="m annual" colspan="12">
                                             @if ($appraisalYear->isArchived())
-                                                <span class="cell-value">{{ $display ?? '' }}</span>
+                                                <span class="cell-value">{{ $kpi->annual_realisasi !== null ? \App\Support\NumberFormat::trim((string) $kpi->annual_realisasi) : '' }}</span>
                                             @else
-                                                <a href="{{ route('matrix.cell', [$kpi->id, $m]) }}" data-cell-modal>
-                                                    <span class="cell-value {{ $display === null ? 'empty' : '' }}">{{ $display ?? '—' }}</span>
+                                                <a href="{{ route('matrix.annual', $kpi) }}" data-cell-modal>
+                                                    <span class="cell-value {{ $kpi->annual_realisasi === null ? 'empty' : '' }}">{{ $kpi->annual_realisasi !== null ? \App\Support\NumberFormat::trim((string) $kpi->annual_realisasi) : '—' }}</span>
                                                 </a>
                                             @endif
-                                            <span class="cell-meta">
-                                                @if ($evidenceCount > 0)
-                                                    <span class="file-badge">{{ $evidenceCount }} bukti</span>
-                                                @endif
-                                                @if ($hasRemarks)
-                                                    <span class="remark-mark" title="{{ $value->remarks }}">*</span>
-                                                @endif
-                                            </span>
                                         </td>
-                                    @endfor
+                                    @else
+                                        @for ($m = 1; $m <= 12; $m++)
+                                            @php
+                                                $value = $valuesByKpi->get($kpi->id)?->get($m);
+                                                $evidenceCount = $evidenceByKpi->get($kpi->id)?->get($m) ?? 0;
+                                                $display = null;
+                                                if ($value) {
+                                                    if ($value->realisasi_month !== null) {
+                                                        $display = \App\Support\IndonesianMonth::numberToName((int) $value->realisasi_month);
+                                                    } elseif ($value->realisasi !== null) {
+                                                        $display = \App\Support\NumberFormat::trim((string) $value->realisasi);
+                                                    }
+                                                }
+                                                $hasRemarks = $value && $value->remarks !== null;
+                                            @endphp
+                                            <td class="m">
+                                                @if ($appraisalYear->isArchived())
+                                                    <span class="cell-value">{{ $display ?? '' }}</span>
+                                                @else
+                                                    <a href="{{ route('matrix.cell', [$kpi->id, $m]) }}" data-cell-modal>
+                                                        <span class="cell-value {{ $display === null ? 'empty' : '' }}">{{ $display ?? '—' }}</span>
+                                                    </a>
+                                                @endif
+                                                <span class="cell-meta">
+                                                    @if ($evidenceCount > 0)
+                                                        <span class="file-badge">{{ $evidenceCount }} bukti</span>
+                                                    @endif
+                                                    @if ($hasRemarks)
+                                                        <span class="remark-mark" title="{{ $value->remarks }}">*</span>
+                                                    @endif
+                                                </span>
+                                            </td>
+                                        @endfor
+                                    @endif
                                 </tr>
                             @endforeach
                         </tbody>

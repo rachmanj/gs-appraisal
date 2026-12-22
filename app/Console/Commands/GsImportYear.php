@@ -20,6 +20,8 @@ class GsImportYear extends Command
 
     private const MONTH_KEYS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
+    private const ANNUAL_CATEGORIES = ['Audit Rating', 'Cost Performance'];
+
     public function handle(): int
     {
         $yearNumber = (int) $this->argument('year');
@@ -95,6 +97,7 @@ class GsImportYear extends Command
                     'target_number' => $target['target_number'],
                     'target_month' => $target['target_month'],
                     'annual_realisasi' => $this->parseAnnualRealisasi($row[$realisasiKey] ?? null),
+                    'is_annual' => in_array($categoryName, self::ANNUAL_CATEGORIES, true),
                     'is_active' => true,
                 ]);
 

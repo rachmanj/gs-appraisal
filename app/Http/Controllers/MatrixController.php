@@ -45,6 +45,7 @@ class MatrixController extends Controller
     public function edit(Request $request, Kpi $kpi, int $month): View
     {
         abort_if($month < 1 || $month > 12, 404);
+        abort_if($kpi->is_annual, 404);
 
         $year = $kpi->year;
 
@@ -75,6 +76,7 @@ class MatrixController extends Controller
     public function update(Request $request, Kpi $kpi, int $month): RedirectResponse
     {
         abort_if($month < 1 || $month > 12, 404);
+        abort_if($kpi->is_annual, 422);
 
         $year = $kpi->year;
 
@@ -120,6 +122,64 @@ class MatrixController extends Controller
         return redirect()
             ->route('matrix.index', $year->year)
             ->with('status', 'Realisasi KPI bulan '.$month.' disimpan.');
+    }
+
+    public function editAnnual(Request $request, Kpi $kpi): View
+    {
+        abort_unless($kpi->is_annual, 404);
+
+        $year = $kpi->year;
+
+        $history = ChangeLog::where('kpi_id', $kpi->id)
+            ->with('user')
+            ->orderByDesc('created_at')
+            ->limit(10)
+            ->get();
+
+        $data = compact('kpi', 'year', 'history');
+
+        if ($request->boolean('modal') || $request->header('X-Requested-With') === 'XMLHttpRequest') {
+            return view('matrix._annual_body', array_merge($data, ['modal' => true]));
+        }
+
+        return view('matrix.annual', $data);
+    }
+
+    public function updateAnnual(Request $request, Kpi $kpi): RedirectResponse
+    {
+        abort_unless($kpi->is_annual, 404);
+
+        $year = $kpi->year;
+
+        abort_if($year->isArchived(), 423);
+
+        $data = $request->validate([
+            'realisasi' => ['nullable', 'numeric'],
+        ]);
+
+        $newRealisasi = $this->optionalFloat($data['realisasi'] ?? null);
+        $oldRealisasi = $kpi->annual_realisasi;
+
+        $kpi->update(['annual_realisasi' => $newRealisasi]);
+
+        $oldFloat = $oldRealisasi !== null ? (float) $oldRealisasi : null;
+
+        if ($oldFloat !== $newRealisasi) {
+            ChangeLog::create([
+                'year_id' => $year->id,
+                'kpi_id' => $kpi->id,
+                'month' => null,
+                'field' => 'realisasi_tahunan',
+                'old_value' => $oldRealisasi !== null ? NumberFormat::trim((string) $oldRealisasi) : null,
+                'new_value' => $newRealisasi !== null ? NumberFormat::trim((string) $newRealisasi) : null,
+                'user_id' => $request->user()->id,
+                'created_at' => now(),
+            ]);
+        }
+
+        return redirect()
+            ->route('matrix.index', $year->year)
+            ->with('status', 'Realisasi tahunan KPI disimpan.');
     }
 
     private function logValueChanges(

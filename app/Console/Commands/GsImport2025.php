@@ -20,6 +20,8 @@ class GsImport2025 extends Command
 
     private const MONTH_KEYS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
+    private const ANNUAL_CATEGORIES = ['Audit Rating', 'Cost Performance'];
+
     public function handle(): int
     {
         $path = $this->option('file') ?: database_path('data/kpi_2025.json');
@@ -96,6 +98,7 @@ class GsImport2025 extends Command
                     'target_number' => $target['target_number'],
                     'target_month' => $target['target_month'],
                     'annual_realisasi' => $this->parseAnnualRealisasi($row['realisasi_2025'] ?? null),
+                    'is_annual' => in_array($categoryName, self::ANNUAL_CATEGORIES, true),
                     'is_active' => true,
                 ]);
 
