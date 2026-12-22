@@ -1,0 +1,4394 @@
+[
+ {
+  "excel_row": 10,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Penyusunan dan Konsultasi Laporan Inhouse bulanan tgl 8 setiap bulan (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 3.4166666666666665,
+  "score": 0.7783333333333334,
+  "months": {
+   "Jan": {
+    "realisasi": 6.0,
+    "evidence": "JAN!B160",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 3.0,
+    "evidence": "FEB!B140",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 3.0,
+    "evidence": "MAR!B213",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 2.0,
+    "evidence": "APR!B140",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 7.0,
+    "evidence": "MEI!B151",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 3.0,
+    "evidence": "JUN!B167",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 3.0,
+    "evidence": "JUL!B1",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 3.0,
+    "evidence": "AGT!A223",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 2.0,
+    "evidence": "SEP!A181",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 2.0,
+    "evidence": "OKT!A247",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 5.0,
+    "evidence": "NOV!A180",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 2.0,
+    "evidence": "DES!A202",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 11,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Monthly Financial Report Accounting tgl 10 (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 1.8333333333333333,
+  "score": 0.9366666666666668,
+  "months": {
+   "Jan": {
+    "realisasi": 4.0,
+    "evidence": "JAN!B206",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 1.0,
+    "evidence": "FEB!B186",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 1.0,
+    "evidence": "MAR!B259",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 3.0,
+    "evidence": "APR!B186",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 5.0,
+    "evidence": "MEI!B197",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 1.0,
+    "evidence": "JUN!B213",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 3.0,
+    "evidence": "JUL!B47",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 1.0,
+    "evidence": "AGT!A263",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 0.0,
+    "evidence": "SEP!A224",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 0.0,
+    "evidence": "OKT!A281",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 3.0,
+    "evidence": "NOV!A224",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 0.0,
+    "evidence": "DES!A235",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 12,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Penyusunan dan Konsultasi Laporan Inhouse Triwulan  13 April & 13 Oktober (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 0.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 0.0,
+    "evidence": "APR!L299",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 0.0,
+    "evidence": "OKT!A322",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 13,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Triwulan Financial Report Accounting tgl 17 April & 17 Oktober (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 0.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 0.0,
+    "evidence": "APR!L299",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 0.0,
+    "evidence": "OKT!A322",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 14,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Penyusunan dan Konsultasi Laporan Inhouse Semester I, tgl 17 Juli (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 1.0,
+  "score": 1.02,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 1.0,
+    "evidence": "JUN!A432",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 15,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Semester Financial Report Accounting tgl 20 Juli 2026 (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 2.0,
+  "score": 0.9200000000000002,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 2.0,
+    "evidence": "SEP!A257",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 16,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Penyusunan laporan Inhouse Tahunan 2025, 15 February 2026 (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 1.0,
+  "score": 1.02,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 1.0,
+    "evidence": "FEB!A347",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 17,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Konsultasi Laporan Inhouse Tahunan, 7 hari setelah penyusunan (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 1.0,
+  "score": 1.02,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 1.0,
+    "evidence": "FEB!A347",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 18,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Yearly Financial Report Accounting tgl 17 Februari (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 4.0,
+  "score": 0.7200000000000001,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 4.0,
+    "evidence": "JUN!B274",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 19,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Penyusunan laporan Audited Tahun 2025, 20 Februari 2026 (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 1.0,
+  "score": 1.02,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 1.0,
+    "evidence": "MEI!A400",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 20,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Konsultasi Laporan Audited Tahun 2025, 28 Februari 2026 (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 1.0,
+  "score": 1.02,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 1.0,
+    "evidence": "MEI!A400",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 21,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Laporan audited tahunan Accounting, bulan Maret 2026",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Maret",
+  "realisasi_2026": "NOVEMBER",
+  "score": 0.7,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "NOVEMBER",
+    "evidence": "NOV!A259",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 22,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Input Data invoice ke SAP, H+1 sejak invoice diterima",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": -2.1666666666666665,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": -2.0,
+    "evidence": "JAN!A1",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": -2.0,
+    "evidence": "FEB!A1",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": -1.0,
+    "evidence": "MAR!A1",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": -2.0,
+    "evidence": "APR!A1",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": -3.0,
+    "evidence": "MEI!A1",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": -3.0,
+    "evidence": "JUN!A1",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": "Trial submit AP Invoice melalui DDS"
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": "Trial submit AP Invoice melalui DDS"
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": "Trial submit AP Invoice melalui DDS"
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": "Trial submit AP Invoice melalui DDS"
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": "Trial submit AP Invoice melalui DDS"
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": "Trial submit AP Invoice melalui DDS"
+   }
+  }
+ },
+ {
+  "excel_row": 23,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Melengkapi Data pendukung invoice, H+5 setelah invoice diterima",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": -6.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": -9.0,
+    "evidence": "JAN!A17",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": -8.0,
+    "evidence": "FEB!A17",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": -6.0,
+    "evidence": "MAR!A17",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": -4.0,
+    "evidence": "APR!A12",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": -4.0,
+    "evidence": "MEI!A11",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": -3.0,
+    "evidence": "JUN!A12",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": -5.0,
+    "evidence": "JUL!B133",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": -8.0,
+    "evidence": "AGT!A2",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": -5.0,
+    "evidence": "SEP!A2",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": -8.0,
+    "evidence": "OKT!A46",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": -12.0,
+    "evidence": "NOV!A93",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 0.0,
+    "evidence": "DES!A2",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 24,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Pengiriman data administrasi ke Finnance BO H+5 semenjak invoice diterima,",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": -6.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": -9.0,
+    "evidence": "JAN!A17",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": -8.0,
+    "evidence": "FEB!A17",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": -6.0,
+    "evidence": "MAR!A17",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": -4.0,
+    "evidence": "APR!A12",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": -4.0,
+    "evidence": "MEI!A11",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": -3.0,
+    "evidence": "JUN!A12",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": -5.0,
+    "evidence": "JUL!B133",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": -8.0,
+    "evidence": "AGT!A2",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": -5.0,
+    "evidence": "SEP!A2",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": -8.0,
+    "evidence": "OKT!A46",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": -12.0,
+    "evidence": "NOV!A93",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 0.0,
+    "evidence": "DES!A2",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 25,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Setoran kewajiban Harus dilaporkan pada bulan berikutnya. Dibuktikan dengan bukti setor pajak",
+  "satuan": "%",
+  "indikator": "A(-)",
+  "target": 100.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 26,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Laporan Pajak PPn setelah pembayaran bank Persepsi H + 1 setelah payment",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 0.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 0.0,
+    "evidence": "Jan'B253",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 0.0,
+    "evidence": "Feb''B233",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 0.0,
+    "evidence": "Mart''B327",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 0.0,
+    "evidence": "Apr'B328",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "Mei'B329",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "Juni'B356",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "Juli'B330",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "Agust'B194",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 27,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Laporan Pajak PPh 21 setelah pembayaran bank Persepsi H + 1 setelah payment",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 0.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 0.0,
+    "evidence": "Jan'B286",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 0.0,
+    "evidence": "Feb'B271",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 0.0,
+    "evidence": "MART'B346",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 0.0,
+    "evidence": "Apr'B250",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "Mei'B252",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "Jun'B330",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "Juli'B300",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "AgustB168",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 28,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Laporan Pajak PPh 22 setelah pembayaran bank Persepsi H + 1 setelah payment",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "na",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 29,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Laporan Pajak PPh 23 setelah pembayaran bank Persepsi H + 1 setelah payment",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 0.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 0.0,
+    "evidence": "JAN'B270",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 0.0,
+    "evidence": "Feb'B253",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 0.0,
+    "evidence": "Mart'B306",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 0.0,
+    "evidence": "APR'B233",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 0.0,
+    "evidence": "Mei'B309",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "Juni 'B383",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "Juli 'B275",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "Agust 'B144",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "Sept'B145",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "Okt B210",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 30,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Laporan Pajak PPh 25 setelah pembayaran bank Persepsi H + 1 setelah payment",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 0.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 0.0,
+    "evidence": "Jan'B303",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 0.0,
+    "evidence": "Feb'B288",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 0.0,
+    "evidence": "Mart'B364",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 0.0,
+    "evidence": "APR'B270",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 0.0,
+    "evidence": "Mei 'B244",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 31,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Update Goal setting dashboard (BOTO,NPI) all project by Daily",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 32,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Laporan Pajak setelah pembayaran bank Persepsi H + 1 setelah payment",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 0.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 0.0,
+    "evidence": "Jan'B253",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 0.0,
+    "evidence": "Feb''B233",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 0.0,
+    "evidence": "Mart''B327",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "Apr'B328",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "Mei'B329",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "Juni'B356",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 33,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Ketersediaaan dana dan Pembayaran BPJS Kesehatan tgl 10 (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": -0.4166666666666667,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": -2.0,
+    "evidence": "JAN!G89",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": -1.0,
+    "evidence": "FEB!G60",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 1.0,
+    "evidence": "MAR!J75",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 4.0,
+    "evidence": "APR!H33",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 1.0,
+    "evidence": "MEI!E36",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 0.0,
+    "evidence": "JUN!F38",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 0.0,
+    "evidence": "JUL!K187",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 2.0,
+    "evidence": "AGT!K64",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": -9.0,
+    "evidence": "SEP!K60",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": -1.0,
+    "evidence": "OKT!K128",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 0.0,
+    "evidence": "NOV!L4",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 0.0,
+    "evidence": "DES!G101",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 34,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Ketersediaan dana dan Pembayaran BPJS TK tgl 15 (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 1.25,
+  "score": 0.9950000000000001,
+  "months": {
+   "Jan": {
+    "realisasi": -1.0,
+    "evidence": "JAN!U89",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 3.0,
+    "evidence": "FEB!V60",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": -4.0,
+    "evidence": "MAR!AA75",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 12.0,
+    "evidence": "APR!V32",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 6.0,
+    "evidence": "MEI!O36",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 3.0,
+    "evidence": "JUN!P38",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 10.0,
+    "evidence": "JUL!K187",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": -1.0,
+    "evidence": "AGT!K64",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 0.0,
+    "evidence": "SEP!K60",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": -6.0,
+    "evidence": "OKT!K128",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": -2.0,
+    "evidence": "NOV!L4",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": -5.0,
+    "evidence": "DES!Q101",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 35,
+  "category": "Dept / Div Performance",
+  "plan_activity": "Lokal payment terbayarkan semua 100%",
+  "satuan": "%",
+  "indikator": "A(-)",
+  "target": 100.0,
+  "realisasi_2026": 100.0,
+  "score": 1.02,
+  "months": {
+   "Jan": {
+    "realisasi": 100.0,
+    "evidence": "JAN!U124",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 100.0,
+    "evidence": "FEB!V101",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 100.0,
+    "evidence": "MAR!AA125",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 100.0,
+    "evidence": "APR!V72",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 100.0,
+    "evidence": "MEI!P81",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 100.0,
+    "evidence": "JUN!P82",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 100.0,
+    "evidence": "JUL!K187",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 100.0,
+    "evidence": "AGT!K64",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 100.0,
+    "evidence": "SEP!K60",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 100.0,
+    "evidence": "OKT!K128",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 100.0,
+    "evidence": "NOV!L4",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 100.0,
+    "evidence": "DES!Q143",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 36,
+  "category": "Project Support",
+  "plan_activity": "Mapping ketersediaan perangkat keras di all project",
+  "satuan": "event",
+  "indikator": "S(+)",
+  "target": 2.0,
+  "realisasi_2026": 11.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 1.0,
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 1.0,
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 1.0,
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 1.0,
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 1.0,
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 1.0,
+    "evidence": "JUN!AF196",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 1.0,
+    "evidence": "JUL!BK28",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 1.0,
+    "evidence": "AGT!BB62",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 1.0,
+    "evidence": "SEP!AW45",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 1.0,
+    "evidence": "OKT!AW42",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 1.0,
+    "evidence": "NOV!AV47",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 37,
+  "category": "Project Support",
+  "plan_activity": "Pengadaan Periferal, 100% dari permintaan yang diajukan (WO & Mapping)",
+  "satuan": "%",
+  "indikator": "S(+)",
+  "target": 100.0,
+  "realisasi_2026": 73.0,
+  "score": 0.72,
+  "months": {
+   "Jan": {
+    "realisasi": 4.0,
+    "evidence": "JAN!AZ287",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 24.0,
+    "evidence": "FEB!AW235",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 4.0,
+    "evidence": "MAR!BA286",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 4.0,
+    "evidence": "APR!AY202",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 4.0,
+    "evidence": "MEI!BD19",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 10.0,
+    "evidence": "JUN!AI132",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 2.0,
+    "evidence": "JUL!BK66",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 5.0,
+    "evidence": "AGT!BB62",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 7.0,
+    "evidence": "SEP!AW45",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 1.0,
+    "evidence": "OKT!AW42",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 4.0,
+    "evidence": "NOV!AV47",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 4.0,
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 38,
+  "category": "Project Support",
+  "plan_activity": "Melakukan Perawatan Perangkat keras all project",
+  "satuan": "event",
+  "indikator": "S(+)",
+  "target": 4.0,
+  "realisasi_2026": 6.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 2.0,
+    "evidence": "JUN!AU97",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 1.0,
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 1.0,
+    "evidence": "AGT!BB62",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 2.0,
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 39,
+  "category": "Project Support",
+  "plan_activity": "Uptime  Server SAP",
+  "satuan": "%",
+  "indikator": "A(+)",
+  "target": 98.0,
+  "realisasi_2026": 99.89454545454547,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 99.94,
+    "evidence": "JAN!AS174",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 99.95,
+    "evidence": "FEB!AR148",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 99.99,
+    "evidence": "MAR!BA193",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 99.92,
+    "evidence": "APR!AW122",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 100.0,
+    "evidence": "MEI!AX19",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 99.94,
+    "evidence": "JUN!AP9",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 99.62,
+    "evidence": "JUL!AK61",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 100.0,
+    "evidence": "AGT!BB62",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 100.0,
+    "evidence": "SEP!AW45",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 99.96,
+    "evidence": "OKT!AW42",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 99.52,
+    "evidence": "NOV!AV47",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 40,
+  "category": "Project Support",
+  "plan_activity": "Uptime Jaringan ",
+  "satuan": "%",
+  "indikator": "A(+)",
+  "target": 98.0,
+  "realisasi_2026": 98.54363636363634,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 98.92,
+    "evidence": "JAN!AS174",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 98.92,
+    "evidence": "FEB!AR148",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 98.6,
+    "evidence": "MAR!BA193",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 99.12,
+    "evidence": "APR!AW122",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 96.18,
+    "evidence": "MEI!AX19",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 98.67,
+    "evidence": "JUN!AP9",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 99.05,
+    "evidence": "JUL!AK61",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 99.28,
+    "evidence": "AGT!BB62",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 98.21,
+    "evidence": "SEP!AW45",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 98.68,
+    "evidence": "OKT!AW42",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 98.35,
+    "evidence": "NOV!AV47",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 41,
+  "category": "Project Support",
+  "plan_activity": "Monthly Report IT tgl  2 (H + 0)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 1.0909090909090908,
+  "score": 1.010909090909091,
+  "months": {
+   "Jan": {
+    "realisasi": 2.0,
+    "evidence": "JAN!AS174",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 1.0,
+    "evidence": "FEB!AR148",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": -1.0,
+    "evidence": "MAR!BA193",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 3.0,
+    "evidence": "APR!AW122",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 3.0,
+    "evidence": "MEI!AX19",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 1.0,
+    "evidence": "JUN!AP9",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 1.0,
+    "evidence": "JUL!AK61",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 2.0,
+    "evidence": "AGT!AK3",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 0.0,
+    "evidence": "SEP!AW45",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 0.0,
+    "evidence": "OKT!AW42",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 0.0,
+    "evidence": "NOV!AV47",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 42,
+  "category": "Project Support",
+  "plan_activity": "Proses DCR yang masuk H+1",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 0.0,
+  "realisasi_2026": 0.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 0.0,
+    "evidence": "JAN!AS174",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 0.0,
+    "evidence": "FEB!AR148",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 0.0,
+    "evidence": "MAR!BA193",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 0.0,
+    "evidence": "APR!AW122",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 0.0,
+    "evidence": "MEI!AX19",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 0.0,
+    "evidence": "JUN!AP9",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 0.0,
+    "evidence": "JUL!AK61",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 0.0,
+    "evidence": "AGT!BB62",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 0.0,
+    "evidence": "SEP!AW45",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 0.0,
+    "evidence": "OKT!AW42",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 0.0,
+    "evidence": "NOV!AV47",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 43,
+  "category": "Project Support",
+  "plan_activity": "WO IT Closed ",
+  "satuan": "%",
+  "indikator": "A(+)",
+  "target": 100.0,
+  "realisasi_2026": 109.81818181818181,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 122.0,
+    "evidence": "JAN!AS174",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 192.0,
+    "evidence": "FEB!AR148",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 109.0,
+    "evidence": "MAR!BA193",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 107.0,
+    "evidence": "APR!AW122",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 110.0,
+    "evidence": "MEI!AX19",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 127.0,
+    "evidence": "JUN!AP9",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 110.0,
+    "evidence": "JUL!AK61",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 55.0,
+    "evidence": "AGT!BB62",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 100.0,
+    "evidence": "SEP!AW45",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 95.0,
+    "evidence": "OKT!AW42",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 81.0,
+    "evidence": "NOV!AV47",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 44,
+  "category": "Project Support",
+  "plan_activity": "Perpanjangan Licensi SAP B1",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Maret",
+  "realisasi_2026": "Januari",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "Januari",
+    "evidence": "JAN!AZ266",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 45,
+  "category": "Project Support",
+  "plan_activity": "Pengadaan 1 unit Server (full)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "April",
+  "realisasi_2026": "April",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "April",
+    "evidence": "APR!AF236",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 46,
+  "category": "Project Support",
+  "plan_activity": "Pembuatan Mobile Integrated Tower CCTV site 017C (1 unit)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Desember",
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 47,
+  "category": "Project Support",
+  "plan_activity": "Pembuatan Mobile Integrated Tower CCTV site 021C (1 unit)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Juni",
+  "realisasi_2026": "Agustus",
+  "score": 0.9200000000000002,
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "Agustus",
+    "evidence": "AGT!AK3",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 48,
+  "category": "Project Support",
+  "plan_activity": "Pembuatan Mobile Integrated Tower CCTV site 025C (1 unit)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "September",
+  "realisasi_2026": "Agustus",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "Agustus",
+    "evidence": "AGT!AK3",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 49,
+  "category": "Project Support",
+  "plan_activity": "Pembuatan Mobile Integrated Tower CCTV site 026C (1 unit)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "April",
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 50,
+  "category": "Project Support",
+  "plan_activity": "Digitalisasi Laporan Bahaya (Hazard Report)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Februari",
+  "realisasi_2026": "Januari",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "Januari",
+    "evidence": "JAN!AZ300",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 51,
+  "category": "Project Support",
+  "plan_activity": "Digitalisasi Laporan Fit To Work",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Februari",
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 52,
+  "category": "Project Support",
+  "plan_activity": "Digitalisasi Laporan P2H",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Maret",
+  "realisasi_2026": "Maret",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "Maret",
+    "evidence": "MAR!AZ310",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 53,
+  "category": "Project Support",
+  "plan_activity": "Aplikasi Fleet Management System (FMS, sinkronisasi dgn car track)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Juli",
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 54,
+  "category": "Project Support",
+  "plan_activity": "Aplikasi Automation Notulen Rapat (Accounting One)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Oktober",
+  "realisasi_2026": "Oktober",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "Oktober",
+    "evidence": "OKT!A2",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 55,
+  "category": "Project Support",
+  "plan_activity": "WA Chat Bot arka knowledge",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "September",
+  "realisasi_2026": "September",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "September",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 56,
+  "category": "Project Support",
+  "plan_activity": "Pembuatan aplikasi Adikara ERP",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Oktober",
+  "realisasi_2026": "juli",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "juli",
+    "evidence": "https://adikara.arka-apps.com",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "na",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 57,
+  "category": "Project Support",
+  "plan_activity": "Implementasi ERP Prasasta",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "February",
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "AGT!B25",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 58,
+  "category": "Project Support",
+  "plan_activity": "Yearly Financial Report Accounting tgl 17 Februari (H + 0)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "April",
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "JUN!B259",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 59,
+  "category": "Project Support",
+  "plan_activity": "Aplikasi Web HCS GAMMA (GA Aplikasi)",
+  "satuan": "Month",
+  "indikator": "A(-)",
+  "target": "Juli",
+  "realisasi_2026": "Juli",
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "Juli",
+    "evidence": "JUL!AG81",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 60,
+  "category": "Compliance & Regulatory",
+  "plan_activity": "Pemenuhan Undang-undang",
+  "satuan": "%",
+  "indikator": "A(+)",
+  "target": 0.95,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "JAN!AZ246",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "MAR!A32",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "JUN!A305",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "SEP!AA67",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "OKT!A78",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "DES!A39",
+    "remarks": "Pengajuan identifikasi peraturan perundangan dengan aktivitas perpajakan di Accounting melalui aplikasi Corsec yaitu OLA"
+   }
+  }
+ },
+ {
+  "excel_row": 61,
+  "category": "Compliance & Regulatory",
+  "plan_activity": "Review SOP ACC & IT",
+  "satuan": "%",
+  "indikator": "S(-)",
+  "target": 100.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "JAN!A27",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "FEB!A29",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "MAR!B171",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "APR!B112",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "MEI!B124",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "JUN!B125",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "JUL!B162",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "AGT!A32",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "OKT!A110",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "NOV!A128",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "DES!A71",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 62,
+  "category": "Compliance & Regulatory",
+  "plan_activity": "Menerbitkan CAR",
+  "satuan": "Event",
+  "indikator": "S(+)",
+  "target": 2.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 63,
+  "category": "Compliance & Regulatory",
+  "plan_activity": "Komitment Perbaikan NCR (H+4)",
+  "satuan": "Day",
+  "indikator": "A(-)",
+  "target": 4.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 64,
+  "category": "Compliance & Regulatory",
+  "plan_activity": "Menilai vendor jaringan & konsultan keuangan",
+  "satuan": "%",
+  "indikator": "S(+)",
+  "target": 3.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "JAN!AC261",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "JUL!B93",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 65,
+  "category": "Compliance & Regulatory",
+  "plan_activity": "Program Literasi SOP divisi lain",
+  "satuan": "Event",
+  "indikator": "S(+)",
+  "target": 6.0,
+  "realisasi_2026": 12.0,
+  "score": 1.05,
+  "months": {
+   "Jan": {
+    "realisasi": 1.0,
+    "evidence": "JAN!A57",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": 1.0,
+    "evidence": "FEB!A29",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": 1.0,
+    "evidence": "MAR!B206",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": 1.0,
+    "evidence": "APR!B133",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": 1.0,
+    "evidence": "MEI!B145",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": 1.0,
+    "evidence": "JUN!B162",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": 1.0,
+    "evidence": "JUL!B162",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": 1.0,
+    "evidence": "AGT!A58",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": 1.0,
+    "evidence": "SEP!A28",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": 1.0,
+    "evidence": "OKT!A122",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": 1.0,
+    "evidence": "NOV!A158",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": 1.0,
+    "evidence": "DES!A71",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 66,
+  "category": "Compliance & Regulatory",
+  "plan_activity": "SP cek/BG kosong",
+  "satuan": "Max",
+  "indikator": "S(-)",
+  "target": 0.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 67,
+  "category": "Audit Rating",
+  "plan_activity": "Audit rating by IAS",
+  "satuan": "skor",
+  "indikator": "S(+)",
+  "target": 94.5,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 68,
+  "category": "Cost Performance",
+  "plan_activity": "BOTO",
+  "satuan": "%",
+  "indikator": "A(-)",
+  "target": 100.0,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 69,
+  "category": "Cost Performance",
+  "plan_activity": "NPI",
+  "satuan": "Indeks",
+  "indikator": "A(-)",
+  "target": 0.98,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ },
+ {
+  "excel_row": 70,
+  "category": "Cost Performance",
+  "plan_activity": "FF",
+  "satuan": "Indeks",
+  "indikator": "A(-)",
+  "target": 0.97,
+  "realisasi_2026": "",
+  "score": "",
+  "months": {
+   "Jan": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Feb": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mar": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Apr": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Mei": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jun": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Jul": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Agu": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Sep": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Okt": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Nov": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   },
+   "Des": {
+    "realisasi": "",
+    "evidence": "",
+    "remarks": ""
+   }
+  }
+ }
+]
