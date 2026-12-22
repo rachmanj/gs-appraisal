@@ -101,6 +101,24 @@ class GsUiTest extends TestCase
         $this->assertGreaterThan($mediaPos, $staticPos, '.cat/.plan harus position: static di dalam blok media query');
     }
 
+    public function test_matrix_page_uses_wide_main_and_other_pages_do_not(): void
+    {
+        $year = $this->makeYear('open');
+        $this->makeKpi($year->id, 'Day');
+        $admin = $this->makeUser('admin', 'rachmanj');
+
+        $matrix = $this->actingAs($admin)->get("/years/{$year->year}/matriks");
+        $matrix->assertOk();
+        $matrix->assertSee('<main class="wide"', false);
+
+        $summary = $this->actingAs($admin)->get("/years/{$year->year}/ringkasan");
+        $summary->assertOk();
+        $summary->assertDontSee('<main class="wide"', false);
+
+        $css = file_get_contents(public_path('css/app.css'));
+        $this->assertStringContainsString('main.wide { max-width: none;', $css);
+    }
+
     public function test_matrix_and_login_markup_leak_no_raw_hex(): void
     {
         $login = $this->get('/login');

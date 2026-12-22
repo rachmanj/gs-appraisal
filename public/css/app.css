@@ -73,6 +73,9 @@ main {
     padding: 0 20px;
 }
 
+main.wide { max-width: none; padding: 0 12px; }
+.wide .matrix-wrap { max-height: calc(100vh - 150px); }
+
 /* ---------- Topbar (fixed) ---------- */
 
 .topbar {

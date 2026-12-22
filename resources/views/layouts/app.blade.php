@@ -67,7 +67,7 @@
         </nav>
     @endauth
 
-    <main>
+    <main class="@yield('main_class')">
         @if (session('status'))
             <div class="alert alert-success">{{ session('status') }}</div>
         @endif

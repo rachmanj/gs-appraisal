@@ -2,6 +2,8 @@
 
 @section('title', 'Matriks KPI '.$appraisalYear->year.' — GS Appraisal')
 
+@section('main_class', 'wide')
+
 @section('content')
     <h1>Matriks KPI {{ $appraisalYear->year }}</h1>
 
