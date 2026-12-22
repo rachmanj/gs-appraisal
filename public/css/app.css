@@ -478,7 +478,8 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
     font-weight: 600;
 }
 
-.tab:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab:focus:not(:focus-visible) { outline: 0; }
 
 .tab-panel { padding-top: 12px; }
 

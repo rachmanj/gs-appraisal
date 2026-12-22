@@ -285,6 +285,16 @@ class GsUiTest extends TestCase
         $this->assertStringContainsString('DataTransfer', $js);
     }
 
+    public function test_tab_focus_ring_only_shows_on_keyboard_focus(): void
+    {
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString('.tab:focus-visible', $css);
+        $this->assertStringNotContainsString('.tab:focus {', $css);
+        $this->assertMatchesRegularExpression('/\.tab:focus-visible\s*\{\s*outline:\s*2px solid var\(--accent\);\s*outline-offset:\s*2px;\s*\}/', $css);
+        $this->assertMatchesRegularExpression('/\.tab:focus:not\(:focus-visible\)\s*\{\s*outline:\s*(none|0)\s*;\s*\}/', $css);
+    }
+
     public function test_app_js_names_unnamed_paste_files_tempel(): void
     {
         $js = file_get_contents(public_path('js/app.js'));
