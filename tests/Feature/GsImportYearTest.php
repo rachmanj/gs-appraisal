@@ -191,6 +191,57 @@ class GsImportYearTest extends TestCase
         }
     }
 
+    public function test_import_stores_na_cells_as_null_without_touching_other_cells(): void
+    {
+        $year = $this->makeYear();
+
+        $months = [];
+        foreach (self::MONTH_KEYS as $key) {
+            $months[$key] = ['realisasi' => '', 'evidence' => '', 'remarks' => ''];
+        }
+        $months['Jan']['realisasi'] = 'na';
+        $months['Feb']['realisasi'] = 'NA';
+        $months['Mar']['evidence'] = 'evidence Maret';
+        $months['Apr']['remarks'] = 'catatan April';
+
+        $rows = [
+            [
+                'excel_row' => 10,
+                'category' => 'Dept / Div Performance',
+                'plan_activity' => 'KPI A',
+                'satuan' => 'Day',
+                'indikator' => 'A(-)',
+                'target' => 0,
+                'realisasi_2026' => '',
+                'score' => '',
+                'months' => $months,
+            ],
+        ];
+
+        $this->artisan('gs:import-year', [
+            'year' => 2026,
+            '--file' => $this->writeJson($rows),
+        ])->assertSuccessful();
+
+        $kpi = Kpi::where('year_id', $year->id)->where('plan_activity', 'KPI A')->firstOrFail();
+
+        $jan = KpiMonthValue::where('kpi_id', $kpi->id)->where('month', 1)->firstOrFail();
+        $this->assertNull($jan->realisasi);
+        $this->assertNull($jan->realisasi_month);
+        $this->assertNull($jan->raw_value);
+
+        $feb = KpiMonthValue::where('kpi_id', $kpi->id)->where('month', 2)->firstOrFail();
+        $this->assertNull($feb->realisasi);
+        $this->assertNull($feb->realisasi_month);
+        $this->assertNull($feb->raw_value);
+
+        $mar = KpiMonthValue::where('kpi_id', $kpi->id)->where('month', 3)->firstOrFail();
+        $this->assertSame('evidence Maret', $mar->legacy_evidence_text);
+
+        $apr = KpiMonthValue::where('kpi_id', $kpi->id)->where('month', 4)->firstOrFail();
+        $this->assertSame('catatan April', $apr->remarks);
+    }
+
     private function makeYear(): AppraisalYear
     {
         $division = Division::create([

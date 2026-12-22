@@ -2,8 +2,12 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Str;
+
 class KpiValueParser
 {
+    private const EMPTY_MARKERS = ['na', 'n/a', '#n/a', '#na', 'tidak ada', '-', '–'];
+
     /**
      * Parse a realisasi value from the 2025 Excel extraction into its DB columns.
      *
@@ -26,7 +30,7 @@ class KpiValueParser
 
         $text = trim((string) $value);
 
-        if ($text === '') {
+        if ($text === '' || in_array(Str::lower($text), self::EMPTY_MARKERS, true)) {
             return ['realisasi' => null, 'realisasi_month' => null, 'raw_value' => null];
         }
 

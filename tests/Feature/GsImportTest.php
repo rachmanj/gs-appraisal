@@ -38,7 +38,7 @@ class GsImportTest extends TestCase
 
         $this->assertSame([27, 18, 7, 1, 3], $distribution);
 
-        $this->assertSame(271, $this->countFilledRealisasi($year->id));
+        $this->assertSame(231, $this->countFilledRealisasi($year->id));
         $this->assertSame(210, $this->countMonths($year->id)->whereNotNull('legacy_evidence_text')->count());
         $this->assertSame(4, $this->countMonths($year->id)->whereNotNull('remarks')->count());
     }
@@ -52,7 +52,7 @@ class GsImportTest extends TestCase
 
         $this->assertSame(56, Kpi::where('year_id', $year->id)->count());
         $this->assertSame(672, $this->countMonths($year->id)->count());
-        $this->assertSame(271, $this->countFilledRealisasi($year->id));
+        $this->assertSame(231, $this->countFilledRealisasi($year->id));
     }
 
     private function countMonths(int $yearId)
