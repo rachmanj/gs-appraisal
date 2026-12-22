@@ -338,6 +338,18 @@ class GsUiTest extends TestCase
         $this->assertStringContainsString('makePasteName', $js);
     }
 
+    public function test_focus_ring_suppressed_after_modal_close_via_keyboard(): void
+    {
+        $js = file_get_contents(public_path('js/app.js'));
+
+        $this->assertStringContainsString('pointerdown', $js);
+        $this->assertStringContainsString('e.detail === 0', $js);
+        $this->assertStringContainsString('restoreFocus', $js);
+
+        $css = file_get_contents(public_path('css/app.css'));
+        $this->assertStringContainsString('table.matrix td a:focus:not(:focus-visible)', $css);
+    }
+
     private function makeYear(string $status): AppraisalYear
     {
         $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);

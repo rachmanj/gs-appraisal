@@ -482,6 +482,9 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
 .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tab:focus:not(:focus-visible) { outline: 0; }
 
+table.matrix td a:focus:not(:focus-visible) { outline: 0; }
+table.matrix td a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
 .tab-panel { padding-top: 12px; }
 
 .matrix-tabs .tab-list { flex-wrap: wrap; }

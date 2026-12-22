@@ -8,6 +8,8 @@
 
     var currentUrl = null;
     var lastTrigger = null;
+    var lastPointerAt = 0;
+    var restoreFocus = false;
 
     function escapeHtml(s) {
         return String(s).replace(/[&<>"']/g, function (c) {
@@ -247,9 +249,10 @@
             });
     }
 
-    function openModal(url, trigger) {
+    function openModal(url, trigger, viaKeyboard) {
         if (!dialog) return;
         lastTrigger = trigger || document.activeElement;
+        restoreFocus = !!viaKeyboard;
         currentUrl = url;
         clearErrors();
         if (body) body.innerHTML = '';
@@ -274,7 +277,11 @@
     if (dialog) {
         dialog.addEventListener('close', function () {
             document.body.style.overflow = '';
-            if (lastTrigger) lastTrigger.focus();
+            if (restoreFocus && lastTrigger) {
+                lastTrigger.focus();
+            } else if (document.activeElement && document.activeElement.blur) {
+                document.activeElement.blur();
+            }
         });
 
         dialog.addEventListener('click', function (e) {
@@ -360,7 +367,7 @@
             e.preventDefault();
             var href = link.getAttribute('href');
             var url = href + (href.indexOf('?') === -1 ? '?modal=1' : '&modal=1');
-            openModal(url, link);
+            openModal(url, link, e.detail === 0);
         }
     });
 
@@ -408,6 +415,10 @@
             }
         });
     }
+
+    document.addEventListener('pointerdown', function () {
+        lastPointerAt = Date.now();
+    }, true);
 
     initTabs();
     initEvidencePaste();
