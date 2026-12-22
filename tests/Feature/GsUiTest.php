@@ -257,6 +257,42 @@ class GsUiTest extends TestCase
         $this->assertMatchesRegularExpression('/\.plan\s*\{[^}]*left:\s*0\s*;/', $css);
     }
 
+    public function test_bukti_panel_markup_has_paste_help_and_ready_list(): void
+    {
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id, 'Day');
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)->get("/kpi/{$kpi->id}/bulan/1?modal=1");
+
+        $response->assertOk();
+        $response->assertSee('Pilih file, atau tempel (Ctrl+V) gambar/screenshot di sini.');
+        $response->assertSee('Siap diunggah');
+        $response->assertSee('data-evidence-paste-list', false);
+        $response->assertSee('data-evidence-paste-zone', false);
+        $response->assertSee('tabindex="0"', false);
+        $response->assertSee('role="status"', false);
+    }
+
+    public function test_app_js_has_paste_handler_for_evidence_form(): void
+    {
+        $js = file_get_contents(public_path('js/app.js'));
+
+        $this->assertStringContainsString('data-evidence-form', $js);
+        $this->assertStringContainsString('paste', $js);
+        $this->assertStringContainsString('data-tab-panel="bukti"', $js);
+        $this->assertStringContainsString('clipboardData', $js);
+        $this->assertStringContainsString('DataTransfer', $js);
+    }
+
+    public function test_app_js_names_unnamed_paste_files_tempel(): void
+    {
+        $js = file_get_contents(public_path('js/app.js'));
+
+        $this->assertStringContainsString("'tempel-'", $js);
+        $this->assertStringContainsString('makePasteName', $js);
+    }
+
     private function makeYear(string $status): AppraisalYear
     {
         $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);

@@ -82,8 +82,16 @@
         @if (! $isReadOnly)
             <form method="POST" action="{{ route('evidence.store', [$kpi->id, $month]) }}" enctype="multipart/form-data" data-evidence-form>
                 @csrf
-                <label for="bukti">Unggah bukti (jpg, jpeg, png, pdf, xls, xlsx; maks 10 MB per file)</label>
-                <input type="file" id="bukti" name="bukti[]" multiple>
+                <div class="paste-zone" tabindex="0" data-evidence-paste-zone>
+                    <label for="bukti">Unggah bukti (jpg, jpeg, png, pdf, xls, xlsx; maks 10 MB per file)</label>
+                    <input type="file" id="bukti" name="bukti[]" multiple>
+                    <p class="muted" style="margin: 6px 0 0; font-size: 12px;">Pilih file, atau tempel (Ctrl+V) gambar/screenshot di sini.</p>
+                </div>
+                <div class="paste-list" data-evidence-paste-list hidden>
+                    <strong>Siap diunggah</strong>
+                    <ul class="paste-list-items"></ul>
+                </div>
+                <p class="muted" role="status" data-evidence-paste-message></p>
                 <div style="margin-top: 12px;">
                     <button type="submit" class="btn btn-primary">Unggah</button>
                 </div>

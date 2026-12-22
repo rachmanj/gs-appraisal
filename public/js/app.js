@@ -75,6 +75,160 @@
         });
     }
 
+    var PASTE_ALLOWED_MIME = {
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'application/pdf': 'pdf',
+        'application/vnd.ms-excel': 'xls',
+        'application/msexcel': 'xls',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx'
+    };
+    var PASTE_MAX_BYTES = 10 * 1024 * 1024;
+
+    function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function initEvidencePaste(scope) {
+        var panels = (scope || document).querySelectorAll('[data-tab-panel="bukti"]');
+        panels.forEach(function (panel) {
+            if (panel.getAttribute('data-evidence-paste-init')) return;
+            panel.setAttribute('data-evidence-paste-init', '1');
+
+            var form = panel.querySelector('[data-evidence-form]');
+            var input = form ? form.querySelector('input[type="file"][name="bukti[]"]') : null;
+            if (!form || !input) return;
+
+            var list = form.querySelector('[data-evidence-paste-list]');
+            var listItems = list ? list.querySelector('.paste-list-items') : null;
+            var messageEl = form.querySelector('[data-evidence-paste-message]');
+            var files = [];
+            var usedNames = {};
+
+            function setMessage(text) {
+                if (messageEl) messageEl.textContent = text || '';
+            }
+
+            function extFor(type) {
+                return PASTE_ALLOWED_MIME[(type || '').toLowerCase()] || null;
+            }
+
+            function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+            function makePasteName(type) {
+                var now = new Date();
+                var ext = extFor(type) || 'png';
+                var base = 'tempel-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) +
+                    '-' + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+                var name = base + '.' + ext;
+                if (!usedNames[name]) { usedNames[name] = true; return name; }
+                var i = 2;
+                while (usedNames[base + '-' + i + '.' + ext]) i++;
+                usedNames[base + '-' + i + '.' + ext] = true;
+                return base + '-' + i + '.' + ext;
+            }
+
+            function syncInput() {
+                var dt = new DataTransfer();
+                files.forEach(function (f) { dt.items.add(f); });
+                input.files = dt.files;
+                renderList();
+            }
+
+            function renderList() {
+                if (!list || !listItems) return;
+                listItems.innerHTML = '';
+                if (files.length === 0) {
+                    list.hidden = true;
+                    return;
+                }
+                list.hidden = false;
+                files.forEach(function (f, idx) {
+                    var li = document.createElement('li');
+                    li.className = 'paste-item';
+
+                    var name = document.createElement('span');
+                    name.className = 'paste-name';
+                    name.textContent = f.name;
+
+                    var size = document.createElement('span');
+                    size.className = 'paste-size';
+                    size.textContent = formatBytes(f.size);
+
+                    var remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.className = 'btn paste-remove';
+                    remove.textContent = 'Hapus';
+                    remove.addEventListener('click', function () {
+                        files.splice(idx, 1);
+                        syncInput();
+                    });
+
+                    li.appendChild(name);
+                    li.appendChild(size);
+                    li.appendChild(remove);
+                    listItems.appendChild(li);
+                });
+            }
+
+            input.addEventListener('change', function () {
+                files = files.concat(Array.prototype.slice.call(input.files));
+                syncInput();
+            });
+
+            panel.addEventListener('paste', function (e) {
+                if (panel.hidden) return;
+
+                var cd = e.clipboardData;
+                if (!cd) return;
+
+                var pasted = [];
+                if (cd.items) {
+                    for (var i = 0; i < cd.items.length; i++) {
+                        var item = cd.items[i];
+                        if (item.kind === 'file') {
+                            var f = item.getAsFile();
+                            if (f) pasted.push(f);
+                        }
+                    }
+                }
+                if (pasted.length === 0 && cd.files) {
+                    for (var j = 0; j < cd.files.length; j++) pasted.push(cd.files[j]);
+                }
+
+                if (pasted.length === 0) {
+                    setMessage('Tempel gambar atau screenshot bukti (Ctrl+V), bukan teks.');
+                    return;
+                }
+
+                e.preventDefault();
+
+                var added = false;
+                pasted.forEach(function (f) {
+                    var ext = extFor(f.type);
+                    if (!ext) {
+                        setMessage('Berkas "' + (f.name || 'tanpa nama') + '" ditolak: jenis file tidak diizinkan.');
+                        return;
+                    }
+                    if (f.size > PASTE_MAX_BYTES) {
+                        setMessage('Berkas "' + (f.name || 'tanpa nama') + '" ditolak: melebihi 10 MB.');
+                        return;
+                    }
+                    var name = f.name;
+                    if (!name) name = makePasteName(f.type);
+                    var file = new File([f], name, { type: f.type, lastModified: f.lastModified || Date.now() });
+                    files.push(file);
+                    added = true;
+                });
+
+                if (added) setMessage('');
+                syncInput();
+            });
+        });
+    }
+
     function fetchModal(url) {
         return fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
             .then(function (r) {
@@ -85,6 +239,7 @@
                 if (body) {
                     body.innerHTML = html;
                     initTabs(body);
+                    initEvidencePaste(body);
                 }
                 var titleSrc = body ? body.querySelector('[data-modal-title]') : null;
                 if (titleSrc) { titleEl.textContent = titleSrc.textContent.trim(); titleSrc.remove(); }
@@ -246,4 +401,5 @@
     }
 
     initTabs();
+    initEvidencePaste();
 })();

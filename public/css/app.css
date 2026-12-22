@@ -389,6 +389,61 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
 
 .list-row { padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
 
+.paste-zone {
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-control);
+    padding: 10px;
+}
+
+.paste-zone:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-tint);
+}
+
+.paste-list {
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-control);
+    padding: 8px 10px;
+    margin-top: 10px;
+    background: var(--surface-alt);
+}
+
+.paste-list-items {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+.paste-list-items:empty { display: none; }
+
+.paste-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 13px;
+}
+
+.paste-item:last-child { border-bottom: none; }
+
+.paste-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.paste-size { flex: 0 0 auto; color: var(--ink-muted); font-size: 12px; }
+
+.paste-remove {
+    flex: 0 0 auto;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
 /* ---------- Tabs ---------- */
 
 .tabs { display: flex; flex-direction: column; }
