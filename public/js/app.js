@@ -32,6 +32,49 @@
         errorsEl.style.display = 'block';
     }
 
+    function initTabs(scope) {
+        var roots = (scope || document).querySelectorAll('[data-tabs]');
+        roots.forEach(function (root) {
+            if (root.getAttribute('data-tabs-init')) return;
+            root.setAttribute('data-tabs-init', '1');
+
+            var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+            var panels = root.querySelectorAll('[role="tabpanel"]');
+
+            function setActive(activeTab, focus) {
+                tabs.forEach(function (tab) {
+                    var isActive = tab === activeTab;
+                    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    tab.setAttribute('tabindex', isActive ? '0' : '-1');
+                });
+                panels.forEach(function (panel) {
+                    panel.hidden = panel.getAttribute('aria-labelledby') !== activeTab.id;
+                });
+                if (focus) activeTab.focus();
+            }
+
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () { setActive(tab, true); });
+
+                tab.addEventListener('keydown', function (e) {
+                    var idx = tabs.indexOf(tab);
+                    var target = null;
+                    if (e.key === 'ArrowRight') { target = tabs[(idx + 1) % tabs.length]; }
+                    else if (e.key === 'ArrowLeft') { target = tabs[(idx - 1 + tabs.length) % tabs.length]; }
+                    else if (e.key === 'Home') { target = tabs[0]; }
+                    else if (e.key === 'End') { target = tabs[tabs.length - 1]; }
+                    if (target) {
+                        e.preventDefault();
+                        setActive(target, true);
+                    }
+                });
+            });
+
+            var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+            setActive(initial, false);
+        });
+    }
+
     function fetchModal(url) {
         return fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
             .then(function (r) {
@@ -39,7 +82,10 @@
                 return r.text();
             })
             .then(function (html) {
-                if (body) body.innerHTML = html;
+                if (body) {
+                    body.innerHTML = html;
+                    initTabs(body);
+                }
                 var titleSrc = body ? body.querySelector('[data-modal-title]') : null;
                 if (titleSrc) { titleEl.textContent = titleSrc.textContent.trim(); titleSrc.remove(); }
                 clearErrors();
@@ -198,4 +244,6 @@
             }
         });
     }
+
+    initTabs();
 })();

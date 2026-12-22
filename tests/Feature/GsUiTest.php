@@ -85,6 +85,40 @@ class GsUiTest extends TestCase
         $response->assertSee('name="realisasi_month"', false);
     }
 
+    public function test_cell_modal_uses_tabs_markup_without_hidden(): void
+    {
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id, 'Day');
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)->get("/kpi/{$kpi->id}/bulan/1?modal=1");
+
+        $response->assertOk();
+        $response->assertSee('role="tablist"', false);
+        $response->assertSee('role="tab"', false);
+        $response->assertSee('id="tab-form"', false);
+        $response->assertSee('id="tab-bukti"', false);
+        $response->assertSee('id="tab-riwayat"', false);
+        $response->assertSee('id="panel-form"', false);
+        $response->assertSee('id="panel-bukti"', false);
+        $response->assertSee('id="panel-riwayat"', false);
+
+        $html = $response->getContent();
+        $this->assertMatchesRegularExpression('/role="tabpanel"[^>]*id="panel-(form|bukti|riwayat)"/', $html);
+        $this->assertDoesNotMatchRegularExpression('/role="tabpanel"[^>]*\bhidden\b/', $html);
+    }
+
+    public function test_tabs_js_and_modal_overflow_css_present(): void
+    {
+        $js = file_get_contents(public_path('js/app.js'));
+        $this->assertStringContainsString('data-tabs', $js);
+
+        $css = file_get_contents(public_path('css/app.css'));
+        $this->assertStringContainsString('.modal-body::-webkit-scrollbar', $css);
+        $this->assertStringContainsString('.modal {', $css);
+        $this->assertStringContainsString('overflow: hidden', $css);
+    }
+
     public function test_cell_full_page_still_renders_doctype(): void
     {
         $year = $this->makeYear('open');
