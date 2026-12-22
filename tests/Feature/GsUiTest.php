@@ -216,6 +216,47 @@ class GsUiTest extends TestCase
         $matrix->assertSee('js/app.js?v=', false);
     }
 
+    public function test_matrix_page_uses_category_tabs_without_hidden_panels(): void
+    {
+        $year = $this->makeYear('open');
+        $catA = KpiCategory::create(['year_id' => $year->id, 'name' => 'Div Performance', 'sort' => 1]);
+        $catB = KpiCategory::create(['year_id' => $year->id, 'name' => 'People & Culture', 'sort' => 2]);
+
+        foreach ([$catA, $catB] as $i => $category) {
+            Kpi::create([
+                'year_id' => $year->id,
+                'category_id' => $category->id,
+                'sort' => 1,
+                'plan_activity' => 'KPI '.($i + 1),
+                'satuan' => 'Day',
+                'indikator' => 'A(-)',
+                'target_number' => 5,
+                'target_month' => null,
+                'is_active' => true,
+            ]);
+        }
+
+        $admin = $this->makeUser('admin', 'rachmanj');
+
+        $response = $this->actingAs($admin)->get("/years/{$year->year}/matriks");
+
+        $response->assertOk();
+        $response->assertSee('data-tabs', false);
+        $response->assertSee('role="tablist"', false);
+
+        $html = $response->getContent();
+        $this->assertSame(2, substr_count($html, 'role="tab"'));
+        $this->assertSame(2, substr_count($html, 'role="tabpanel"'));
+        $this->assertMatchesRegularExpression('/role="tabpanel"[^>]*id="mpanel-/', $html);
+        $this->assertDoesNotMatchRegularExpression('/role="tabpanel"[^>]*\bhidden\b/', $html);
+
+        $response->assertDontSee('>Kategori</th>', false);
+        $response->assertDontSee('class="cat"', false);
+
+        $css = file_get_contents(public_path('css/app.css'));
+        $this->assertMatchesRegularExpression('/\.plan\s*\{[^}]*left:\s*0\s*;/', $css);
+    }
+
     private function makeYear(string $status): AppraisalYear
     {
         $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);

@@ -359,10 +359,10 @@ table.matrix thead th {
 table.matrix th.m, table.matrix td.m { min-width: 92px; text-align: right; }
 
 .cat { position: sticky; left: 0; width: 150px; min-width: 150px; max-width: 150px; background: var(--surface-alt) !important; font-weight: 600; z-index: 4; }
-.plan { position: sticky; left: 150px; width: 300px; min-width: 300px; max-width: 300px; background: var(--surface) !important; z-index: 4; }
-.sat { position: sticky; left: 450px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: center; }
-.ind { position: sticky; left: 530px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: center; }
-.tgt { position: sticky; left: 610px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: right; }
+.plan { position: sticky; left: 0; width: 300px; min-width: 300px; max-width: 300px; background: var(--surface) !important; z-index: 4; }
+.sat { position: sticky; left: 300px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: center; }
+.ind { position: sticky; left: 380px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: center; }
+.tgt { position: sticky; left: 460px; width: 80px; min-width: 80px; max-width: 80px; background: var(--surface) !important; z-index: 4; text-align: right; }
 
 table.matrix thead th.cat, table.matrix thead th.plan, table.matrix thead th.sat,
 table.matrix thead th.ind, table.matrix thead th.tgt { background: var(--surface-alt) !important; z-index: 8; }
@@ -423,6 +423,8 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
 .tab:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .tab-panel { padding-top: 12px; }
+
+.matrix-tabs .tab-list { flex-wrap: wrap; }
 
 /* ---------- Modal ---------- */
 
