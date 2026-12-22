@@ -157,6 +157,23 @@ class GsUiTest extends TestCase
         $this->assertGreaterThan($mediaPos, $navPos, '.topbar nav.topbar-nav harus berada di dalam blok media query');
     }
 
+    public function test_login_and_matrix_pages_load_versioned_assets(): void
+    {
+        $login = $this->get('/login');
+        $login->assertOk();
+        $login->assertSee('css/app.css?v=', false);
+        $login->assertSee('js/app.js?v=', false);
+
+        $year = $this->makeYear('open');
+        $this->makeKpi($year->id, 'Day');
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $matrix = $this->actingAs($staff)->get("/years/{$year->year}/matriks");
+        $matrix->assertOk();
+        $matrix->assertSee('css/app.css?v=', false);
+        $matrix->assertSee('js/app.js?v=', false);
+    }
+
     private function makeYear(string $status): AppraisalYear
     {
         $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);

@@ -17,7 +17,7 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ @filemtime(public_path('css/app.css')) ?: '1' }}">
 </head>
 <body class="@if(request()->routeIs('login')) login-page @endif">
     @auth
@@ -95,6 +95,6 @@
         </div>
     </dialog>
 
-    <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}?v={{ @filemtime(public_path('js/app.js')) ?: '1' }}"></script>
 </body>
 </html>
