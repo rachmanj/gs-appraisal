@@ -73,9 +73,23 @@
                         <td>{{ $log->kpi?->plan_activity ?? '-' }}</td>
                         <td>{{ $log->field }}</td>
                         <td>
-                            <code>{{ $log->old_value ?? '∅' }}</code>
-                            →
-                            <code>{{ $log->new_value ?? '∅' }}</code>
+                            @if ($log->field === 'master' && !\App\Support\ChangeLogPresenter::isRaw($log))
+                                @foreach (\App\Support\ChangeLogPresenter::rows($log) as $row)
+                                    <div style="overflow-wrap: anywhere;">
+                                        @if ($row['from'] === '' && $row['to'] === '')
+                                            {{ $row['label'] }}
+                                        @else
+                                            <strong>{{ $row['label'] }}</strong>: {{ $row['from'] }} → {{ $row['to'] }}
+                                        @endif
+                                    </div>
+                                @endforeach
+                            @else
+                                <div style="overflow-wrap: anywhere;">
+                                    <code>{{ $log->old_value ?? '∅' }}</code>
+                                    →
+                                    <code>{{ $log->new_value ?? '∅' }}</code>
+                                </div>
+                            @endif
                         </td>
                         <td>
                             @if ($log->year)
