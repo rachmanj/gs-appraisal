@@ -38,6 +38,14 @@ class GsUiTest extends TestCase
         $this->assertStringContainsString('position: fixed', $css);
     }
 
+    public function test_modal_body_css_hides_scrollbar(): void
+    {
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString('scrollbar-width: none', $css);
+        $this->assertStringContainsString('.modal-body::-webkit-scrollbar', $css);
+    }
+
     public function test_staff_matrix_has_no_master_link_but_has_riwayat(): void
     {
         $year = $this->makeYear('open');

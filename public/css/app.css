@@ -396,7 +396,7 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
     padding: 0;
     max-width: 640px;
     width: calc(100% - 32px);
-    max-height: 85vh;
+    max-height: 90vh;
     box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
 }
 
@@ -426,7 +426,9 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
     font-size: 18px;
 }
 
-.modal-body { padding: 16px; overflow-y: auto; max-height: calc(85vh - 64px); }
+.modal-body { padding: 16px; overflow-y: auto; max-height: calc(90vh - 64px); scrollbar-width: none; -ms-overflow-style: none; }
+
+.modal-body::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
 .modal-errors { display: none; margin-bottom: 12px; }
 
