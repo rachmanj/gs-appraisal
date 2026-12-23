@@ -29,6 +29,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/kpi/{kpi}/tahunan', [MatrixController::class, 'updateAnnual'])->name('matrix.annual.update');
     Route::post('/kpi/{kpi}/bulan/{month}/bukti', [EvidenceController::class, 'store'])->name('evidence.store');
     Route::delete('/bukti/{evidenceFile}', [EvidenceController::class, 'destroy'])->name('evidence.destroy');
+    Route::get('/kpi/{kpi}/bulan/{month}/bukti', [MatrixController::class, 'evidence'])->name('matrix.cell.evidence');
+    Route::get('/bukti/{evidenceFile}/lihat', [EvidenceController::class, 'show'])->name('evidence.show');
 
     Route::middleware('admin')->group(function () {
         Route::get('/years/{year}', [YearController::class, 'show'])->name('years.show');

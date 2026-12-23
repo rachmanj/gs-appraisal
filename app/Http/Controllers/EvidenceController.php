@@ -7,9 +7,24 @@ use App\Models\EvidenceFile;
 use App\Models\Kpi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class EvidenceController extends Controller
 {
+    public function show(Request $request, EvidenceFile $evidenceFile)
+    {
+        abort_if($evidenceFile->deleted_at !== null, 404);
+
+        $disk = Storage::disk('evidence');
+
+        abort_unless($disk->exists($evidenceFile->stored_path), 404);
+
+        return $disk->response($evidenceFile->stored_path, $evidenceFile->original_name, array_filter([
+            'Content-Type' => $evidenceFile->mime,
+            'X-Content-Type-Options' => 'nosniff',
+        ]));
+    }
+
     public function store(Request $request, Kpi $kpi, int $month): RedirectResponse
     {
         abort_if($month < 1 || $month > 12, 404);

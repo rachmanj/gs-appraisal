@@ -114,6 +114,7 @@
                         <button type="submit" class="btn btn-danger" @if(! ($modal ?? false)) onclick="return confirm('Hapus bukti ini?');" @endif>Hapus</button>
                     </form>
                 @endif
+                <a class="btn btn-small" href="{{ route('evidence.show', $file) }}" target="_blank" rel="noopener">Lihat</a>
             </div>
         @empty
             <p class="muted">Belum ada bukti untuk bulan ini.</p>

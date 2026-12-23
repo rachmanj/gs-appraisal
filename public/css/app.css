@@ -380,6 +380,37 @@ table.matrix td.m a:hover { background: var(--accent-tint); }
 .remark-mark { color: var(--warning); font-weight: 700; }
 .empty { color: var(--ink-muted); }
 
+.evidence-btn {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 6px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.evidence-btn:hover { background: var(--surface-alt); }
+
+.evidence-thumb {
+    display: block;
+    max-width: 100%;
+    max-height: 220px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+.btn-small {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
 .list-item {
     display: flex;
     justify-content: space-between;

@@ -73,6 +73,29 @@ class MatrixController extends Controller
         return view('matrix.cell', $data);
     }
 
+    public function evidence(Request $request, Kpi $kpi, int $month): View
+    {
+        abort_if($month < 1 || $month > 12, 404);
+        abort_if($kpi->is_annual, 404);
+
+        $year = $kpi->year;
+
+        $evidenceFiles = EvidenceFile::where('kpi_id', $kpi->id)
+            ->where('month', $month)
+            ->whereNull('deleted_at')
+            ->with('uploadedBy')
+            ->orderBy('uploaded_at')
+            ->get();
+
+        $data = compact('kpi', 'year', 'month', 'evidenceFiles');
+
+        if ($request->boolean('modal') || $request->header('X-Requested-With') === 'XMLHttpRequest') {
+            return view('matrix._evidence_body', array_merge($data, ['modal' => true]));
+        }
+
+        return view('matrix.evidence', $data);
+    }
+
     public function update(Request $request, Kpi $kpi, int $month): RedirectResponse
     {
         abort_if($month < 1 || $month > 12, 404);

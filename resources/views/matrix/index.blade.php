@@ -123,6 +123,7 @@
                                                 <span class="cell-meta">
                                                     @if ($evidenceCount > 0)
                                                         <span class="file-badge">{{ $evidenceCount }} bukti</span>
+                                                        <a class="evidence-btn" href="{{ route('matrix.cell.evidence', [$kpi->id, $m]) }}" data-cell-modal title="Lihat bukti">Lihat</a>
                                                     @endif
                                                     @if ($hasRemarks)
                                                         <span class="remark-mark" title="{{ $value->remarks }}">*</span>
