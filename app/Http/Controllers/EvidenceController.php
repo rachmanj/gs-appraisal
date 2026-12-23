@@ -36,7 +36,14 @@ class EvidenceController extends Controller
         $request->validate([
             'bukti' => ['required', 'array'],
             'bukti.*' => ['file', 'mimes:jpg,jpeg,png,pdf,xls,xlsx', 'max:10240'],
-        ]);
+        ], [
+            'bukti.required' => 'Pilih minimal satu berkas bukti.',
+            'bukti.array' => 'Format unggahan tidak dikenali. Dipilih ulang berkasnya.',
+            'bukti.*.file' => 'Berkas gagal diunggah. Coba pilih ulang berkasnya.',
+            'bukti.*.mimes' => 'Jenis berkas tidak didukung. Gunakan jpg, jpeg, png, pdf, xls, atau xlsx.',
+            'bukti.*.max' => 'Ukuran berkas melebihi 10 MB.',
+            'bukti.*.uploaded' => 'Berkas gagal diunggah — kemungkinan ukurannya melebihi batas server (10 MB).',
+        ], ['bukti.*' => 'berkas']);
 
         $user = $request->user();
 

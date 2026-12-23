@@ -4,7 +4,9 @@
     var dialog = document.getElementById('cell-modal');
     var body = document.getElementById('cell-modal-body');
     var titleEl = document.getElementById('cell-modal-title');
-    var errorsEl = document.getElementById('cell-modal-errors');
+    function errorsEl() {
+        return document.getElementById('cell-modal-errors');
+    }
 
     var currentUrl = null;
     var lastTrigger = null;
@@ -19,11 +21,13 @@
     }
 
     function clearErrors() {
-        if (errorsEl) { errorsEl.style.display = 'none'; errorsEl.innerHTML = ''; }
+        var el = errorsEl();
+        if (el) { el.style.display = 'none'; el.innerHTML = ''; }
     }
 
     function renderErrors(errors) {
-        if (!errorsEl) return;
+        var el = errorsEl();
+        if (!el) return;
         var html = '<div class="alert alert-error"><ul style="margin:0;">';
         Object.keys(errors || {}).forEach(function (key) {
             (errors[key] || []).forEach(function (msg) {
@@ -31,8 +35,8 @@
             });
         });
         html += '</ul></div>';
-        errorsEl.innerHTML = html;
-        errorsEl.style.display = 'block';
+        el.innerHTML = html;
+        el.style.display = 'block';
     }
 
     function initTabs(scope) {
@@ -336,6 +340,7 @@
             if (res.ok) { location.reload(); }
             else if (res.status === 419) { renderErrors({ _: ['Sesi kedaluwarsa, muat ulang halaman.'] }); }
             else if (res.status === 422 && res.data && res.data.errors) { renderErrors(res.data.errors); }
+            else if (res.status === 413) { renderErrors({ _: ['Berkas terlalu besar untuk server. Perkecil berkas lalu coba lagi.'] }); }
             else { renderErrors({ _: ['Penyimpanan gagal.'] }); }
         }).catch(function () {
             renderErrors({ _: ['Gagal menyimpan. Periksa koneksi lalu coba lagi.'] });
@@ -352,6 +357,7 @@
             if (res.ok) { if (currentUrl) fetchModal(currentUrl); }
             else if (res.status === 419) { renderErrors({ _: ['Sesi kedaluwarsa, muat ulang halaman.'] }); }
             else if (res.status === 422 && res.data && res.data.errors) { renderErrors(res.data.errors); }
+            else if (res.status === 413) { renderErrors({ _: ['Berkas terlalu besar untuk server. Perkecil berkas lalu coba lagi.'] }); }
             else { renderErrors({ _: ['Unggah gagal.'] }); }
         }).catch(function () {
             renderErrors({ _: ['Gagal menyimpan. Periksa koneksi lalu coba lagi.'] });
@@ -368,6 +374,7 @@
         }).then(function (r) {
             if (r.ok) { if (currentUrl) fetchModal(currentUrl); }
             else if (r.status === 419) { renderErrors({ _: ['Sesi kedaluwarsa, muat ulang halaman.'] }); }
+            else if (r.status === 413) { renderErrors({ _: ['Berkas terlalu besar untuk server. Perkecil berkas lalu coba lagi.'] }); }
             else { renderErrors({ _: ['Hapus gagal.'] }); }
         }).catch(function () {
             renderErrors({ _: ['Gagal menyimpan. Periksa koneksi lalu coba lagi.'] });

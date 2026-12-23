@@ -371,6 +371,23 @@ class GsUiTest extends TestCase
         $this->assertStringContainsString('table.matrix td a:focus:not(:focus-visible)', $css);
     }
 
+    public function test_error_panel_lives_outside_modal_body_and_js_uses_live_lookup(): void
+    {
+        $blade = file_get_contents(resource_path('views/layouts/app.blade.php'));
+        $errorsPos = strpos($blade, 'id="cell-modal-errors"');
+        $bodyPos = strpos($blade, 'id="cell-modal-body"');
+        $this->assertNotFalse($errorsPos);
+        $this->assertNotFalse($bodyPos);
+        $this->assertLessThan($bodyPos, $errorsPos, 'cell-modal-errors harus berada sebelum cell-modal-body');
+
+        $js = file_get_contents(public_path('js/app.js'));
+        $this->assertStringContainsString('function errorsEl()', $js);
+        $this->assertStringContainsString('res.status === 413', $js);
+
+        $dockerfile = file_get_contents(base_path('deploy/Dockerfile'));
+        $this->assertStringContainsString('upload_max_filesize = 12M', $dockerfile);
+    }
+
     private function makeYear(string $status): AppraisalYear
     {
         $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);

@@ -91,6 +91,70 @@ class GsEvidenceTest extends TestCase
             ->assertSee('bukti', false);
     }
 
+    public function test_upload_docx_shows_indonesian_mime_error(): void
+    {
+        Storage::fake('evidence');
+
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id);
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)
+            ->postJson("/kpi/{$kpi->id}/bulan/3/bukti", [
+                'bukti' => [
+                    UploadedFile::fake()->create('dokumen.docx', 100, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
+                ],
+            ])
+            ->assertStatus(422);
+
+        $response->assertJsonValidationErrors('bukti.0');
+        $this->assertStringContainsString('Jenis berkas tidak didukung', $response->getContent());
+
+        $this->assertSame(0, EvidenceFile::count());
+    }
+
+    public function test_upload_11mb_file_shows_size_error(): void
+    {
+        Storage::fake('evidence');
+
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id);
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)
+            ->postJson("/kpi/{$kpi->id}/bulan/3/bukti", [
+                'bukti' => [
+                    UploadedFile::fake()->create('besar.pdf', 11000, 'application/pdf'),
+                ],
+            ])
+            ->assertStatus(422);
+
+        $response->assertJsonValidationErrors('bukti.0');
+        $this->assertStringContainsString('melebihi 10 MB', $response->getContent());
+
+        $this->assertSame(0, EvidenceFile::count());
+    }
+
+    public function test_upload_without_file_shows_required_error(): void
+    {
+        Storage::fake('evidence');
+
+        $year = $this->makeYear('open');
+        $kpi = $this->makeKpi($year->id);
+        $staff = $this->makeUser('staff', 'staff1');
+
+        $response = $this->actingAs($staff)
+            ->postJson("/kpi/{$kpi->id}/bulan/3/bukti", [
+                'bukti' => [],
+            ])
+            ->assertStatus(422);
+
+        $response->assertJsonValidationErrors('bukti');
+        $this->assertStringContainsString('Pilih minimal satu berkas bukti.', $response->getContent());
+
+        $this->assertSame(0, EvidenceFile::count());
+    }
+
     public function test_exe_file_is_rejected(): void
     {
         Storage::fake('evidence');

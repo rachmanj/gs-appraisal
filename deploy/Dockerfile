@@ -15,6 +15,8 @@ RUN apt-get update \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
+RUN printf 'upload_max_filesize = 12M\npost_max_size = 64M\nmax_file_uploads = 20\nmemory_limit = 256M\n' > /usr/local/etc/php/conf.d/zz-uploads.ini
+
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 WORKDIR /var/www/html

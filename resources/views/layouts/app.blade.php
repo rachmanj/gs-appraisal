@@ -90,9 +90,8 @@
             <h2 class="modal-title" id="cell-modal-title">Isian KPI</h2>
             <button type="button" class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
         </div>
-        <div class="modal-body" id="cell-modal-body">
-            <div class="modal-errors" id="cell-modal-errors"></div>
-        </div>
+        <div class="modal-errors" id="cell-modal-errors"></div>
+        <div class="modal-body" id="cell-modal-body"></div>
     </dialog>
 
     <script src="{{ asset('js/app.js') }}?v={{ @filemtime(public_path('js/app.js')) ?: '1' }}"></script>
