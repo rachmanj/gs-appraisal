@@ -7,6 +7,7 @@ use App\Models\ChangeLog;
 use App\Models\EvidenceFile;
 use App\Models\Kpi;
 use App\Models\KpiMonthValue;
+use App\Services\KpiScoreCalculator;
 use App\Support\NumberFormat;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,8 @@ use Illuminate\View\View;
 
 class MatrixController extends Controller
 {
+    public function __construct(private KpiScoreCalculator $calculator) {}
+
     public function show(int $year): View
     {
         $appraisalYear = AppraisalYear::where('year', $year)
@@ -21,6 +24,7 @@ class MatrixController extends Controller
                 'division',
                 'categories' => fn ($q) => $q->orderBy('sort'),
                 'categories.kpis' => fn ($q) => $q->orderBy('sort'),
+                'categories.kpis.monthValues',
             ])
             ->firstOrFail();
 
@@ -39,7 +43,15 @@ class MatrixController extends Controller
             ->groupBy('kpi_id')
             ->map(fn ($group) => $group->groupBy('month')->map->count());
 
-        return view('matrix.index', compact('appraisalYear', 'valuesByKpi', 'evidenceByKpi'));
+        $scoresByKpi = [];
+
+        foreach ($appraisalYear->categories as $category) {
+            foreach ($category->kpis as $kpi) {
+                $scoresByKpi[$kpi->id] = $this->calculator->kpiScore($kpi);
+            }
+        }
+
+        return view('matrix.index', compact('appraisalYear', 'valuesByKpi', 'evidenceByKpi', 'scoresByKpi'));
     }
 
     public function edit(Request $request, Kpi $kpi, int $month): View

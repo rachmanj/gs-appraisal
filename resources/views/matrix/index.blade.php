@@ -57,6 +57,7 @@
                                         <th class="m">{{ \App\Support\IndonesianMonth::numberToName($m) }}</th>
                                     @endfor
                                 @endif
+                                <th class="score">Score</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -132,6 +133,14 @@
                                             </td>
                                         @endfor
                                     @endif
+                                    @php $score = $scoresByKpi[$kpi->id] ?? null; @endphp
+                                    <td class="score">
+                                        @if ($score === null)
+                                            <span class="muted">-</span>
+                                        @else
+                                            {{ rtrim(rtrim(number_format($score * 100, 2, '.', ''), '0'), '.') }}%
+                                        @endif
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

@@ -361,6 +361,9 @@ table.matrix th.m, table.matrix td.m { min-width: 92px; text-align: right; }
 table.matrix th.ytd, table.matrix td.ytd { min-width: 140px; text-align: right; }
 table.matrix td.ytd a { display: block; text-decoration: none; color: inherit; min-height: 18px; }
 
+table.matrix th.score, table.matrix td.score { min-width: 84px; text-align: right; white-space: nowrap; }
+table.matrix td.score { font-variant-numeric: tabular-nums; font-weight: 600; }
+
 .cat { position: sticky; left: 0; width: 150px; min-width: 150px; max-width: 150px; background: var(--surface-alt) !important; font-weight: 600; z-index: 4; }
 .no { position: sticky; left: 0; width: 44px; min-width: 44px; max-width: 44px; background: var(--surface) !important; z-index: 4; text-align: right; }
 .plan { position: sticky; left: 44px; width: 300px; min-width: 300px; max-width: 300px; background: var(--surface) !important; z-index: 4; }

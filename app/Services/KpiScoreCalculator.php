@@ -30,9 +30,13 @@ class KpiScoreCalculator
         $satuan = strtoupper(trim((string) $kpi->satuan));
 
         if ($satuan === 'MONTH') {
-            $first = $kpi->monthValues()
+            $monthValues = $kpi->relationLoaded('monthValues')
+                ? $kpi->monthValues
+                : $kpi->monthValues()->get();
+
+            $first = $monthValues
                 ->whereNotNull('realisasi_month')
-                ->orderBy('month')
+                ->sortBy('month')
                 ->first();
 
             return $first ? (int) $first->realisasi_month : null;
@@ -40,10 +44,13 @@ class KpiScoreCalculator
 
         $indikator = strtoupper(trim((string) $kpi->indikator));
 
-        $values = $kpi->monthValues()
+        $values = $kpi->relationLoaded('monthValues')
+            ? $kpi->monthValues
+            : $kpi->monthValues()->get();
+
+        $values = $values
             ->whereNotNull('realisasi')
-            ->orderBy('month')
-            ->get()
+            ->sortBy('month')
             ->map(fn ($value) => (float) $value->realisasi)
             ->values();
 

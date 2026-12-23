@@ -83,6 +83,25 @@ class GsMatrixTest extends TestCase
         $this->assertSame('5', $log->new_value);
     }
 
+    public function test_matrix_shows_score_column(): void
+    {
+        $year = $this->makeYear('open');
+
+        $scoredKpi = $this->makeKpi($year->id, 'Month');
+        KpiMonthValue::create(['kpi_id' => $scoredKpi->id, 'month' => 3, 'realisasi_month' => 3]);
+
+        $emptyKpi = $this->makeKpi($year->id, 'Day');
+
+        $staff = $this->makeUser('staff');
+
+        $this->actingAs($staff)
+            ->get("/years/{$year->year}/matriks")
+            ->assertOk()
+            ->assertSee('>Score<', false)
+            ->assertSee('105%')
+            ->assertSee('class="muted">-</span>', false);
+    }
+
     private function makeYear(string $status): AppraisalYear
     {
         $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);
