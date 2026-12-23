@@ -104,7 +104,7 @@
                     <strong>{{ $file->original_name }}</strong>
                     <span class="muted">({{ number_format($file->size / 1024, 1) }} KB)</span>
                     <div class="muted" style="font-size: 12px;">
-                        {{ $file->uploadedBy?->name ?? '-' }} · {{ $file->uploaded_at?->format('d M Y H:i') }}
+                        {{ $file->uploadedBy?->name ?? '-' }} · {{ \App\Support\Waktu::wita($file->uploaded_at, 'd M Y H:i') }}
                     </div>
                 </div>
                 @if (! $isReadOnly && ($file->uploaded_by === auth()->id() || auth()->user()->isAdmin()))
@@ -133,7 +133,7 @@
                 →
                 <span>{{ $log->new_value === null ? '∅' : $log->new_value }}</span>
                 <div class="muted" style="font-size: 12px;">
-                    {{ $log->user?->name ?? '-' }} · {{ $log->created_at?->format('d M Y H:i') }}
+                    {{ $log->user?->name ?? '-' }} · {{ \App\Support\Waktu::wita($log->created_at, 'd M Y H:i') }}
                 </div>
             </div>
         @empty

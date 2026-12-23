@@ -63,7 +63,7 @@
         <table>
             <thead>
                 <tr>
-                    <th>Waktu</th>
+                    <th>Waktu (WITA)</th>
                     <th>Pengguna</th>
                     <th>Tahun</th>
                     <th>KPI</th>
@@ -75,7 +75,7 @@
             <tbody>
                 @forelse ($logs as $log)
                     <tr>
-                        <td>{{ $log->created_at?->format('d/m/Y H:i') }}</td>
+                        <td>{{ \App\Support\Waktu::wita($log->created_at) }}</td>
                         <td>{{ $log->user?->username ?? '-' }}</td>
                         <td>{{ $log->year?->year ?? '-' }}</td>
                         <td>{{ $log->kpi?->plan_activity ?? '-' }}</td>
