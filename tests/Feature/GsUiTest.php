@@ -338,6 +338,17 @@ class GsUiTest extends TestCase
         $this->assertStringContainsString('makePasteName', $js);
     }
 
+    public function test_evidence_btn_css_uses_strong_selector_with_accent_color(): void
+    {
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString('table.matrix td a.evidence-btn', $css);
+
+        $selectorPos = strpos($css, 'table.matrix td a.evidence-btn');
+        $this->assertNotFalse($selectorPos);
+        $this->assertStringContainsString('color: var(--accent)', substr($css, $selectorPos, 400));
+    }
+
     public function test_focus_ring_suppressed_after_modal_close_via_keyboard(): void
     {
         $js = file_get_contents(public_path('js/app.js'));
