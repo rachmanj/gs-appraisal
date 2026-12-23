@@ -10,6 +10,7 @@
     var lastTrigger = null;
     var lastPointerAt = 0;
     var restoreFocus = false;
+    var MATRIX_TAB_KEY = 'gs-matrix-tab';
 
     function escapeHtml(s) {
         return String(s).replace(/[&<>"']/g, function (c) {
@@ -52,6 +53,9 @@
                 panels.forEach(function (panel) {
                     panel.hidden = panel.getAttribute('aria-labelledby') !== activeTab.id;
                 });
+                if (activeTab.id && activeTab.id.indexOf('mtab-') === 0) {
+                    try { sessionStorage.setItem(MATRIX_TAB_KEY, activeTab.id); } catch (e) { /* ignore */ }
+                }
                 if (focus) activeTab.focus();
             }
 
@@ -72,7 +76,16 @@
                 });
             });
 
-            var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+            var initial = null;
+            try {
+                var saved = sessionStorage.getItem(MATRIX_TAB_KEY);
+                if (saved) {
+                    initial = tabs.filter(function (t) { return t.id === saved; })[0] || null;
+                }
+            } catch (e) { initial = null; }
+            if (!initial) {
+                initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+            }
             setActive(initial, false);
         });
     }

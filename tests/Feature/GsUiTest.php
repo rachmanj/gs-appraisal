@@ -338,6 +338,16 @@ class GsUiTest extends TestCase
         $this->assertStringContainsString('makePasteName', $js);
     }
 
+    public function test_app_js_persists_active_matrix_tab_via_session_storage(): void
+    {
+        $js = file_get_contents(public_path('js/app.js'));
+
+        $this->assertStringContainsString('gs-matrix-tab', $js);
+        $this->assertStringContainsString('sessionStorage', $js);
+        $this->assertStringContainsString('mtab-', $js);
+        $this->assertStringContainsString('if (!initial)', $js);
+    }
+
     public function test_evidence_btn_css_uses_strong_selector_with_accent_color(): void
     {
         $css = file_get_contents(public_path('css/app.css'));
