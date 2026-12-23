@@ -94,12 +94,23 @@ class GsMatrixTest extends TestCase
 
         $staff = $this->makeUser('staff');
 
-        $this->actingAs($staff)
+        $response = $this->actingAs($staff)
             ->get("/years/{$year->year}/matriks")
             ->assertOk()
             ->assertSee('>Score<', false)
             ->assertSee('105%')
             ->assertSee('class="muted">-</span>', false);
+
+        $html = $response->getContent();
+        $tgtPos = strpos($html, '<th class="tgt">');
+        $scorePos = strpos($html, '<th class="score">');
+        $monthPos = strpos($html, '<th class="m">');
+
+        $this->assertTrue(
+            $tgtPos !== false && $scorePos !== false && $monthPos !== false
+            && $tgtPos < $scorePos && $scorePos < $monthPos,
+            'Kolom Score harus berada di antara kolom Target dan kolom bulan Januari.'
+        );
     }
 
     private function makeYear(string $status): AppraisalYear

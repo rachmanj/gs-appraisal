@@ -50,6 +50,7 @@
                                 <th class="sat">Satuan</th>
                                 <th class="ind">Indikator</th>
                                 <th class="tgt">Target</th>
+                                <th class="score">Score</th>
                                 @if ($isAnnualCategory)
                                     <th class="m ytd">YTD</th>
                                 @else
@@ -57,7 +58,6 @@
                                         <th class="m">{{ \App\Support\IndonesianMonth::numberToName($m) }}</th>
                                     @endfor
                                 @endif
-                                <th class="score">Score</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -74,6 +74,14 @@
                                             {{ \App\Support\NumberFormat::trim((string) $kpi->target_number) }}
                                         @else
                                             <span class="muted">-</span>
+                                        @endif
+                                    </td>
+                                    @php $score = $scoresByKpi[$kpi->id] ?? null; @endphp
+                                    <td class="score">
+                                        @if ($score === null)
+                                            <span class="muted">-</span>
+                                        @else
+                                            {{ rtrim(rtrim(number_format($score * 100, 2, '.', ''), '0'), '.') }}%
                                         @endif
                                     </td>
                                     @if ($kpi->is_annual)
@@ -133,14 +141,6 @@
                                             </td>
                                         @endfor
                                     @endif
-                                    @php $score = $scoresByKpi[$kpi->id] ?? null; @endphp
-                                    <td class="score">
-                                        @if ($score === null)
-                                            <span class="muted">-</span>
-                                        @else
-                                            {{ rtrim(rtrim(number_format($score * 100, 2, '.', ''), '0'), '.') }}%
-                                        @endif
-                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
