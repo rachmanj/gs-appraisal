@@ -600,6 +600,15 @@ table.matrix td a:focus-visible { outline: 2px solid var(--accent); outline-offs
     }
 }
 
+/* ---------- Pagination ---------- */
+
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.pager-info { margin: 0; font-size: 12px; color: var(--ink-muted); }
+.pager-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pager-links .btn { min-width: 38px; }
+.pager-links .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+@media (max-width: 860px) { .pager { flex-direction: column; align-items: flex-start; } .pager-links .btn { min-height: 44px; } }
+
 /* ---------- Login (gelap, tidak ikut tema) ---------- */
 
 body.login-page {

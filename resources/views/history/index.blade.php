@@ -6,7 +6,7 @@
     <h1>Riwayat Perubahan</h1>
 
     <div class="card">
-        <form method="GET" action="{{ route('history.index') }}" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: end;">
+        <form method="GET" action="{{ route('history.index') }}" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-items: end;">
             <div>
                 <label for="year">Tahun</label>
                 <select id="year" name="year">
@@ -42,6 +42,14 @@
                     <option value="">Semua</option>
                     @foreach (\App\Http\Controllers\HistoryController::FIELDS as $field)
                         <option value="{{ $field }}" @selected(request('field') === $field)>{{ $field }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div>
+                <label for="per_page">Baris per halaman</label>
+                <select id="per_page" name="per_page">
+                    @foreach ($perPageOptions as $opt)
+                        <option value="{{ $opt }}" @selected($perPage === $opt)>{{ $opt }} / halaman</option>
                     @endforeach
                 </select>
             </div>
@@ -106,5 +114,5 @@
         </table>
     </div>
 
-    {{ $logs->links() }}
+    {{ $logs->links('partials.pagination') }}
 @endsection

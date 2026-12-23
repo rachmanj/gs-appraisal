@@ -152,6 +152,87 @@ class GsHistoryTest extends TestCase
         $response->assertDontSee('plan_activity');
     }
 
+    public function test_history_paginates_default_25_per_page(): void
+    {
+        $admin = $this->seedLogs(60);
+
+        $response = $this->actingAs($admin)->get('/riwayat');
+
+        $response->assertOk();
+        $response->assertSee('Menampilkan 1–25 dari 60');
+        $response->assertSee('Berikutnya');
+        $this->assertSame(26, substr_count($response->getContent(), '<tr>'));
+    }
+
+    public function test_history_page_three_shows_remaining_rows(): void
+    {
+        $admin = $this->seedLogs(60);
+
+        $response = $this->actingAs($admin)->get('/riwayat?page=3');
+
+        $response->assertOk();
+        $response->assertSee('Menampilkan 51–60 dari 60');
+        $this->assertSame(11, substr_count($response->getContent(), '<tr>'));
+    }
+
+    public function test_history_per_page_is_selectable_and_validated(): void
+    {
+        $admin = $this->seedLogs(60);
+
+        $response = $this->actingAs($admin)->get('/riwayat?per_page=10');
+        $response->assertOk();
+        $response->assertSee('Menampilkan 1–10 dari 60');
+
+        $fallback = $this->actingAs($admin)->get('/riwayat?per_page=999');
+        $fallback->assertOk();
+        $fallback->assertSee('Menampilkan 1–25 dari 60');
+    }
+
+    public function test_history_pagination_preserves_filters(): void
+    {
+        $admin = $this->seedLogs(60);
+
+        $response = $this->actingAs($admin)->get('/riwayat?year=2025&per_page=10&page=2');
+
+        $response->assertOk();
+        $response->assertSee('year=2025');
+        $response->assertSee('page=1');
+    }
+
+    public function test_history_single_page_renders_without_pagination_nav(): void
+    {
+        $admin = $this->seedLogs(5);
+
+        $response = $this->actingAs($admin)->get('/riwayat');
+
+        $response->assertOk();
+        $response->assertDontSee('Menampilkan');
+    }
+
+    private function seedLogs(int $count): User
+    {
+        $this->artisan('gs:import-2025', ['--fresh' => true])->assertSuccessful();
+
+        $admin = $this->makeAdmin();
+        $year = AppraisalYear::where('year', 2025)->firstOrFail();
+        $kpi = Kpi::where('year_id', $year->id)->firstOrFail();
+
+        for ($i = 1; $i <= $count; $i++) {
+            ChangeLog::create([
+                'year_id' => $year->id,
+                'kpi_id' => $kpi->id,
+                'month' => 1,
+                'field' => 'realisasi',
+                'old_value' => (string) $i,
+                'new_value' => sprintf('LOG-%03d', $i),
+                'user_id' => $admin->id,
+                'created_at' => now()->subMinutes($count - $i),
+            ]);
+        }
+
+        return $admin;
+    }
+
     private function makeAdmin(): User
     {
         return User::create([

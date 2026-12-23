@@ -43,7 +43,13 @@ class HistoryController extends Controller
             $query->where('field', $request->string('field')->toString());
         }
 
-        $logs = $query->paginate(50)->withQueryString();
+        $perPageOptions = [10, 25, 50, 100];
+        $perPage = $request->integer('per_page', 25);
+        if (! in_array($perPage, $perPageOptions, true)) {
+            $perPage = 25;
+        }
+
+        $logs = $query->paginate($perPage)->withQueryString();
 
         $years = AppraisalYear::orderBy('year')->get();
         $kpis = Kpi::query()
@@ -53,6 +59,6 @@ class HistoryController extends Controller
             ->get();
         $users = User::orderBy('username')->get();
 
-        return view('history.index', compact('logs', 'years', 'kpis', 'users'));
+        return view('history.index', compact('logs', 'years', 'kpis', 'users', 'perPage', 'perPageOptions'));
     }
 }
