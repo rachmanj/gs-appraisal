@@ -8,6 +8,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MatrixController;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\SummaryController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\YearController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/years/{year}/cetak', [PrintController::class, 'cetak'])->name('print.pdf');
     Route::get('/years/{year}/ekspor', [ExportController::class, 'ekspor'])->name('export.xlsx');
     Route::get('/riwayat', [HistoryController::class, 'index'])->name('history.index');
+    Route::get('/tim', [TeamController::class, 'index'])->name('team.index');
+    Route::post('/tim/anggota', [TeamController::class, 'store'])->name('team.store');
+    Route::post('/tim/anggota/{user}/nonaktifkan', [TeamController::class, 'deactivate'])->name('team.deactivate');
+    Route::post('/tim/anggota/{user}/aktifkan', [TeamController::class, 'activate'])->name('team.activate');
     Route::get('/kpi/{kpi}/bulan/{month}', [MatrixController::class, 'edit'])->name('matrix.cell');
     Route::put('/kpi/{kpi}/bulan/{month}', [MatrixController::class, 'update'])->name('matrix.cell.update');
     Route::get('/kpi/{kpi}/tahunan', [MatrixController::class, 'editAnnual'])->name('matrix.annual');

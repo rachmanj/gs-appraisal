@@ -38,6 +38,9 @@
                     <a href="{{ route('summary.show', $navYear) }}" @if(request()->routeIs('summary.show')) aria-current="page" @endif>Ringkasan</a>
                 @endif
                 <a href="{{ route('history.index') }}" @if(request()->routeIs('history.index')) aria-current="page" @endif>Riwayat</a>
+                @if(auth()->user()->isManager() || $isAdmin)
+                    <a href="{{ route('team.index') }}" @if(request()->routeIs('team.index')) aria-current="page" @endif>Tim</a>
+                @endif
                 @if($isAdmin && $navYear)
                     <a href="{{ route('years.show', $navYear) }}" @if(request()->routeIs('years.show')) aria-current="page" @endif>Master</a>
                 @endif
@@ -61,6 +64,9 @@
                 <a href="{{ route('summary.show', $navYear) }}" @if(request()->routeIs('summary.show')) aria-current="page" @endif>Ringkasan</a>
             @endif
             <a href="{{ route('history.index') }}" @if(request()->routeIs('history.index')) aria-current="page" @endif>Riwayat</a>
+            @if(auth()->user()->isManager() || $isAdmin)
+                <a href="{{ route('team.index') }}" @if(request()->routeIs('team.index')) aria-current="page" @endif>Tim</a>
+            @endif
             @if($isAdmin && $navYear)
                 <a href="{{ route('years.show', $navYear) }}" @if(request()->routeIs('years.show')) aria-current="page" @endif>Master</a>
             @endif

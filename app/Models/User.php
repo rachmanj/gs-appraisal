@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'username', 'email', 'password', 'role', 'division_id'])]
+#[Fillable(['name', 'username', 'nik', 'email', 'password', 'role', 'division_id', 'is_active', 'last_login_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -28,6 +28,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
     }
 
@@ -56,6 +58,11 @@ class User extends Authenticatable
         return $this->role === 'director';
     }
 
+    public function isManager(): bool
+    {
+        return $this->role === 'manager';
+    }
+
     public function divisionId(): ?int
     {
         return $this->division_id;
@@ -65,6 +72,7 @@ class User extends Authenticatable
     {
         return match ($this->role) {
             'admin' => 'Admin',
+            'manager' => 'Manager',
             'staff' => 'Anggota',
             'submitter' => 'Pengaju',
             'director' => 'Direktur',

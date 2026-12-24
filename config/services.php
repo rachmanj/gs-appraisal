@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'hero' => [
+        'base_url' => env('HERO_BASE_URL'),
+        'api_key' => env('HERO_API_KEY'),
+        'timeout' => (int) env('HERO_TIMEOUT', 15),
+    ],
+
 ];
