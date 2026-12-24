@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\AppraisalYear;
+use App\Models\Division;
 use App\Models\Kpi;
 use App\Models\KpiCategory;
 use Illuminate\Console\Command;
@@ -10,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class GsCopyYear extends Command
 {
-    protected $signature = 'gs:copy-year {from} {to} {--force}';
+    protected $signature = 'gs:copy-year {from} {to} {--force} {--division=ACC_IT}';
 
     protected $description = 'Salin master KPI (kategori + KPI) dari satu tahun ke tahun baru.';
 
@@ -19,7 +20,17 @@ class GsCopyYear extends Command
         $from = (int) $this->argument('from');
         $to = (int) $this->argument('to');
 
-        $source = AppraisalYear::where('year', $from)->first();
+        $division = Division::where('code', $this->option('division'))->first();
+
+        if (! $division) {
+            $this->error("Kode divisi {$this->option('division')} tidak ditemukan.");
+
+            return self::FAILURE;
+        }
+
+        $source = AppraisalYear::where('year', $from)
+            ->where('division_id', $division->id)
+            ->first();
 
         if (! $source) {
             $this->error("Tahun sumber {$from} tidak ditemukan.");
@@ -33,7 +44,9 @@ class GsCopyYear extends Command
             return self::FAILURE;
         }
 
-        $target = AppraisalYear::where('year', $to)->first();
+        $target = AppraisalYear::where('year', $to)
+            ->where('division_id', $division->id)
+            ->first();
 
         if ($target && ! $this->option('force')) {
             $this->error("Tahun tujuan {$to} sudah ada. Gunakan --force untuk menimpa.");
@@ -41,11 +54,11 @@ class GsCopyYear extends Command
             return self::FAILURE;
         }
 
-        DB::transaction(function () use ($source, $from, $to) {
-            AppraisalYear::where('year', $to)->delete();
+        DB::transaction(function () use ($source, $division, $to) {
+            AppraisalYear::where('year', $to)->where('division_id', $division->id)->delete();
 
             $newYear = AppraisalYear::create([
-                'division_id' => $source->division_id,
+                'division_id' => $division->id,
                 'year' => $to,
                 'status' => 'open',
                 'manager_name' => $source->manager_name,
@@ -85,8 +98,8 @@ class GsCopyYear extends Command
             }
         });
 
-        $kpiCount = Kpi::whereHas('year', fn ($q) => $q->where('year', $to))->count();
-        $categoryCount = KpiCategory::whereHas('year', fn ($q) => $q->where('year', $to))->count();
+        $kpiCount = Kpi::whereHas('year', fn ($q) => $q->where('year', $to)->where('division_id', $division->id))->count();
+        $categoryCount = KpiCategory::whereHas('year', fn ($q) => $q->where('year', $to)->where('division_id', $division->id))->count();
 
         $this->info("Salinan selesai: tahun {$to} ({$categoryCount} kategori, {$kpiCount} KPI).");
 

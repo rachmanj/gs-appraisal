@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\AppraisalYear;
 use App\Models\ChangeLog;
+use App\Models\Division;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -149,11 +150,14 @@ class GsSummaryPageTest extends TestCase
 
     private function makeStaff(): User
     {
+        $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);
+
         return User::create([
             'name' => 'Staff Satu',
             'username' => 'staff1',
             'email' => null,
             'role' => 'staff',
+            'division_id' => $division->id,
             'password' => 'secret-123',
         ]);
     }

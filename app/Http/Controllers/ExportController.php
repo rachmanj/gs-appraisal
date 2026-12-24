@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\AppraisalYear;
 use App\Services\KpiScoreCalculator;
+use App\Support\DivisionScope;
 use App\Support\IndonesianMonth;
 use App\Support\NumberFormat;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Border;
@@ -19,16 +21,16 @@ class ExportController extends Controller
 
     public function __construct(private KpiScoreCalculator $calculator) {}
 
-    public function ekspor(int $year): Response
+    public function ekspor(Request $request, int $year): Response
     {
-        $appraisalYear = AppraisalYear::where('year', $year)
-            ->with([
-                'division',
-                'categories' => fn ($q) => $q->orderBy('sort'),
-                'categories.kpis' => fn ($q) => $q->where('is_active', true)->orderBy('sort'),
-                'categories.kpis.monthValues',
-            ])
-            ->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
+
+        $appraisalYear->load([
+            'division',
+            'categories' => fn ($q) => $q->orderBy('sort'),
+            'categories.kpis' => fn ($q) => $q->where('is_active', true)->orderBy('sort'),
+            'categories.kpis.monthValues',
+        ]);
 
         $rows = $this->buildRows($appraisalYear);
         $result = $this->calculator->yearResult($appraisalYear);

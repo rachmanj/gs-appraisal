@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AppraisalYear;
 use App\Models\ChangeLog;
 use App\Models\EvidenceFile;
 use App\Models\Kpi;
 use App\Models\KpiMonthValue;
 use App\Services\KpiScoreCalculator;
+use App\Support\DivisionScope;
 use App\Support\NumberFormat;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,16 +17,16 @@ class MatrixController extends Controller
 {
     public function __construct(private KpiScoreCalculator $calculator) {}
 
-    public function show(int $year): View
+    public function show(Request $request, int $year): View
     {
-        $appraisalYear = AppraisalYear::where('year', $year)
-            ->with([
-                'division',
-                'categories' => fn ($q) => $q->orderBy('sort'),
-                'categories.kpis' => fn ($q) => $q->orderBy('sort'),
-                'categories.kpis.monthValues',
-            ])
-            ->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
+
+        $appraisalYear->load([
+            'division',
+            'categories' => fn ($q) => $q->orderBy('sort'),
+            'categories.kpis' => fn ($q) => $q->orderBy('sort'),
+            'categories.kpis.monthValues',
+        ]);
 
         $kpiIds = $appraisalYear->categories
             ->flatMap(fn ($category) => $category->kpis->pluck('id'))
@@ -56,6 +56,8 @@ class MatrixController extends Controller
 
     public function edit(Request $request, Kpi $kpi, int $month): View
     {
+        DivisionScope::authorizeKpi($request->user(), $kpi);
+
         abort_if($month < 1 || $month > 12, 404);
         abort_if($kpi->is_annual, 404);
 
@@ -87,6 +89,8 @@ class MatrixController extends Controller
 
     public function evidence(Request $request, Kpi $kpi, int $month): View
     {
+        DivisionScope::authorizeKpi($request->user(), $kpi);
+
         abort_if($month < 1 || $month > 12, 404);
         abort_if($kpi->is_annual, 404);
 
@@ -110,6 +114,8 @@ class MatrixController extends Controller
 
     public function update(Request $request, Kpi $kpi, int $month): RedirectResponse
     {
+        DivisionScope::authorizeKpi($request->user(), $kpi);
+
         abort_if($month < 1 || $month > 12, 404);
         abort_if($kpi->is_annual, 422);
 
@@ -161,6 +167,8 @@ class MatrixController extends Controller
 
     public function editAnnual(Request $request, Kpi $kpi): View
     {
+        DivisionScope::authorizeKpi($request->user(), $kpi);
+
         abort_unless($kpi->is_annual, 404);
 
         $year = $kpi->year;
@@ -182,6 +190,8 @@ class MatrixController extends Controller
 
     public function updateAnnual(Request $request, Kpi $kpi): RedirectResponse
     {
+        DivisionScope::authorizeKpi($request->user(), $kpi);
+
         abort_unless($kpi->is_annual, 404);
 
         $year = $kpi->year;

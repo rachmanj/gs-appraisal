@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Division;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Symfony\Component\Process\Process;
@@ -60,11 +61,14 @@ class GsPrintTest extends TestCase
 
     private function makeStaff(): User
     {
+        $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);
+
         return User::create([
             'name' => 'Staff Satu',
             'username' => 'staff1',
             'email' => null,
             'role' => 'staff',
+            'division_id' => $division->id,
             'password' => 'secret-123',
         ]);
     }

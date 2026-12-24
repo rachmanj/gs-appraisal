@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ChangeLog;
 use App\Models\EvidenceFile;
 use App\Models\Kpi;
+use App\Support\DivisionScope;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -13,6 +14,8 @@ class EvidenceController extends Controller
 {
     public function show(Request $request, EvidenceFile $evidenceFile)
     {
+        DivisionScope::authorizeYear($request->user(), $evidenceFile->kpi->year);
+
         abort_if($evidenceFile->deleted_at !== null, 404);
 
         $disk = Storage::disk('evidence');
@@ -30,6 +33,8 @@ class EvidenceController extends Controller
         abort_if($month < 1 || $month > 12, 404);
 
         $year = $kpi->year;
+
+        DivisionScope::authorizeYear($request->user(), $year);
 
         abort_if($year->isArchived(), 423);
 
@@ -83,6 +88,8 @@ class EvidenceController extends Controller
     public function destroy(Request $request, EvidenceFile $evidenceFile): RedirectResponse
     {
         $year = $evidenceFile->kpi->year;
+
+        DivisionScope::authorizeYear($request->user(), $year);
 
         abort_if($year->isArchived(), 423);
 

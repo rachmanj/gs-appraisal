@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AppraisalYear;
 use App\Models\ChangeLog;
-use App\Models\Kpi;
 use App\Models\User;
+use App\Support\DivisionScope;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -23,8 +22,11 @@ class HistoryController extends Controller
 
     public function index(Request $request): View
     {
+        $user = $request->user();
+
         $query = ChangeLog::query()
             ->with(['user', 'year', 'kpi'])
+            ->whereHas('year', fn ($q) => $q->whereIn('id', DivisionScope::visibleYears($user)->select('id')))
             ->orderByDesc('created_at');
 
         if ($request->filled('year')) {
@@ -51,8 +53,8 @@ class HistoryController extends Controller
 
         $logs = $query->paginate($perPage)->withQueryString();
 
-        $years = AppraisalYear::orderBy('year')->get();
-        $kpis = Kpi::query()
+        $years = DivisionScope::visibleYears($user)->orderBy('year')->get();
+        $kpis = DivisionScope::visibleKpis($user)
             ->with('year')
             ->orderBy('year_id')
             ->orderBy('sort')

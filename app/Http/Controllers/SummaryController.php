@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AppraisalYear;
 use App\Models\ChangeLog;
 use App\Services\KpiScoreCalculator;
+use App\Support\DivisionScope;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -13,16 +14,16 @@ class SummaryController extends Controller
 {
     public function __construct(private KpiScoreCalculator $calculator) {}
 
-    public function show(int $year): View
+    public function show(Request $request, int $year): View
     {
-        $appraisalYear = AppraisalYear::where('year', $year)
-            ->with([
-                'division',
-                'categories' => fn ($q) => $q->orderBy('sort'),
-                'categories.kpis' => fn ($q) => $q->where('is_active', true)->orderBy('sort'),
-                'categories.kpis.monthValues',
-            ])
-            ->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
+
+        $appraisalYear->load([
+            'division',
+            'categories' => fn ($q) => $q->orderBy('sort'),
+            'categories.kpis' => fn ($q) => $q->where('is_active', true)->orderBy('sort'),
+            'categories.kpis.monthValues',
+        ]);
 
         $rows = [];
 
@@ -44,7 +45,7 @@ class SummaryController extends Controller
 
     public function storeSignatories(Request $request, int $year): RedirectResponse
     {
-        $appraisalYear = AppraisalYear::where('year', $year)->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
 
         abort_if($appraisalYear->isArchived(), 423);
 

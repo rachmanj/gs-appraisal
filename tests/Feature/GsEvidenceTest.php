@@ -269,11 +269,14 @@ class GsEvidenceTest extends TestCase
 
     private function makeUser(string $role, string $username): User
     {
+        $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);
+
         return User::create([
             'name' => ucfirst($username),
             'username' => $username,
             'email' => null,
             'role' => $role,
+            'division_id' => $role === 'admin' ? null : $division->id,
             'password' => 'secret-123',
         ]);
     }

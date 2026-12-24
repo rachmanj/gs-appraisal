@@ -252,11 +252,14 @@ class GsAnnualKpiTest extends TestCase
 
     private function makeUser(string $role, string $username = 'staff1'): User
     {
+        $division = Division::firstOrCreate(['code' => 'ACC_IT'], ['name' => 'ACCOUNTING & IT']);
+
         return User::create([
             'name' => 'Staff Satu',
             'username' => $username,
             'email' => null,
             'role' => $role,
+            'division_id' => $role === 'admin' ? null : $division->id,
             'password' => 'secret-123',
         ]);
     }

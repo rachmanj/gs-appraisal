@@ -2,18 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AppraisalYear;
+use App\Support\DivisionScope;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $years = AppraisalYear::withCount('kpis')
+        $user = $request->user();
+
+        $years = DivisionScope::visibleYears($user)
+            ->withCount('kpis')
             ->with('division')
             ->orderByDesc('year')
             ->get();
 
-        return view('home', compact('years'));
+        $noDivision = ! $user->isAdmin() && $user->division_id === null;
+
+        return view('home', compact('years', 'noDivision'));
     }
 }

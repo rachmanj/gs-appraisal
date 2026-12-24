@@ -2,25 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AppraisalYear;
 use App\Services\KpiScoreCalculator;
+use App\Support\DivisionScope;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class PrintController extends Controller
 {
     public function __construct(private KpiScoreCalculator $calculator) {}
 
-    public function cetak(int $year): Response
+    public function cetak(Request $request, int $year): Response
     {
-        $appraisalYear = AppraisalYear::where('year', $year)
-            ->with([
-                'division',
-                'categories' => fn ($q) => $q->orderBy('sort'),
-                'categories.kpis' => fn ($q) => $q->where('is_active', true)->orderBy('sort'),
-                'categories.kpis.monthValues',
-            ])
-            ->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
+
+        $appraisalYear->load([
+            'division',
+            'categories' => fn ($q) => $q->orderBy('sort'),
+            'categories.kpis' => fn ($q) => $q->where('is_active', true)->orderBy('sort'),
+            'categories.kpis.monthValues',
+        ]);
 
         $rows = [];
 

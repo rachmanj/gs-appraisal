@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\AppraisalYear;
 use App\Models\ChangeLog;
+use App\Models\Division;
 use App\Models\Kpi;
 use App\Models\KpiCategory;
 use App\Models\KpiMonthValue;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 
 class GsImportYear extends Command
 {
-    protected $signature = 'gs:import-year {year} {--file=} {--force}';
+    protected $signature = 'gs:import-year {year} {--file=} {--force} {--division=ACC_IT}';
 
     protected $description = 'Import KPI parameters for a given year from the extracted xlsb JSON.';
 
@@ -42,7 +43,15 @@ class GsImportYear extends Command
             return self::FAILURE;
         }
 
-        $year = AppraisalYear::where('year', $yearNumber)->first();
+        $division = Division::where('code', $this->option('division'))->first();
+
+        $yearQuery = AppraisalYear::where('year', $yearNumber);
+
+        if ($division) {
+            $yearQuery->where('division_id', $division->id);
+        }
+
+        $year = $yearQuery->first();
 
         if (! $year) {
             $this->error("Tahun {$yearNumber} belum ada di appraisal_years. Jalankan gs:copy-year terlebih dahulu.");

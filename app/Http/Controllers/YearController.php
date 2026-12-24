@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AppraisalYear;
 use App\Models\ChangeLog;
 use App\Models\Kpi;
+use App\Support\DivisionScope;
 use App\Support\KpiValueParser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,18 +13,18 @@ use Illuminate\View\View;
 
 class YearController extends Controller
 {
-    public function show(int $year): View
+    public function show(Request $request, int $year): View
     {
-        $appraisalYear = AppraisalYear::where('year', $year)
-            ->with(['division', 'categories' => fn ($q) => $q->orderBy('sort'), 'categories.kpis' => fn ($q) => $q->orderBy('sort')])
-            ->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
+
+        $appraisalYear->load(['division', 'categories' => fn ($q) => $q->orderBy('sort'), 'categories.kpis' => fn ($q) => $q->orderBy('sort')]);
 
         return view('years.show', compact('appraisalYear'));
     }
 
-    public function edit(int $year, int $kpi): View
+    public function edit(Request $request, int $year, int $kpi): View
     {
-        $appraisalYear = AppraisalYear::where('year', $year)->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
         $kpi = Kpi::where('year_id', $appraisalYear->id)->findOrFail($kpi);
 
         abort_if($appraisalYear->isArchived(), 403);
@@ -35,7 +36,7 @@ class YearController extends Controller
 
     public function update(Request $request, int $year, int $kpi): RedirectResponse
     {
-        $appraisalYear = AppraisalYear::where('year', $year)->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
         $kpiModel = Kpi::where('year_id', $appraisalYear->id)->findOrFail($kpi);
 
         abort_if($appraisalYear->isArchived(), 403);
@@ -77,7 +78,7 @@ class YearController extends Controller
 
     public function openArchive(Request $request, int $year): RedirectResponse
     {
-        $appraisalYear = AppraisalYear::where('year', $year)->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
         $oldStatus = $appraisalYear->status;
 
         $appraisalYear->update([
@@ -94,7 +95,7 @@ class YearController extends Controller
 
     public function closeArchive(Request $request, int $year): RedirectResponse
     {
-        $appraisalYear = AppraisalYear::where('year', $year)->firstOrFail();
+        $appraisalYear = DivisionScope::resolveYear($request, $year);
         $oldStatus = $appraisalYear->status;
 
         $appraisalYear->update([
