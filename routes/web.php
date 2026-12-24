@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\EvidenceController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\HistoryController;
@@ -44,5 +45,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/years/{year}/archive/open', [YearController::class, 'openArchive'])->name('years.archive.open');
         Route::post('/years/{year}/archive/close', [YearController::class, 'closeArchive'])->name('years.archive.close');
         Route::post('/years/{year}/signatories', [SummaryController::class, 'storeSignatories'])->name('summary.signatories');
+
+        Route::get('/divisi', [DivisionController::class, 'index'])->name('divisions.index');
+        Route::post('/divisi', [DivisionController::class, 'store'])->name('divisions.store');
+        Route::get('/divisi/{division}/edit', [DivisionController::class, 'edit'])->name('divisions.edit');
+        Route::put('/divisi/{division}', [DivisionController::class, 'update'])->name('divisions.update');
+        Route::delete('/divisi/{division}', [DivisionController::class, 'destroy'])->name('divisions.destroy');
+        Route::post('/divisi/{division}/tahun', [DivisionController::class, 'storeYear'])->name('divisions.year.store');
+        Route::post('/divisi/{division}/tahun/{year}/salin', [DivisionController::class, 'copyYear'])->name('divisions.year.copy');
     });
 });
