@@ -6,12 +6,13 @@ use App\Models\AppraisalYear;
 use App\Models\Division;
 use App\Models\Kpi;
 use App\Models\KpiCategory;
+use App\Services\YearCopyService;
+use App\Support\YearImpact;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
 
 class GsCopyYear extends Command
 {
-    protected $signature = 'gs:copy-year {from} {to} {--force} {--division=ACC_IT}';
+    protected $signature = 'gs:copy-year {from} {to} {--force} {--division=ACC_IT} {--confirm=} {--dry-run}';
 
     protected $description = 'Salin master KPI (kategori + KPI) dari satu tahun ke tahun baru.';
 
@@ -54,49 +55,24 @@ class GsCopyYear extends Command
             return self::FAILURE;
         }
 
-        DB::transaction(function () use ($source, $division, $to) {
-            AppraisalYear::where('year', $to)->where('division_id', $division->id)->delete();
+        if ($this->option('dry-run')) {
+            $this->line(YearImpact::summary(YearImpact::counts($division, $to), $from, $to));
 
-            $newYear = AppraisalYear::create([
-                'division_id' => $division->id,
-                'year' => $to,
-                'status' => 'open',
-                'manager_name' => $source->manager_name,
-                'finance_director_name' => $source->finance_director_name,
-                'operation_director_name' => $source->operation_director_name,
-                'gm_operation_name' => $source->gm_operation_name,
-                'bobot_dept' => $source->bobot_dept,
-                'bobot_audit' => $source->bobot_audit,
-            ]);
+            return self::SUCCESS;
+        }
 
-            $categoryMap = [];
+        if ($target && $this->option('force')) {
+            $confirm = (string) $this->option('confirm');
 
-            foreach ($source->categories()->orderBy('sort')->get() as $category) {
-                $newCategory = KpiCategory::create([
-                    'year_id' => $newYear->id,
-                    'name' => $category->name,
-                    'sort' => $category->sort,
-                ]);
+            if ($confirm !== (string) $to) {
+                $this->error("Operasi destruktif: wajib sertakan --confirm={$to}.");
+                $this->line(YearImpact::summary(YearImpact::counts($division, $to), $from, $to));
 
-                $categoryMap[$category->id] = $newCategory->id;
+                return self::FAILURE;
             }
+        }
 
-            foreach ($source->kpis()->orderBy('sort')->get() as $kpi) {
-                Kpi::create([
-                    'year_id' => $newYear->id,
-                    'category_id' => $categoryMap[$kpi->category_id] ?? null,
-                    'sort' => $kpi->sort,
-                    'plan_activity' => $kpi->plan_activity,
-                    'satuan' => $kpi->satuan,
-                    'indikator' => $kpi->indikator,
-                    'target_number' => $kpi->target_number,
-                    'target_month' => $kpi->target_month,
-                    'annual_realisasi' => null,
-                    'is_annual' => $kpi->is_annual,
-                    'is_active' => $kpi->is_active,
-                ]);
-            }
-        });
+        app(YearCopyService::class)->copy($division, $from, $to, null, false);
 
         $kpiCount = Kpi::whereHas('year', fn ($q) => $q->where('year', $to)->where('division_id', $division->id))->count();
         $categoryCount = KpiCategory::whereHas('year', fn ($q) => $q->where('year', $to)->where('division_id', $division->id))->count();

@@ -23,14 +23,28 @@
             <tbody>
                 @forelse ($pending as $mcr)
                     <tr>
-                        <td>{{ $mcr->kpi?->plan_activity ?? '-' }}</td>
+                        <td>
+                            @if ($mcr->type === 'year_copy')
+                                Salin master {{ $mcr->payload['from'] ?? '-' }} → {{ $mcr->payload['to'] ?? '-' }}
+                            @else
+                                {{ $mcr->kpi?->plan_activity ?? '-' }}
+                            @endif
+                        </td>
                         <td>{{ $mcr->year?->year ?? '-' }}</td>
                         <td>
-                            @foreach (\App\Support\ChangeLogPresenter::masterDiff($mcr->payload['before'] ?? [], $mcr->payload['after'] ?? []) as $row)
+                            @if ($mcr->type === 'year_copy')
+                                @php $copyCounts = $mcr->payload['counts'] ?? []; @endphp
                                 <div style="overflow-wrap: anywhere;">
-                                    <strong>{{ $row['label'] }}</strong>: {{ $row['from'] }} → {{ $row['to'] }}
+                                    <strong>Salin master {{ $mcr->payload['from'] ?? '-' }} → {{ $mcr->payload['to'] ?? '-' }}</strong>
+                                    ({{ $copyCounts['kpis'] ?? 0 }} KPI akan diganti)
                                 </div>
-                            @endforeach
+                            @else
+                                @foreach (\App\Support\ChangeLogPresenter::masterDiff($mcr->payload['before'] ?? [], $mcr->payload['after'] ?? []) as $row)
+                                    <div style="overflow-wrap: anywhere;">
+                                        <strong>{{ $row['label'] }}</strong>: {{ $row['from'] }} → {{ $row['to'] }}
+                                    </div>
+                                @endforeach
+                            @endif
                         </td>
                         <td>{{ $mcr->reason }}</td>
                         <td>{{ $mcr->requestedBy?->username ?? '-' }}</td>
@@ -88,7 +102,13 @@
                                 <span class="badge badge-archived">Ditolak</span>
                             @endif
                         </td>
-                        <td>{{ $mcr->kpi?->plan_activity ?? '-' }}</td>
+                        <td>
+                            @if ($mcr->type === 'year_copy')
+                                Salin master {{ $mcr->payload['from'] ?? '-' }} → {{ $mcr->payload['to'] ?? '-' }}
+                            @else
+                                {{ $mcr->kpi?->plan_activity ?? '-' }}
+                            @endif
+                        </td>
                         <td>{{ $mcr->year?->year ?? '-' }}</td>
                         <td>{{ $mcr->reviewedBy?->username ?? '-' }}</td>
                         <td>{{ \App\Support\Waktu::wita($mcr->reviewed_at) }}</td>

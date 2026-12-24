@@ -12,6 +12,7 @@ use App\Http\Controllers\PrintController;
 use App\Http\Controllers\SummaryController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\YearController;
+use App\Http\Controllers\YearOperationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest');
@@ -59,6 +60,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/divisi/{division}', [DivisionController::class, 'update'])->name('divisions.update');
         Route::delete('/divisi/{division}', [DivisionController::class, 'destroy'])->name('divisions.destroy');
         Route::post('/divisi/{division}/tahun', [DivisionController::class, 'storeYear'])->name('divisions.year.store');
-        Route::post('/divisi/{division}/tahun/{year}/salin', [DivisionController::class, 'copyYear'])->name('divisions.year.copy');
+        Route::get('/divisi/{division}/tahun/{year}/salin/konfirmasi', [YearOperationController::class, 'confirmForm'])->name('divisions.year.copy.confirm');
+        Route::post('/divisi/{division}/tahun/{year}/salin', [YearOperationController::class, 'confirmCopy'])->name('divisions.year.copy');
     });
 });

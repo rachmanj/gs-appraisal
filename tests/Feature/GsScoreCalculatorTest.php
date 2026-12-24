@@ -65,6 +65,7 @@ class GsScoreCalculatorTest extends TestCase
             'year' => 2026,
             '--file' => database_path('data/kpi_2026_referensi.json'),
             '--force' => true,
+            '--confirm' => 2026,
         ])->assertSuccessful();
 
         $year = AppraisalYear::where('year', 2026)->firstOrFail();

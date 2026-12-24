@@ -6,7 +6,6 @@ use App\Models\AppraisalYear;
 use App\Models\Division;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -101,50 +100,6 @@ class DivisionController extends Controller
 
         return redirect()->route('divisions.index')
             ->with('status', "Tahun {$data['year']} ditambahkan ke divisi {$division->code}.");
-    }
-
-    public function copyYear(Request $request, Division $division, int $year): RedirectResponse
-    {
-        $data = $request->validate([
-            'from' => ['required', 'integer', 'min:2000', 'max:2100'],
-        ]);
-
-        $from = $data['from'];
-
-        $sourceExists = AppraisalYear::where('division_id', $division->id)
-            ->where('year', $from)
-            ->exists();
-
-        if (! $sourceExists) {
-            return back()->withErrors([
-                'from' => "Tahun sumber {$from} tidak ada di divisi {$division->code}.",
-            ]);
-        }
-
-        $exitCode = Artisan::call('gs:copy-year', [
-            'from' => $from,
-            'to' => $year,
-            '--division' => $division->code,
-            '--force' => true,
-        ]);
-
-        if ($exitCode !== 0) {
-            $output = trim((string) Artisan::output());
-
-            return back()->withErrors([
-                'from' => mb_substr($output, 0, 300),
-            ]);
-        }
-
-        Log::info('division.year_copied', [
-            'division_id' => $division->id,
-            'from' => $from,
-            'to' => $year,
-            'by' => $request->user()->id,
-        ]);
-
-        return redirect()->route('divisions.index')
-            ->with('status', "Master tahun {$from} disalin ke {$year}.");
     }
 
     private function validatedData(Request $request, ?Division $division = null): array

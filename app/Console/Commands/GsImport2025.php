@@ -9,12 +9,13 @@ use App\Models\KpiCategory;
 use App\Models\KpiMonthValue;
 use App\Support\IndonesianMonth;
 use App\Support\KpiValueParser;
+use App\Support\YearImpact;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 class GsImport2025 extends Command
 {
-    protected $signature = 'gs:import-2025 {--file=} {--fresh}';
+    protected $signature = 'gs:import-2025 {--file=} {--fresh} {--confirm=} {--dry-run}';
 
     protected $description = 'Import KPI 2025 (ACCOUNTING & IT) from the extracted xlsb JSON.';
 
@@ -46,6 +47,35 @@ class GsImport2025 extends Command
             $this->info('Tahun 2025 sudah diimpor. Gunakan --fresh untuk mengimpor ulang.');
 
             return self::SUCCESS;
+        }
+
+        $division = Division::firstOrCreate(
+            ['code' => 'ACC_IT'],
+            ['name' => 'ACCOUNTING & IT'],
+        );
+
+        $hasKpi = Kpi::whereHas(
+            'year',
+            fn ($q) => $q->where('year', 2025)->where('division_id', $division->id)
+        )->exists();
+
+        if ($this->option('dry-run')) {
+            $counts = YearImpact::counts($division, 2025);
+            $this->line("Akan MENGHAPUS data tahun 2025: {$counts['kpis']} KPI, {$counts['kategori']} kategori, {$counts['nilai']} nilai bulan, {$counts['bukti']} bukti, {$counts['riwayat']} riwayat perubahan.");
+
+            return self::SUCCESS;
+        }
+
+        if ($this->option('fresh') && $hasKpi) {
+            $confirm = (string) $this->option('confirm');
+
+            if ($confirm !== '2025') {
+                $this->error('Operasi destruktif: wajib sertakan --confirm=2025.');
+                $counts = YearImpact::counts($division, 2025);
+                $this->line("Akan MENGHAPUS data tahun 2025: {$counts['kpis']} KPI, {$counts['kategori']} kategori, {$counts['nilai']} nilai bulan, {$counts['bukti']} bukti, {$counts['riwayat']} riwayat perubahan.");
+
+                return self::FAILURE;
+            }
         }
 
         DB::transaction(function () use ($rows) {

@@ -10,12 +10,13 @@ use App\Models\KpiCategory;
 use App\Models\KpiMonthValue;
 use App\Support\IndonesianMonth;
 use App\Support\KpiValueParser;
+use App\Support\YearImpact;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 class GsImportYear extends Command
 {
-    protected $signature = 'gs:import-year {year} {--file=} {--force} {--division=ACC_IT}';
+    protected $signature = 'gs:import-year {year} {--file=} {--force} {--division=ACC_IT} {--confirm=} {--dry-run}';
 
     protected $description = 'Import KPI parameters for a given year from the extracted xlsb JSON.';
 
@@ -67,6 +68,23 @@ class GsImportYear extends Command
             $this->error("Tahun {$yearNumber} sudah memiliki data: {$filledCount} sel terisi".($hasChangeLogs ? ' dan memiliki riwayat perubahan (change_logs).' : '.').' Gunakan --force untuk menimpa.');
 
             return self::FAILURE;
+        }
+
+        if ($this->option('dry-run')) {
+            $this->printImpact($division, $year, $yearNumber);
+
+            return self::SUCCESS;
+        }
+
+        if ($this->option('force') && $this->yearHasData($division, $year)) {
+            $confirm = (string) $this->option('confirm');
+
+            if ($confirm !== (string) $yearNumber) {
+                $this->error("Operasi destruktif: wajib sertakan --confirm={$yearNumber}.");
+                $this->printImpact($division, $year, $yearNumber);
+
+                return self::FAILURE;
+            }
         }
 
         DB::transaction(function () use ($year, $rows, $yearNumber) {
@@ -177,6 +195,34 @@ class GsImportYear extends Command
                     ->orWhereNotNull('remarks');
             })
             ->count();
+    }
+
+    private function yearHasData(?Division $division, AppraisalYear $year): bool
+    {
+        if ($division !== null) {
+            return YearImpact::hasData($division, $year->year);
+        }
+
+        return $this->countFilledMonths($year->id) > 0 || Kpi::where('year_id', $year->id)->exists();
+    }
+
+    private function printImpact(?Division $division, AppraisalYear $year, int $yearNumber): void
+    {
+        if ($division !== null) {
+            $counts = YearImpact::counts($division, $yearNumber);
+        } else {
+            $kpiIds = Kpi::where('year_id', $year->id)->pluck('id');
+            $counts = [
+                'kpis' => Kpi::where('year_id', $year->id)->count(),
+                'kategori' => KpiCategory::where('year_id', $year->id)->count(),
+                'nilai' => KpiMonthValue::whereIn('kpi_id', $kpiIds)->count(),
+                'bukti' => 0,
+                'riwayat' => ChangeLog::where('year_id', $year->id)->count(),
+                'mcr' => 0,
+            ];
+        }
+
+        $this->line("Akan MENGHAPUS data tahun {$yearNumber}: {$counts['kpis']} KPI, {$counts['kategori']} kategori, {$counts['nilai']} nilai bulan, {$counts['bukti']} bukti, {$counts['riwayat']} riwayat perubahan.");
     }
 
     private function printSummary(int $yearNumber): void

@@ -102,7 +102,7 @@ class GsImportYearTest extends TestCase
         $this->assertSame(3, Kpi::where('year_id', $year->id)->count());
         $this->assertSame(36, KpiMonthValue::whereHas('kpi', fn ($q) => $q->where('year_id', $year->id))->count());
 
-        $this->artisan('gs:import-year', ['year' => 2026, '--file' => $file, '--force' => true])->assertSuccessful();
+        $this->artisan('gs:import-year', ['year' => 2026, '--file' => $file, '--force' => true, '--confirm' => 2026])->assertSuccessful();
 
         $this->assertSame(3, Kpi::where('year_id', $year->id)->count());
         $this->assertSame(36, KpiMonthValue::whereHas('kpi', fn ($q) => $q->where('year_id', $year->id))->count());

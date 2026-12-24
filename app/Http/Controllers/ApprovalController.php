@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AppraisalYear;
 use App\Models\ChangeLog;
 use App\Models\Kpi;
 use App\Models\MasterChangeRequest;
 use App\Models\User;
+use App\Services\YearCopyService;
 use App\Support\DivisionScope;
 use App\Support\KpiValueParser;
 use Illuminate\Http\RedirectResponse;
@@ -122,6 +124,10 @@ class ApprovalController extends Controller
                 ->withErrors(['request' => 'Permintaan sudah diproses.']);
         }
 
+        if ($masterChangeRequest->type === 'year_copy') {
+            return $this->approveYearCopy($user, $masterChangeRequest);
+        }
+
         DB::transaction(function () use ($masterChangeRequest, $user) {
             $mcr = MasterChangeRequest::whereKey($masterChangeRequest->id)->lockForUpdate()->first();
 
@@ -199,6 +205,8 @@ class ApprovalController extends Controller
 
     private function authorizeReviewer(User $user, MasterChangeRequest $mcr): void
     {
+        abort_if((int) $user->id === (int) $mcr->requested_by, 403);
+
         if ($user->isAdmin()) {
             return;
         }
@@ -207,6 +215,54 @@ class ApprovalController extends Controller
             $user->isDirector() && $user->division_id !== null && (int) $user->division_id === (int) $mcr->division_id,
             403,
         );
+    }
+
+    private function approveYearCopy(User $user, MasterChangeRequest $mcr): RedirectResponse
+    {
+        DB::transaction(function () use ($user, $mcr) {
+            $locked = MasterChangeRequest::whereKey($mcr->id)->lockForUpdate()->first();
+
+            if (! $locked || $locked->status !== 'pending') {
+                return;
+            }
+
+            $division = $locked->division;
+            $yearRow = $locked->year;
+
+            if ($division === null || $yearRow === null) {
+                return;
+            }
+
+            $from = (int) ($locked->payload['from'] ?? 0);
+            $to = (int) $yearRow->year;
+
+            $result = app(YearCopyService::class)->copy($division, $from, $to, $user, false);
+
+            // The year_copy request was cascade-deleted along with the target year;
+            // recreate it with the same id, marked approved, pointing to the new year.
+            $newYear = AppraisalYear::where('division_id', $division->id)->where('year', $to)->first();
+
+            DB::table('master_change_requests')->insert([
+                'id' => $locked->id,
+                'division_id' => $locked->division_id,
+                'year_id' => $newYear->id,
+                'kpi_id' => null,
+                'type' => 'year_copy',
+                'payload' => json_encode(array_merge($locked->payload, ['snapshot_id' => $result['snapshot_id']])),
+                'reason' => $locked->reason,
+                'status' => 'approved',
+                'requested_by' => $locked->requested_by,
+                'reviewed_by' => $user->id,
+                'reviewed_at' => now(),
+                'review_note' => $locked->review_note,
+                'applied_at' => now(),
+                'created_at' => $locked->created_at,
+                'updated_at' => now(),
+            ]);
+        });
+
+        return redirect()->route('approval.index')
+            ->with('status', 'Permintaan salin master disetujui dan diterapkan.');
     }
 
     private function masterSnapshot(Kpi $kpi): array
