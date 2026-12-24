@@ -32,6 +32,28 @@ class ChangeLogPresenter
             return [];
         }
 
+        return self::diffSnapshots($old, $new);
+    }
+
+    /**
+     * Human-readable diff between a `before` and `after` master snapshot.
+     *
+     * @param  array<string, mixed>  $before
+     * @param  array<string, mixed>  $after
+     * @return list<array{label: string, from: string, to: string}>
+     */
+    public static function masterDiff(array $before, array $after): array
+    {
+        return self::diffSnapshots($before, $after);
+    }
+
+    /**
+     * @param  array<string, mixed>  $old
+     * @param  array<string, mixed>  $new
+     * @return list<array{label: string, from: string, to: string}>
+     */
+    private static function diffSnapshots(array $old, array $new): array
+    {
         $rows = [];
 
         foreach (self::FIELDS as $key => $label) {

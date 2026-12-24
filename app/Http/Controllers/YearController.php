@@ -17,6 +17,8 @@ class YearController extends Controller
     {
         $appraisalYear = DivisionScope::resolveYear($request, $year);
 
+        abort_unless($request->user()->isAdmin() || $request->user()->isSubmitter(), 403);
+
         $appraisalYear->load(['division', 'categories' => fn ($q) => $q->orderBy('sort'), 'categories.kpis' => fn ($q) => $q->orderBy('sort')]);
 
         return view('years.show', compact('appraisalYear'));

@@ -22,10 +22,21 @@
 <body class="@if(request()->routeIs('login')) login-page @endif">
     @auth
         @php
+            $user = auth()->user();
+            $isAdmin = $user->isAdmin();
             $navYear = isset($appraisalYear)
                 ? $appraisalYear->year
-                : optional(\App\Models\AppraisalYear::where('status', 'open')->orderByDesc('year')->first())->year;
-            $isAdmin = auth()->user()->isAdmin();
+                : optional(\App\Support\DivisionScope::visibleYears($user)->where('status', 'open')->orderByDesc('year')->first())->year;
+            $canApprove = $user->isDirector() || $isAdmin;
+            $pendingCount = 0;
+            if ($canApprove) {
+                $pendingQuery = \App\Models\MasterChangeRequest::where('status', 'pending');
+                if (! $isAdmin) {
+                    $pendingQuery->where('division_id', $user->division_id);
+                }
+                $pendingCount = $pendingQuery->count();
+            }
+            $canMaster = $user->isSubmitter() || $isAdmin;
         @endphp
 
         <header class="topbar" id="topbar">
@@ -44,8 +55,16 @@
                 @if($isAdmin)
                     <a href="{{ route('divisions.index') }}" @if(request()->routeIs('divisions.*')) aria-current="page" @endif>Divisi</a>
                 @endif
-                @if($isAdmin && $navYear)
+                @if($canMaster && $navYear)
                     <a href="{{ route('years.show', $navYear) }}" @if(request()->routeIs('years.show')) aria-current="page" @endif>Master</a>
+                @endif
+                @if($canApprove)
+                    <a href="{{ route('approval.index') }}" @if(request()->routeIs('approval.index')) aria-current="page" @endif>
+                        Persetujuan
+                        @if($pendingCount > 0)
+                            <span class="badge badge-open">{{ $pendingCount }}</span>
+                        @endif
+                    </a>
                 @endif
             </nav>
 
@@ -73,8 +92,16 @@
             @if($isAdmin)
                 <a href="{{ route('divisions.index') }}" @if(request()->routeIs('divisions.*')) aria-current="page" @endif>Divisi</a>
             @endif
-            @if($isAdmin && $navYear)
+            @if($canMaster && $navYear)
                 <a href="{{ route('years.show', $navYear) }}" @if(request()->routeIs('years.show')) aria-current="page" @endif>Master</a>
+            @endif
+            @if($canApprove)
+                <a href="{{ route('approval.index') }}" @if(request()->routeIs('approval.index')) aria-current="page" @endif>
+                    Persetujuan
+                    @if($pendingCount > 0)
+                        <span class="badge badge-open">{{ $pendingCount }}</span>
+                    @endif
+                </a>
             @endif
         </nav>
     @endauth

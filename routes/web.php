@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\EvidenceController;
 use App\Http\Controllers\ExportController;
@@ -38,8 +39,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/kpi/{kpi}/bulan/{month}/bukti', [MatrixController::class, 'evidence'])->name('matrix.cell.evidence');
     Route::get('/bukti/{evidenceFile}/lihat', [EvidenceController::class, 'show'])->name('evidence.show');
 
+    Route::get('/years/{year}', [YearController::class, 'show'])->name('years.show');
+    Route::get('/years/{year}/kpi/{kpi}/ajukan', [ApprovalController::class, 'createRequest'])->name('approval.request.create');
+    Route::post('/years/{year}/kpi/{kpi}/ajukan', [ApprovalController::class, 'storeRequest'])->name('approval.request.store');
+    Route::get('/persetujuan', [ApprovalController::class, 'index'])->name('approval.index');
+    Route::post('/persetujuan/{masterChangeRequest}/setujui', [ApprovalController::class, 'approve'])->name('approval.approve');
+    Route::post('/persetujuan/{masterChangeRequest}/tolak', [ApprovalController::class, 'reject'])->name('approval.reject');
+
     Route::middleware('admin')->group(function () {
-        Route::get('/years/{year}', [YearController::class, 'show'])->name('years.show');
         Route::get('/years/{year}/kpi/{kpi}/edit', [YearController::class, 'edit'])->name('kpi.edit');
         Route::put('/years/{year}/kpi/{kpi}', [YearController::class, 'update'])->name('kpi.update');
         Route::post('/years/{year}/archive/open', [YearController::class, 'openArchive'])->name('years.archive.open');

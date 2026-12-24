@@ -16,6 +16,13 @@
         <div class="alert alert-success">{{ session('status') }}</div>
     @endif
 
+    @php
+        $user = auth()->user();
+        $isAdminUser = $user->isAdmin();
+        $isSubmitterUser = $user->isSubmitter();
+        $showActions = ! $appraisalYear->isArchived() && ($isAdminUser || $isSubmitterUser);
+    @endphp
+
     <h1>Master KPI {{ $appraisalYear->year }}</h1>
 
     <p class="muted">
@@ -35,7 +42,7 @@
     </p>
 
     <div style="margin-bottom: 16px;">
-        @if (auth()->user()->isAdmin())
+        @if ($isAdminUser)
             @if ($appraisalYear->isArchived())
                 <form action="{{ route('years.archive.open', $appraisalYear->year) }}" method="POST" style="display:inline;">
                     @csrf
@@ -58,7 +65,7 @@
                 <th style="width:10%;">Satuan</th>
                 <th style="width:10%;">Indikator</th>
                 <th style="width:15%;">Target</th>
-                @if (auth()->user()->isAdmin() && ! $appraisalYear->isArchived())
+                @if ($showActions)
                     <th style="width:15%;">Aksi</th>
                 @endif
             </tr>
@@ -67,7 +74,7 @@
             @php $rowNumber = 0; @endphp
             @foreach ($appraisalYear->categories as $category)
                 <tr class="category-row">
-                    <td colspan="{{ auth()->user()->isAdmin() && ! $appraisalYear->isArchived() ? 6 : 5 }}">
+                    <td colspan="{{ $showActions ? 6 : 5 }}">
                         {{ $category->name }}
                     </td>
                 </tr>
@@ -87,9 +94,14 @@
                                 -
                             @endif
                         </td>
-                        @if (auth()->user()->isAdmin() && ! $appraisalYear->isArchived())
+                        @if ($showActions)
                             <td>
-                                <a class="btn" href="{{ route('kpi.edit', [$appraisalYear->year, $kpi->id]) }}">Edit</a>
+                                @if ($isAdminUser)
+                                    <a class="btn" href="{{ route('kpi.edit', [$appraisalYear->year, $kpi->id]) }}">Edit</a>
+                                @endif
+                                @if ($isSubmitterUser)
+                                    <a class="btn" href="{{ route('approval.request.create', [$appraisalYear->year, $kpi->id]) }}">Ajukan perubahan</a>
+                                @endif
                             </td>
                         @endif
                     </tr>
