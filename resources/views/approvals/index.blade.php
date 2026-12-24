@@ -36,7 +36,7 @@
                                 @php $copyCounts = $mcr->payload['counts'] ?? []; @endphp
                                 <div style="overflow-wrap: anywhere;">
                                     <strong>Salin master {{ $mcr->payload['from'] ?? '-' }} → {{ $mcr->payload['to'] ?? '-' }}</strong>
-                                    ({{ $copyCounts['kpis'] ?? 0 }} KPI akan diganti)
+                                    ({{ $copyCounts['kpis'] ?? 0 }} KPI, {{ $copyCounts['kategori'] ?? 0 }} kategori, {{ $copyCounts['nilai'] ?? 0 }} nilai bulan, {{ $copyCounts['bukti'] ?? 0 }} bukti, {{ $copyCounts['riwayat'] ?? 0 }} riwayat perubahan akan diganti)
                                 </div>
                             @else
                                 @foreach (\App\Support\ChangeLogPresenter::masterDiff($mcr->payload['before'] ?? [], $mcr->payload['after'] ?? []) as $row)
@@ -105,6 +105,9 @@
                         <td>
                             @if ($mcr->type === 'year_copy')
                                 Salin master {{ $mcr->payload['from'] ?? '-' }} → {{ $mcr->payload['to'] ?? '-' }}
+                                @if (isset($mcr->payload['snapshot_id']))
+                                    <div class="muted">snapshot #{{ $mcr->payload['snapshot_id'] }}</div>
+                                @endif
                             @else
                                 {{ $mcr->kpi?->plan_activity ?? '-' }}
                             @endif

@@ -195,8 +195,21 @@ class GsDivisionAdminTest extends TestCase
 
         $ops = Division::create(['code' => 'OPS', 'name' => 'Operasi']);
 
+        $response = $this->actingAs($admin)
+            ->get("/divisi/{$ops->id}/hapus/konfirmasi")
+            ->assertOk();
+
+        preg_match('/name="confirm_token" value="([^"]+)"/', $response->getContent(), $m);
+        $this->assertNotEmpty($m, 'Token konfirmasi tidak ditemukan di halaman.');
+
         $this->actingAs($admin)
-            ->delete("/divisi/{$ops->id}")
+            ->from(route('divisions.index'))
+            ->delete("/divisi/{$ops->id}", [
+                'confirm' => 'HAPUS OPS',
+                'password' => 'secret-123',
+                'ack' => '1',
+                'confirm_token' => $m[1],
+            ])
             ->assertRedirect(route('divisions.index'));
 
         $this->assertDatabaseMissing('divisions', ['id' => $ops->id]);

@@ -6,11 +6,14 @@ use App\Models\AppraisalYear;
 use App\Models\Division;
 use App\Models\MasterChangeRequest;
 use App\Models\User;
+use App\Models\YearSnapshot;
 use App\Services\YearCopyService;
+use App\Services\YearSnapshotService;
 use App\Support\YearImpact;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -123,6 +126,63 @@ class YearOperationController extends Controller
             ->with('status', "Master tahun {$from} disalin ke {$year}.");
     }
 
+    public function restoreConfirmForm(Request $request, Division $division, YearSnapshot $snapshot): View
+    {
+        abort_if($snapshot->division_id !== $division->id, 404);
+
+        $token = (string) Str::uuid();
+
+        Cache::put('gs:confirm:'.$token, [
+            'user_id' => $request->user()->id,
+            'division_id' => $division->id,
+            'snapshot_id' => $snapshot->id,
+            'op' => 'year_restore',
+        ], now()->addMinutes(10));
+
+        return view('divisions.restore_confirm', [
+            'division' => $division,
+            'snapshot' => $snapshot,
+            'confirm_token' => $token,
+        ]);
+    }
+
+    public function restore(Request $request, Division $division, YearSnapshot $snapshot): RedirectResponse
+    {
+        abort_if($snapshot->division_id !== $division->id, 404);
+
+        $year = $snapshot->year;
+
+        $data = $request->validate([
+            'confirm' => ['required', 'string', Rule::in(['PULIHKAN '.$year])],
+            'password' => ['required', 'current_password'],
+            'ack' => ['required', 'accepted'],
+            'confirm_token' => ['required', 'string'],
+        ], [
+            'confirm.in' => 'Teks konfirmasi tidak tepat. Ketik persis "PULIHKAN '.$year.'".',
+            'ack.accepted' => 'Anda harus mencentang persetujuan pemulihan.',
+        ]);
+
+        $stored = Cache::pull('gs:confirm:'.$data['confirm_token']);
+
+        if (! $this->restoreTokenValid($stored, $request->user()->id, $division->id, $snapshot->id)) {
+            throw ValidationException::withMessages([
+                'confirm_token' => 'Token konfirmasi tidak sah, kedaluwarsa, atau sudah terpakai.',
+            ]);
+        }
+
+        app(YearSnapshotService::class)->restore($snapshot, $request->user()->id);
+
+        Log::info('year.restored', [
+            'snapshot_id' => $snapshot->id,
+            'division_id' => $division->id,
+            'year' => $year,
+            'by' => $request->user()->id,
+        ]);
+
+        return redirect()->route('divisions.index')
+            ->with('status', "Tahun {$year} dipulihkan dari snapshot #{$snapshot->id}.");
+    }
+
     private function copyNewYear(Request $request, Division $division, int $year): RedirectResponse
     {
         $data = $request->validate([
@@ -158,5 +218,17 @@ class YearOperationController extends Controller
             && (int) ($stored['division_id'] ?? 0) === $divisionId
             && (int) ($stored['year'] ?? 0) === $year
             && (int) ($stored['from'] ?? 0) === $from;
+    }
+
+    /**
+     * @param  array<string, mixed>|null  $stored
+     */
+    private function restoreTokenValid(?array $stored, int $userId, int $divisionId, int $snapshotId): bool
+    {
+        return is_array($stored)
+            && ($stored['op'] ?? null) === 'year_restore'
+            && (int) ($stored['user_id'] ?? 0) === $userId
+            && (int) ($stored['division_id'] ?? 0) === $divisionId
+            && (int) ($stored['snapshot_id'] ?? 0) === $snapshotId;
     }
 }

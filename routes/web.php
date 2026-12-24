@@ -59,8 +59,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/divisi/{division}/edit', [DivisionController::class, 'edit'])->name('divisions.edit');
         Route::put('/divisi/{division}', [DivisionController::class, 'update'])->name('divisions.update');
         Route::delete('/divisi/{division}', [DivisionController::class, 'destroy'])->name('divisions.destroy');
+        Route::get('/divisi/{division}/hapus/konfirmasi', [DivisionController::class, 'destroyConfirm'])->name('divisions.destroy.confirm');
         Route::post('/divisi/{division}/tahun', [DivisionController::class, 'storeYear'])->name('divisions.year.store');
         Route::get('/divisi/{division}/tahun/{year}/salin/konfirmasi', [YearOperationController::class, 'confirmForm'])->name('divisions.year.copy.confirm');
         Route::post('/divisi/{division}/tahun/{year}/salin', [YearOperationController::class, 'confirmCopy'])->name('divisions.year.copy');
+        Route::get('/divisi/{division}/snapshot/{snapshot}/pulihkan/konfirmasi', [YearOperationController::class, 'restoreConfirmForm'])->name('divisions.snapshot.restore.confirm');
+        Route::post('/divisi/{division}/snapshot/{snapshot}/pulihkan', [YearOperationController::class, 'restore'])->name('divisions.snapshot.restore');
     });
 });

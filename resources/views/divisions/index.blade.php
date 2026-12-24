@@ -54,19 +54,6 @@
                                         {{ $year->isArchived() ? 'Arsip' : 'Berjalan' }}
                                     </span>
                                     {{ $year->year }} · {{ $year->kpis_count }} KPI
-                                    @if ($division->appraisalYears->where('year', '!=', $year->year)->isNotEmpty())
-                                        <form method="POST" action="{{ route('divisions.year.copy', [$division, $year->year]) }}" style="display:inline;margin:0;">
-                                            @csrf
-                                            <select name="from" aria-label="Tahun sumber">
-                                                @foreach ($division->appraisalYears as $source)
-                                                    @if ($source->year !== $year->year)
-                                                        <option value="{{ $source->year }}">{{ $source->year }}</option>
-                                                    @endif
-                                                @endforeach
-                                            </select>
-                                            <button type="submit" class="btn">Salin master dari tahun</button>
-                                        </form>
-                                    @endif
                                 </div>
                             @empty
                                 <span class="muted">-</span>
@@ -79,11 +66,6 @@
                         </td>
                         <td>
                             <a class="btn" href="{{ route('divisions.edit', $division) }}">Edit</a>
-                            <form method="POST" action="{{ route('divisions.destroy', $division) }}" style="display:inline;margin:0;" onsubmit="return confirm('Hapus divisi {{ $division->code }}?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger">Hapus</button>
-                            </form>
                         </td>
                     </tr>
                 @empty
@@ -94,4 +76,63 @@
             </tbody>
         </table>
     </div>
+
+    <section class="danger-zone">
+        <h2>Zona berbahaya</h2>
+        <p>Menghapus semua data tahun tujuan secara permanen. Tindakan ini tercatat dan tidak bisa dibatalkan tanpa snapshot.</p>
+
+        @foreach ($divisions as $division)
+            <div class="danger-card">
+                <h3>{{ $division->code }} — {{ $division->name }}</h3>
+
+                <h4>Salin master</h4>
+                @php
+                    $yearsSorted = $division->appraisalYears->sortBy('year')->values();
+                    $yearValues = $yearsSorted->pluck('year')->map(fn ($y) => (int) $y)->values();
+                @endphp
+                @forelse ($yearsSorted as $year)
+                    @php
+                        $smaller = $yearValues->filter(fn ($y) => $y < (int) $year->year)->values();
+                        $from = $smaller->isNotEmpty() ? $smaller->last() : null;
+                    @endphp
+                    <div class="list-row">
+                        Tahun {{ $year->year }}
+                        @if ($from !== null)
+                            <a class="btn btn-danger btn-small" href="{{ route('divisions.year.copy.confirm', [$division, $year->year]) }}?from={{ $from }}">Salin master dari tahun {{ $from }}</a>
+                        @else
+                            <span class="muted">Tidak ada tahun sumber yang bisa disalin.</span>
+                        @endif
+                    </div>
+                @empty
+                    <p class="muted">Belum ada tahun.</p>
+                @endforelse
+
+                <h4>Riwayat snapshot</h4>
+                @forelse ($division->snapshots as $snapshot)
+                    <div class="list-item">
+                        <div>
+                            {{ \App\Support\Waktu::wita($snapshot->created_at) }}
+                            · {{ $snapshot->from_year }} → {{ $snapshot->year }}
+                            · {{ $snapshot->row_counts['kpis'] ?? 0 }} KPI
+                            · {{ $snapshot->row_counts['kpi_month_values'] ?? 0 }} nilai
+                            · {{ $snapshot->row_counts['evidence_files'] ?? 0 }} bukti
+                            · oleh {{ $snapshot->createdBy?->username ?? '-' }}
+                            @if ($snapshot->restored_at)
+                                <span class="badge badge-open">Sudah dipulihkan</span>
+                            @else
+                                <span class="badge badge-archived">Belum dipulihkan</span>
+                            @endif
+                        </div>
+                        <a class="btn btn-danger btn-small" href="{{ route('divisions.snapshot.restore.confirm', [$division, $snapshot]) }}">Pulihkan</a>
+                    </div>
+                @empty
+                    <p class="muted">Belum ada snapshot.</p>
+                @endforelse
+
+                <div style="margin-top: 16px;">
+                    <a class="btn btn-danger" href="{{ route('divisions.destroy.confirm', $division) }}">Hapus divisi</a>
+                </div>
+            </div>
+        @endforeach
+    </section>
 @endsection

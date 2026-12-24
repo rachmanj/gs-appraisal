@@ -271,6 +271,54 @@ main.wide { max-width: none; padding: 0 12px; }
     margin-bottom: 12px;
 }
 
+/* ---------- Danger zone ---------- */
+
+.danger-zone {
+    border: 2px solid var(--danger);
+    border-radius: var(--radius-card);
+    background: var(--danger-tint);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.danger-zone > h2 {
+    color: var(--danger);
+    margin: 0 0 8px;
+}
+
+.danger-zone .danger-card {
+    background: var(--surface);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.danger-zone .danger-card h3 {
+    color: var(--danger);
+    margin: 0 0 8px;
+}
+
+.danger-zone .danger-card h4 {
+    color: var(--danger);
+    margin: 16px 0 4px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .02em;
+}
+
+.danger-zone .list-item {
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.danger-zone .list-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
 /* ---------- Forms ---------- */
 
 label { display: block; margin: 12px 0 4px; font-weight: 600; color: var(--ink); }

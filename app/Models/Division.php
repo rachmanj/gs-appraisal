@@ -25,6 +25,14 @@ class Division extends Model
     }
 
     /**
+     * @return HasMany<YearSnapshot, $this>
+     */
+    public function snapshots(): HasMany
+    {
+        return $this->hasMany(YearSnapshot::class);
+    }
+
+    /**
      * @return list<string>
      */
     public function heroDepartmentNames(): array
