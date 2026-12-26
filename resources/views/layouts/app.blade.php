@@ -70,11 +70,16 @@
 
             <div class="topbar-right">
                 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ganti ke mode gelap" aria-pressed="false">🌙</button>
-                <span class="topbar-user">{{ auth()->user()->username }} ({{ auth()->user()->role }})</span>
-                <form action="{{ route('logout') }}" method="POST" style="display:inline;margin:0;">
-                    @csrf
-                    <button type="submit" class="btn">Logout</button>
-                </form>
+                <details class="user-menu">
+                    <summary class="topbar-user">{{ auth()->user()->username }} ({{ auth()->user()->role }})</summary>
+                    <div class="user-menu-panel">
+                        <a href="{{ route('account.password.edit') }}">Ubah Kata Sandi</a>
+                        <form action="{{ route('logout') }}" method="POST" style="margin:0;">
+                            @csrf
+                            <button type="submit">Logout</button>
+                        </form>
+                    </div>
+                </details>
                 <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
             </div>
         </header>
@@ -103,6 +108,11 @@
                     @endif
                 </a>
             @endif
+            <a href="{{ route('account.password.edit') }}" @if(request()->routeIs('account.password.edit')) aria-current="page" @endif>Ubah Kata Sandi</a>
+            <form action="{{ route('logout') }}" method="POST" style="margin:0;">
+                @csrf
+                <button type="submit" class="mobile-menu-logout">Logout</button>
+            </form>
         </nav>
     @endauth
 

@@ -141,6 +141,65 @@ main.wide { max-width: none; padding: 0 12px; }
 
 .topbar .topbar-user { color: var(--ink-secondary); font-size: 13px; }
 
+/* ---------- User menu (dropdown tanpa JS) ---------- */
+
+.user-menu { position: relative; display: inline-flex; align-items: center; }
+
+.user-menu summary.topbar-user {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    white-space: nowrap;
+}
+
+.user-menu summary.topbar-user::-webkit-details-marker { display: none; }
+
+.user-menu summary.topbar-user:hover { background: var(--surface-alt); color: var(--ink); }
+
+.user-menu[open] summary.topbar-user { border-color: var(--accent); color: var(--ink); }
+
+.user-menu-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+    padding: 6px;
+    z-index: 60;
+}
+
+.user-menu-panel a,
+.user-menu-panel button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 14px;
+    font-family: inherit;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.user-menu-panel a:hover,
+.user-menu-panel button:hover { background: var(--accent-tint); color: var(--accent); }
+
 .theme-toggle {
     height: 36px;
     width: 36px;
@@ -202,6 +261,24 @@ main.wide { max-width: none; padding: 0 12px; }
     color: var(--accent);
     font-weight: 600;
 }
+
+.mobile-menu .mobile-menu-logout {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 14px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: var(--radius-control);
+}
+
+.mobile-menu .mobile-menu-logout:hover { background: var(--surface-alt); }
 
 /* ---------- Buttons ---------- */
 

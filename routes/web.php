@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\EvidenceController;
@@ -21,6 +22,9 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->midd
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
+
+    Route::get('/akun/kata-sandi', [AccountController::class, 'editPassword'])->name('account.password.edit');
+    Route::put('/akun/kata-sandi', [AccountController::class, 'updatePassword'])->name('account.password.update');
 
     Route::get('/years/{year}/matriks', [MatrixController::class, 'show'])->name('matrix.index');
     Route::get('/years/{year}/ringkasan', [SummaryController::class, 'show'])->name('summary.show');
